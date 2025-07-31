@@ -7,7 +7,8 @@ import multer from "multer";
 import path from "path";
 import fs from "fs/promises";
 import express from "express";
-import { generateAIFeedback, generateContextualFeedback } from './sealion';
+import { generateAIFeedback, generateContextualFeedback, generateJobDescriptionQuestions } from './sealion';
+import type { InterviewType, Question } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve uploaded files
@@ -49,10 +50,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/questions", async (req, res) => {
     try {
       const type = req.query.type as string;
+      const sessionId = req.query.sessionId as string;
+      
       if (!type) {
         return res.status(400).json({ error: "Question type is required" });
       }
-      const questions = await storage.getQuestionsByType(type as any);
+      
+      // Get base questions for the interview type
+      let questions = await storage.getQuestionsByType(type as any);
+      
+      // If sessionId is provided, enhance questions with job description context
+      if (sessionId) {
+        try {
+          const session = await storage.getSession(sessionId);
+          if (session?.jobDescriptionId) {
+            const jobDescription = await storage.getJobDescription(session.jobDescriptionId);
+            if (jobDescription?.extractedText) {
+              // Generate JD-specific questions and merge with base questions
+              const enhancedQuestions = await generateJobDescriptionQuestions(
+                type as any,
+                jobDescription.extractedText,
+                session.position || '',
+                questions
+              );
+              questions = enhancedQuestions;
+            }
+          }
+        } catch (error) {
+          console.log('Failed to enhance questions with JD context:', error);
+          // Fall back to base questions if JD enhancement fails
+        }
+      }
+      
       res.json(questions);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch questions" });

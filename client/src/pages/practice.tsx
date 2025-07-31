@@ -57,13 +57,13 @@ export default function Practice() {
   });
 
   const { data: questions, isLoading: questionsLoading } = useQuery({
-    queryKey: ['/api/questions', session?.interviewType],
+    queryKey: ['/api/questions', session?.interviewType, sessionId],
     queryFn: async () => {
-      if (!session?.interviewType) return [];
-      const response = await fetch(`/api/questions?type=${session.interviewType}`);
+      if (!session?.interviewType || !sessionId) return [];
+      const response = await fetch(`/api/questions?type=${session.interviewType}&sessionId=${sessionId}`);
       return response.json();
     },
-    enabled: !!session?.interviewType,
+    enabled: !!session?.interviewType && !!sessionId,
   });
 
   const { data: responses, isLoading: responsesLoading } = useQuery({
