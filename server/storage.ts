@@ -16,6 +16,7 @@ export interface IStorage {
   
   // Response management
   getResponsesBySession(sessionId: string): Promise<Response[]>;
+  getResponseById(id: string): Promise<Response | undefined>;
   createResponse(response: InsertResponse): Promise<Response>;
   updateResponse(id: string, updates: Partial<Response>): Promise<Response>;
   
@@ -371,6 +372,11 @@ export class DatabaseStorage implements IStorage {
 
   async getResponsesBySession(sessionId: string): Promise<Response[]> {
     return await db.select().from(responses).where(eq(responses.sessionId, sessionId));
+  }
+
+  async getResponseById(id: string): Promise<Response | undefined> {
+    const [response] = await db.select().from(responses).where(eq(responses.id, id));
+    return response || undefined;
   }
 
   async createResponse(insertResponse: InsertResponse): Promise<Response> {

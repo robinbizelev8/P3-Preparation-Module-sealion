@@ -1,7 +1,6 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
-
-// Initialize Google AI client
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_AI_API_KEY || "");
+// Sea Lion API integration for AI-powered feedback
+const SEA_LION_API_URL = "https://api.aisingapore.org/v1/chat/completions";
+const SEA_LION_API_KEY = process.env.SEA_LION_API_KEY || "";
 
 interface FeedbackRequest {
   questionText: string;
@@ -69,10 +68,35 @@ Please analyze this response and provide detailed feedback in the following JSON
 Return only the JSON object, no additional text.`;
 
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-    
-    const result = await model.generateContent(prompt);
-    const aiResponse = result.response.text();
+    const response = await fetch(SEA_LION_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${SEA_LION_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: "sea-lion-7b-instruct",
+        messages: [
+          {
+            role: "system",
+            content: "You are an expert interview coach providing detailed feedback on interview responses. Analyze responses using the STAR framework and provide constructive feedback in JSON format only."
+          },
+          {
+            role: "user", 
+            content: prompt
+          }
+        ],
+        max_tokens: 2000,
+        temperature: 0.3
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`Sea Lion API error: ${response.status} ${response.statusText}`);
+    }
+
+    const responseData = await response.json();
+    const aiResponse = responseData.choices[0]?.message?.content || "";
     
     try {
       // Try to parse as JSON

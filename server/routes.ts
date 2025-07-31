@@ -7,7 +7,7 @@ import multer from "multer";
 import path from "path";
 import fs from "fs/promises";
 import express from "express";
-import { generateAIFeedback, generateContextualFeedback } from './gemini';
+import { generateAIFeedback, generateContextualFeedback } from './sealion';
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve uploaded files
@@ -106,9 +106,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Regenerate feedback if response text changed
       if (updates.responseText) {
         // Get session context for enhanced feedback
-        const response = await storage.getResponse(req.params.id);
+        const response = await storage.getResponseById(req.params.id);
         const session = response ? await storage.getSession(response.sessionId) : null;
-        const question = response ? await storage.getQuestionById(response.questionId) : null;
+        const question = response ? await storage.getQuestion(response.questionId) : null;
         
         updates.feedback = await generateFeedback(
           updates.responseText,
@@ -429,5 +429,4 @@ function generateBasicFeedback(responseText: string) {
   ];
 
   return feedback;
-}
 }
