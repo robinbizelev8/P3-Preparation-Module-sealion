@@ -7,6 +7,7 @@ import multer from "multer";
 import path from "path";
 import fs from "fs/promises";
 import express from "express";
+import { generateAIFeedback, generateContextualFeedback } from './gemini';
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve uploaded files
@@ -104,7 +105,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Regenerate feedback if response text changed
       if (updates.responseText) {
-        updates.feedback = await generateFeedback(updates.responseText);
+        // Get session context for enhanced feedback
+        const response = await storage.getResponse(req.params.id);
+        const session = response ? await storage.getSession(response.sessionId) : null;
+        const question = response ? await storage.getQuestionById(response.questionId) : null;
+        
+        updates.feedback = await generateFeedback(
+          updates.responseText,
+          question?.questionText,
+          session
+        );
       }
       
       const response = await storage.updateResponse(req.params.id, updates);
@@ -251,12 +261,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // AI feedback generation endpoint
   app.post("/api/feedback", async (req, res) => {
     try {
-      const { responseText } = req.body;
+      const { responseText, questionText, sessionId } = req.body;
       if (!responseText) {
         return res.status(400).json({ error: "Response text is required" });
       }
       
-      const feedback = await generateFeedback(responseText);
+      // Get session context if provided
+      let sessionContext = null;
+      if (sessionId) {
+        try {
+          sessionContext = await storage.getSession(sessionId);
+        } catch (error) {
+          console.log('Could not fetch session context:', error);
+        }
+      }
+      
+      const feedback = await generateFeedback(responseText, questionText, sessionContext);
       res.json({ feedback });
     } catch (error) {
       res.status(500).json({ error: "Failed to generate feedback" });
@@ -267,11 +287,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
   return httpServer;
 }
 
-// AI feedback generation function
-async function generateFeedback(responseText: string) {
-  // This is a simplified feedback generation system
-  // In production, this would integrate with AWS Bedrock or similar AI service
-  
+// AI feedback generation function using AWS Bedrock
+
+async function generateFeedback(
+  responseText: string, 
+  questionText?: string,
+  sessionContext?: any
+) {
+  try {
+    // Get session details for context
+    const interviewStage = sessionContext?.interviewType || 'general';
+    const position = sessionContext?.position || '';
+    const company = sessionContext?.company || '';
+    
+    // Get job description if available
+    let jobDescriptionText = '';
+    if (sessionContext?.jobDescriptionId) {
+      try {
+        const jobDescription = await storage.getJobDescription(sessionContext.jobDescriptionId);
+        jobDescriptionText = jobDescription?.extractedText || '';
+      } catch (error) {
+        console.log('Could not fetch job description:', error);
+      }
+    }
+
+    const feedbackRequest = {
+      questionText: questionText || 'Interview question',
+      responseText,
+      interviewStage,
+      position,
+      company,
+      jobDescription: jobDescriptionText
+    };
+
+    if (jobDescriptionText) {
+      return await generateContextualFeedback({
+        ...feedbackRequest,
+        jobDescriptionText
+      });
+    } else {
+      return await generateAIFeedback(feedbackRequest);
+    }
+    
+  } catch (error) {
+    console.error('Error generating feedback:', error);
+    
+    // Fallback to basic analysis
+    return generateBasicFeedback(responseText);
+  }
+}
+
+// Fallback basic feedback function
+function generateBasicFeedback(responseText: string) {
   const feedback = {
     overall: '',
     items: [] as Array<{ type: 'positive' | 'improvement', message: string }>,
@@ -281,7 +348,8 @@ async function generateFeedback(responseText: string) {
       action: false,
       result: false
     },
-    score: 0
+    score: 0,
+    suggestions: [] as string[]
   };
 
   // Simple keyword analysis for STAR framework
@@ -292,77 +360,74 @@ async function generateFeedback(responseText: string) {
     feedback.starCompliance.situation = true;
     feedback.items.push({
       type: 'positive',
-      message: 'Clear technical situation and context'
+      message: 'Clear situation and context provided'
     });
   }
 
   // Task detection
-  if (lowerText.includes('responsible') || lowerText.includes('task') || lowerText.includes('role') || lowerText.includes('needed')) {
+  if (lowerText.includes('task') || lowerText.includes('objective') || lowerText.includes('goal') || lowerText.includes('responsible')) {
     feedback.starCompliance.task = true;
     feedback.items.push({
       type: 'positive',
-      message: 'Well-defined responsibilities and tasks'
+      message: 'Clear task and objective identified'
     });
   }
-
+  
   // Action detection
-  if (lowerText.includes('implemented') || lowerText.includes('designed') || lowerText.includes('created') || lowerText.includes('developed')) {
+  if (lowerText.includes('action') || lowerText.includes('did') || lowerText.includes('implemented') || lowerText.includes('decided')) {
     feedback.starCompliance.action = true;
     feedback.items.push({
       type: 'positive',
-      message: 'Detailed description of actions taken'
+      message: 'Specific actions and steps described'
     });
   }
-
+  
   // Result detection
-  if (lowerText.includes('result') || lowerText.includes('outcome') || lowerText.includes('improved') || lowerText.includes('%') || lowerText.includes('increase') || lowerText.includes('reduce')) {
+  if (lowerText.includes('result') || lowerText.includes('outcome') || lowerText.includes('impact') || lowerText.includes('achieved')) {
     feedback.starCompliance.result = true;
     feedback.items.push({
       type: 'positive',
-      message: 'Specific measurable outcomes included'
+      message: 'Clear results and outcomes provided'
     });
   }
 
-  // Calculate score based on STAR compliance
-  const starCount = Object.values(feedback.starCompliance).filter(Boolean).length;
-  feedback.score = Math.round((starCount / 4) * 5);
+  // Calculate score based on STAR compliance and response quality
+  const starScore = Object.values(feedback.starCompliance).filter(Boolean).length;
+  const wordCount = responseText.trim().split(/\s+/).length;
+  const lengthScore = Math.min(wordCount / 30, 3); // Up to 3 points for adequate length
+  feedback.score = Math.round((starScore * 2 + lengthScore) * 1.2);
+  feedback.score = Math.min(Math.max(feedback.score, 1), 10);
 
-  // General feedback
-  if (starCount >= 3) {
-    feedback.overall = 'Great structure! Your response follows STAR well.';
-  } else if (starCount >= 2) {
-    feedback.overall = 'Good start! Consider adding more STAR framework elements.';
-  } else {
-    feedback.overall = 'Your response could benefit from following the STAR framework more closely.';
-  }
-
-  // Add improvement suggestions
-  if (!feedback.starCompliance.situation) {
+  // Add improvement suggestions based on missing STAR elements
+  const missingStar = [];
+  if (!feedback.starCompliance.situation) missingStar.push('situation/context');
+  if (!feedback.starCompliance.task) missingStar.push('task/objective');
+  if (!feedback.starCompliance.action) missingStar.push('actions taken');
+  if (!feedback.starCompliance.result) missingStar.push('results/outcomes');
+  
+  if (missingStar.length > 0) {
     feedback.items.push({
       type: 'improvement',
-      message: 'Consider adding more context about the situation or challenge'
+      message: `Consider adding more detail about: ${missingStar.join(', ')}`
     });
   }
-
-  if (!feedback.starCompliance.result) {
+  
+  if (wordCount < 30) {
     feedback.items.push({
       type: 'improvement',
-      message: 'Include specific metrics or measurable outcomes'
+      message: 'Response could benefit from more detail and specific examples'
     });
   }
 
-  if (responseText.length < 100) {
-    feedback.items.push({
-      type: 'improvement',
-      message: 'Consider providing more detailed examples and explanations'
-    });
-  }
-
-  // Always add stakeholder communication suggestion for technical questions
-  feedback.items.push({
-    type: 'improvement',
-    message: 'Consider adding more details about stakeholder communication'
-  });
+  feedback.overall = `Response shows ${starScore > 2 ? 'good' : 'basic'} structure with ${wordCount > 50 ? 'adequate' : 'limited'} detail. Score: ${feedback.score}/10`;
+  
+  feedback.suggestions = [
+    'Use the STAR framework to structure your response',
+    'Include specific examples and quantifiable results',
+    'Practice articulating your thought process clearly',
+    'Focus on your personal contributions and learnings'
+  ];
 
   return feedback;
+}
 }
