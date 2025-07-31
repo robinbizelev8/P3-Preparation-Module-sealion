@@ -24,31 +24,56 @@ const interviewTypes = [
 function getSuggestedInterviewStage(position: string): InterviewType {
   const positionLower = position.toLowerCase();
   
-  // Technical roles should use technical-specialist
-  const technicalKeywords = ['engineer', 'developer', 'programmer', 'architect', 'devops', 'qa', 'analyst', 'data scientist'];
-  if (technicalKeywords.some(keyword => positionLower.includes(keyword))) {
+  // IMPORTANT: Business Development roles should NEVER get technical questions
+  // These are business-focused roles, even in tech/pharma companies
+  const businessDevelopmentKeywords = ['business development', 'bd', 'biz dev', 'business dev', 'commercial', 'sales', 'partnerships', 'alliances'];
+  if (businessDevelopmentKeywords.some(keyword => positionLower.includes(keyword))) {
+    return 'hiring-manager'; // Always use hiring manager for business roles
+  }
+  
+  // Pharmaceutical industry roles (non-technical) should use hiring-manager
+  const pharmaBusinessKeywords = ['regulatory affairs', 'clinical research', 'medical affairs', 'market access', 'pharmacovigilance', 'drug development', 'clinical operations'];
+  if (pharmaBusinessKeywords.some(keyword => positionLower.includes(keyword))) {
+    return 'hiring-manager';
+  }
+  
+  // Pure technical roles (software/IT) should use technical-specialist
+  const pureTechnicalKeywords = ['software engineer', 'software developer', 'full stack', 'backend', 'frontend', 'devops engineer', 'system administrator', 'network engineer', 'cybersecurity', 'it specialist'];
+  if (pureTechnicalKeywords.some(keyword => positionLower.includes(keyword))) {
     return 'technical-specialist';
   }
   
-  // Executive/C-level roles should use executive-final
-  const executiveKeywords = ['ceo', 'cto', 'cfo', 'vp', 'vice president', 'director', 'head of', 'chief'];
-  if (executiveKeywords.some(keyword => positionLower.includes(keyword))) {
-    return 'hiring-manager'; // Most director-level roles use hiring manager stage
+  // Data roles can be technical
+  const dataKeywords = ['data scientist', 'data engineer', 'machine learning', 'ai engineer', 'data analyst'];
+  if (dataKeywords.some(keyword => positionLower.includes(keyword))) {
+    return 'technical-specialist';
   }
   
-  // Business/commercial roles should use hiring-manager
-  const businessKeywords = ['business', 'sales', 'marketing', 'commercial', 'product', 'strategy', 'consultant', 'manager', 'coordinator'];
-  if (businessKeywords.some(keyword => positionLower.includes(keyword))) {
+  // Executive/C-level roles should use executive-final for actual C-suite
+  const executiveKeywords = ['ceo', 'cto', 'cfo', 'cmo', 'coo', 'chief', 'president'];
+  if (executiveKeywords.some(keyword => positionLower.includes(keyword))) {
+    return 'executive-final';
+  }
+  
+  // Director-level and VP roles use hiring-manager (leadership focused, not technical)
+  const leadershipKeywords = ['director', 'vp', 'vice president', 'head of', 'team lead', 'manager'];
+  if (leadershipKeywords.some(keyword => positionLower.includes(keyword))) {
     return 'hiring-manager';
   }
   
   // HR/People roles should use functional-team
-  const hrKeywords = ['hr', 'human resources', 'people', 'talent', 'recruiting'];
+  const hrKeywords = ['hr', 'human resources', 'people', 'talent', 'recruiting', 'recruiter'];
   if (hrKeywords.some(keyword => positionLower.includes(keyword))) {
     return 'functional-team';
   }
   
-  // Default to hiring-manager for most professional roles
+  // Business/commercial roles should use hiring-manager
+  const businessKeywords = ['marketing', 'product manager', 'strategy', 'consultant', 'analyst', 'coordinator', 'specialist'];
+  if (businessKeywords.some(keyword => positionLower.includes(keyword))) {
+    return 'hiring-manager';
+  }
+  
+  // Default to hiring-manager for most professional roles (safer than technical)
   return 'hiring-manager';
 }
 
