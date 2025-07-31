@@ -9,6 +9,7 @@ import fs from "fs/promises";
 import express from "express";
 import { generateAIFeedback, generateContextualFeedback, generateJobDescriptionQuestions } from './sealion';
 import type { InterviewType, Question } from "@shared/schema";
+import mammoth from "mammoth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve uploaded files
@@ -230,18 +231,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.body.userId || 'user-1'; // In production, get from authentication
       const fileUrl = `/uploads/${req.file.filename}`;
       
-      // Extract text from the uploaded file (simplified implementation)
+      // Extract text from the uploaded file
       let extractedText = '';
       try {
         if (req.file.mimetype === 'text/plain') {
           extractedText = await fs.readFile(req.file.path, 'utf-8');
+        } else if (req.file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+          // Extract text from DOCX files using mammoth
+          const result = await mammoth.extractRawText({ path: req.file.path });
+          extractedText = result.value;
+        } else if (req.file.mimetype === 'application/msword') {
+          // For older DOC files, use mammoth as well
+          const result = await mammoth.extractRawText({ path: req.file.path });
+          extractedText = result.value;
         } else {
-          // For PDF/DOC files, in production you'd use libraries like pdf-parse or mammoth
-          extractedText = `Uploaded file: ${req.file.originalname}. Text extraction requires additional processing.`;
+          // For PDF files, would need pdf-parse library
+          extractedText = `Uploaded file: ${req.file.originalname}. PDF text extraction requires additional processing.`;
         }
       } catch (error) {
         console.log('Text extraction failed:', error);
-        extractedText = `File uploaded successfully. Text extraction pending.`;
+        extractedText = `File uploaded successfully. Text extraction failed: ${error}`;
       }
 
       const jobDescriptionData = {
@@ -303,6 +312,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Job description deleted successfully" });
     } catch (error) {
       res.status(500).json({ error: "Failed to delete job description" });
+    }
+  });
+
+  // Re-extract text from job description
+  app.post("/api/job-descriptions/:id/extract", async (req, res) => {
+    try {
+      const jobDescription = await storage.getJobDescription(req.params.id);
+      if (!jobDescription) {
+        return res.status(404).json({ error: "Job description not found" });
+      }
+
+      const filePath = path.join(process.cwd(), 'uploads', path.basename(jobDescription.fileUrl));
+      
+      let extractedText = '';
+      try {
+        if (jobDescription.mimeType === 'text/plain') {
+          extractedText = await fs.readFile(filePath, 'utf-8');
+        } else if (jobDescription.mimeType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+          const result = await mammoth.extractRawText({ path: filePath });
+          extractedText = result.value;
+        } else if (jobDescription.mimeType === 'application/msword') {
+          const result = await mammoth.extractRawText({ path: filePath });
+          extractedText = result.value;
+        } else {
+          return res.status(400).json({ error: "Unsupported file type for extraction" });
+        }
+
+        // Update the job description with extracted text
+        const updated = await storage.updateJobDescription(req.params.id, { extractedText });
+        res.json(updated);
+      } catch (error) {
+        console.error('Text extraction failed:', error);
+        res.status(500).json({ error: "Text extraction failed" });
+      }
+    } catch (error) {
+      res.status(500).json({ error: "Failed to process extraction request" });
     }
   });
 

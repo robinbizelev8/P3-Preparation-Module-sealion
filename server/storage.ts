@@ -1088,6 +1088,17 @@ export class DatabaseStorage implements IStorage {
     return jobDescription;
   }
 
+  async updateJobDescription(id: string, updates: Partial<JobDescription>): Promise<JobDescription> {
+    const [jobDescription] = await db
+      .update(jobDescriptions)
+      .set({ ...updates, uploadedAt: new Date() })
+      .where(eq(jobDescriptions.id, id))
+      .returning();
+    
+    if (!jobDescription) throw new Error('Job description not found');
+    return jobDescription;
+  }
+
   async deleteJobDescription(id: string): Promise<void> {
     await db.delete(jobDescriptions).where(eq(jobDescriptions.id, id));
   }
