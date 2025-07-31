@@ -202,30 +202,42 @@ export default function WGLL() {
           </CardContent>
         </Card>
 
-        {/* Industry Performance Benchmarks */}
+        {/* Interview Excellence Framework */}
         <Card className="mb-8">
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
               <BarChart className="w-6 h-6 text-success-green" />
-              <span>Industry Performance Benchmarks</span>
+              <span>Interview Excellence Framework</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="text-center p-4">
-                <div className="text-3xl font-bold text-primary-blue mb-2">85%</div>
-                <div className="text-sm font-medium text-gray-900 mb-1">Interview Success Rate</div>
-                <div className="text-xs text-gray-600">Of candidates who prepare with WGLL content</div>
+              <div className="bg-blue-50 rounded-lg p-4">
+                <h4 className="font-semibold text-gray-900 mb-3 text-center">Preparation Strategy</h4>
+                <ul className="text-sm text-gray-700 space-y-2">
+                  <li>• Study model answers for your interview type</li>
+                  <li>• Practice with company-specific context</li>
+                  <li>• Review success factors before interviews</li>
+                  <li>• Prepare quantifiable examples and metrics</li>
+                </ul>
               </div>
-              <div className="text-center p-4">
-                <div className="text-3xl font-bold text-warning-yellow mb-2">92%</div>
-                <div className="text-sm font-medium text-gray-900 mb-1">Confidence Improvement</div>
-                <div className="text-xs text-gray-600">Self-reported by practicing candidates</div>
+              <div className="bg-green-50 rounded-lg p-4">
+                <h4 className="font-semibold text-gray-900 mb-3 text-center">Response Framework</h4>
+                <ul className="text-sm text-gray-700 space-y-2">
+                  <li>• Start with context and end with impact</li>
+                  <li>• Include specific methodologies and tools</li>
+                  <li>• Demonstrate systematic problem-solving</li>
+                  <li>• Connect to business outcomes</li>
+                </ul>
               </div>
-              <div className="text-center p-4">
-                <div className="text-3xl font-bold text-success-green mb-2">78%</div>
-                <div className="text-sm font-medium text-gray-900 mb-1">Success Rate</div>
-                <div className="text-xs text-gray-600">Of candidates who follow WGLL guidance</div>
+              <div className="bg-purple-50 rounded-lg p-4">
+                <h4 className="font-semibold text-gray-900 mb-3 text-center">Continuous Improvement</h4>
+                <ul className="text-sm text-gray-700 space-y-2">
+                  <li>• Practice responses with timing</li>
+                  <li>• Record yourself and review delivery</li>
+                  <li>• Adapt examples for different companies</li>
+                  <li>• Seek feedback from practice sessions</li>
+                </ul>
               </div>
             </div>
           </CardContent>
