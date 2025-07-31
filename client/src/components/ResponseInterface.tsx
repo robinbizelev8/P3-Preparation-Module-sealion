@@ -19,6 +19,11 @@ export default function ResponseInterface({ sessionId, questionId, currentRespon
   const [responseText, setResponseText] = useState(currentResponse?.responseText || '');
   const queryClient = useQueryClient();
 
+  // Reset state when question changes
+  useEffect(() => {
+    setResponseText(currentResponse?.responseText || '');
+  }, [questionId, currentResponse?.responseText]);
+
   // Auto-save functionality
   useEffect(() => {
     const autoSaveTimer = setTimeout(() => {
