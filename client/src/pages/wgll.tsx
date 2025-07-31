@@ -639,6 +639,142 @@ function getSuccessFactors(question: any, session: any): string[] {
     ];
   }
 
+  // Stage 3 (Hiring Manager Interview) specific success factors
+  if (questionText.includes('stay informed about industry trends') || questionText.includes('industry trends and their potential impact')) {
+    return [
+      "Demonstrate multiple information sources including publications, conferences, and peer networks",
+      "Show translation of trends into actionable business insights and strategic recommendations",
+      "Provide specific examples of anticipating and capitalizing on technological shifts",
+      "Connect industry awareness to competitive advantage and organizational positioning"
+    ];
+  }
+
+  if (questionText.includes('prioritize your work when everything seems urgent') || questionText.includes('everything seems urgent')) {
+    return [
+      "Use systematic prioritization frameworks that evaluate impact, dependencies, and strategic alignment",
+      "Demonstrate transparent decision-making with clear rationale communicated to stakeholders",
+      "Show ability to distinguish between true urgency and reactive pressure from stakeholders",
+      "Balance short-term crisis management with long-term strategic objectives and team sustainability"
+    ];
+  }
+
+  if (questionText.includes('ensure your team maintains high performance during periods of uncertainty') || questionText.includes('high performance during uncertainty')) {
+    return [
+      "Increase communication frequency while providing stability through consistent processes and leadership presence",
+      "Connect daily work to stable long-term objectives that transcend temporary organizational changes",
+      "Model calm decisive leadership by making controllable decisions while acknowledging external constraints",
+      "Celebrate incremental progress and maintain team morale through visible support and career development focus"
+    ];
+  }
+
+  if (questionText.includes('developing and mentoring high-potential team members') || questionText.includes('high-potential team members')) {
+    return [
+      "Create structured development plans with stretch assignments and cross-functional exposure opportunities",
+      "Provide strategic business exposure beyond technical skills to accelerate leadership readiness",
+      "Connect individuals with organizational mentors and networks to expand perspective and career opportunities",
+      "Link individual development to succession planning and organizational capability building"
+    ];
+  }
+
+  if (questionText.includes('setting and communicating goals for your team') || questionText.includes('communicating goals')) {
+    return [
+      "Balance organizational objectives with team input through collaborative goal-setting processes",
+      "Break down larger objectives into weekly milestones with clear success criteria and regular check-ins",
+      "Connect team goals to individual career development to create personal investment in outcomes",
+      "Use multiple communication channels and visual dashboards to maintain visibility and accountability"
+    ];
+  }
+
+  if (questionText.includes('lead a project or initiative with limited authority') || questionText.includes('limited authority')) {
+    return [
+      "Build influence through understanding stakeholder motivations and aligning project benefits with their objectives",
+      "Establish value delivery and expertise demonstration rather than positional authority for gaining cooperation",
+      "Create clear communication protocols and celebrate early wins to build momentum and stakeholder confidence",
+      "Address resistance through direct engagement and solution modification rather than compliance enforcement"
+    ];
+  }
+
+  if (questionText.includes('identified and drove a process improvement') || questionText.includes('process improvement')) {
+    return [
+      "Use data analysis to identify root causes rather than addressing symptoms of process inefficiencies",
+      "Start with pilot implementations to demonstrate value before organization-wide rollout",
+      "Customize solutions for different stakeholder needs while maintaining core process improvements",
+      "Establish metrics and monitoring to track ongoing improvement and prevent regression"
+    ];
+  }
+
+  if (questionText.includes('navigate organizational politics to achieve your objectives') || questionText.includes('organizational politics')) {
+    return [
+      "Treat organizational dynamics as coordination challenges requiring stakeholder interest understanding",
+      "Build coalitions by demonstrating mutual benefit rather than competing for limited resources",
+      "Maintain transparency in decision-making while addressing legitimate concerns from all perspectives",
+      "Create advisory structures with stakeholder representation to ensure ongoing alignment and feedback"
+    ];
+  }
+
+  if (questionText.includes('make an unpopular decision') || questionText.includes('unpopular decision')) {
+    return [
+      "Provide transparent rationale including business imperatives and comprehensive impact analysis",
+      "Acknowledge emotional aspects while maintaining focus on organizational needs and long-term benefits",
+      "Offer transition support and alternative solutions to minimize negative impact on affected stakeholders",
+      "Use decisions as teaching opportunities about strategic thinking and organizational sustainability"
+    ];
+  }
+
+  if (questionText.includes('manage a underperforming team member') || questionText.includes('underperforming team member')) {
+    return [
+      "Diagnose root causes through individual investigation before implementing performance management processes",
+      "Balance empathy and support with clear accountability and protection of team performance standards",
+      "Provide appropriate resources, mentoring, and adjusted responsibilities to enable improvement",
+      "Document interactions and progress while maintaining fairness to both individual and team needs"
+    ];
+  }
+
+  if (questionText.includes('make a difficult decision with incomplete information') || questionText.includes('incomplete information')) {
+    return [
+      "Gather available data quickly while consulting with subject matter experts for risk assessment",
+      "Implement decisions with parallel contingency planning and rollback procedures to manage uncertainty",
+      "Communicate transparently about information limitations and mitigation strategies to stakeholders",
+      "Build organizational capabilities for better future decision-making through improved monitoring and documentation"
+    ];
+  }
+
+  if (questionText.includes('adapt your leadership style for different team members') || questionText.includes('adapt your leadership style')) {
+    return [
+      "Assess individual experience levels, communication preferences, and motivational drivers for tailored approaches",
+      "Provide appropriate levels of context, autonomy, and support based on individual needs and development stage",
+      "Establish different communication rhythms and feedback approaches while maintaining consistent standards",
+      "Leverage diverse working styles as team strength through strategic pairing and complementary role assignments"
+    ];
+  }
+
+  if (questionText.includes('turn around a failing project or initiative') || questionText.includes('failing project')) {
+    return [
+      "Conduct comprehensive assessment including technical, stakeholder, and team analysis to identify root causes",
+      "Redefine success criteria and establish realistic milestones based on current capabilities and constraints",
+      "Focus on early wins and transparent progress reporting to rebuild stakeholder confidence",
+      "Balance immediate delivery pressure with long-term sustainability and team development needs"
+    ];
+  }
+
+  if (questionText.includes('build a business case for a new initiative') || questionText.includes('business case')) {
+    return [
+      "Quantify current costs and projected benefits with comprehensive data analysis and financial modeling",
+      "Address potential objections proactively with risk assessment and mitigation strategies",
+      "Include competitive analysis and strategic positioning to strengthen value proposition",
+      "Provide multiple investment options with different scope and timeline trade-offs for executive flexibility"
+    ];
+  }
+
+  if (questionText.includes('manage competing deadlines and resource constraints') || questionText.includes('competing deadlines and resource constraints')) {
+    return [
+      "Conduct stakeholder analysis to understand true constraints and consequences of different prioritization choices",
+      "Develop multiple scenarios showing resource allocation strategies and their business implications",
+      "Negotiate scope adjustments and additional resources while maintaining transparent communication about trade-offs",
+      "Sequence work to maximize stakeholder value while identifying opportunities for parallel execution and efficiency gains"
+    ];
+  }
+
   // Default success factors for unmatched questions
   return [
     "Use specific examples with quantifiable outcomes and clear business impact",
@@ -735,20 +871,64 @@ function getFunctionalTeamAnswer(questionText: string, company: string, position
 
 // Hiring Manager Interview specific answers
 function getHiringManagerAnswer(questionText: string, company: string, position: string): string {
-  if (questionText.includes('leadership') || questionText.includes('lead')) {
-    return `My leadership philosophy centers on empowering teams to achieve outcomes that exceed what any individual could accomplish alone. I believe effective leadership combines clear vision-setting with tactical execution support. In my current role, I lead a team of 8 engineers across multiple projects, focusing on creating an environment where team members can do their best work while maintaining alignment with business objectives. For example, when we needed to rapidly scale our infrastructure to handle 10x traffic growth, I worked with the team to break down the challenge into manageable components, established clear success metrics, and ensured everyone understood how their contributions connected to the broader goal. I also invested significant time in individual career development, resulting in three team members receiving promotions within 18 months. My approach emphasizes servant leadership - removing obstacles, providing context, and enabling team members to make informed decisions autonomously.`;
+  if (questionText.includes('stay informed about industry trends') || questionText.includes('industry trends and their potential impact')) {
+    return `I maintain strategic awareness through a multi-layered approach combining formal research, industry networking, and practical experimentation. I subscribe to key industry publications, attend quarterly conferences, and participate in technology leadership forums where I can engage with peers facing similar challenges. I also establish relationships with analysts and vendors who provide insights into emerging trends and their business implications. More importantly, I translate this knowledge into actionable insights for our organization. For example, when I identified the shift toward edge computing through industry research, I initiated a pilot project that demonstrated 40% latency improvements for our mobile applications. I then worked with product and business teams to develop a roadmap that positioned us ahead of competitors. I also created a monthly "Technology Radar" presentation for executive leadership that connects industry trends to our strategic priorities, ensuring we can anticipate and capitalize on technological shifts rather than react to them.`;
   }
 
-  if (questionText.includes('vision') || questionText.includes('strategy')) {
-    return `I approach strategic thinking by combining deep technical understanding with business context to identify opportunities that create sustainable competitive advantage. My process involves three key elements: first, thorough analysis of current state including technical capabilities, market position, and organizational strengths; second, identification of future trends and opportunities through industry research and stakeholder input; third, development of pragmatic roadmaps that balance ambitious goals with executable milestones. For instance, I developed a three-year technical strategy for our platform that anticipated the shift toward microservices architecture, allowing us to incrementally modernize our systems while maintaining service reliability. This strategic approach enabled us to reduce deployment times by 80% and support 5x user growth without proportional infrastructure cost increases. The key is ensuring strategy remains connected to daily execution through clear priorities and measurable outcomes.`;
+  if (questionText.includes('prioritize your work when everything seems urgent') || questionText.includes('everything seems urgent')) {
+    return `When facing competing urgent demands, I use a systematic prioritization framework that evaluates impact, dependencies, and strategic alignment. I start by categorizing requests into business-critical, customer-impacting, and strategic initiatives, then assess each against our quarterly objectives and long-term goals. I also analyze dependencies to identify which items enable or block other work. For instance, during a period when we faced simultaneous customer escalations, feature deadlines, and infrastructure failures, I created a decision matrix that weighted customer impact, revenue implications, and technical risk. This revealed that addressing the infrastructure issues first would prevent cascading problems and enable faster resolution of other issues. I communicated this analysis to stakeholders, showing how the prioritization served everyone's interests. I also established weekly prioritization reviews with key stakeholders to ensure alignment and adjust priorities as new information emerges. The key is making prioritization decisions transparent and data-driven rather than reactive to whoever spoke last.`;
   }
 
-  if (questionText.includes('decision making') || questionText.includes('difficult decisions')) {
-    return `My decision-making approach balances data-driven analysis with stakeholder input and organizational context. I use a structured framework: first, clearly define the problem and success criteria; second, gather relevant information including technical constraints, business requirements, and team capacity; third, evaluate options against both short-term and long-term implications; fourth, make decisions transparently with clear rationale that stakeholders can understand and support. For difficult decisions, I involve key stakeholders in the analysis process to ensure all perspectives are considered and build consensus around the chosen path. For example, when we needed to choose between rebuilding a legacy system versus incremental improvements, I facilitated cross-functional workshops that evaluated each approach against performance, risk, timeline, and resource criteria. The collaborative analysis led to a hybrid approach that delivered immediate improvements while setting the foundation for long-term modernization.`;
+  if (questionText.includes('ensure your team maintains high performance during periods of uncertainty') || questionText.includes('high performance during uncertainty')) {
+    return `During uncertain periods, I focus on providing stability through clear communication, consistent processes, and visible leadership presence. I increase communication frequency with both individual check-ins and team meetings, ensuring everyone understands what we know, what we don't know, and how decisions will be made as information becomes available. I also maintain team motivation by connecting daily work to stable, long-term objectives that transcend temporary uncertainties. For example, during a major organizational restructuring, I kept my team focused on technical excellence and customer value creation while being transparent about the changes happening around us. I established additional mentoring relationships to ensure team members felt supported in their career development despite organizational uncertainty. I also celebrated small wins more frequently to maintain positive momentum. Most importantly, I modeled calm, decisive leadership by making the decisions I could make while acknowledging what was outside our control. This approach resulted in the team actually improving performance during the uncertainty period, demonstrating resilience that strengthened our reputation across the organization.`;
   }
 
-  if (questionText.includes('manage up') || questionText.includes('executive')) {
-    return `Managing up effectively requires understanding executive priorities and translating technical initiatives into business value. I focus on proactive communication that provides executives with the information they need for strategic decisions while keeping them informed about risks and opportunities. My approach involves regular strategic updates that connect technical progress to business outcomes, clear escalation of issues that need executive attention, and recommendations that include options with trade-offs clearly articulated. For instance, when our infrastructure costs were growing faster than revenue, I presented executives with a comprehensive analysis of optimization opportunities, including projected savings, implementation timelines, and resource requirements. This enabled informed decision-making about priority and resource allocation. I also make sure to understand the broader business context so I can anticipate executive needs and provide technical insights that support strategic planning.`;
+  if (questionText.includes('developing and mentoring high-potential team members') || questionText.includes('high-potential team members')) {
+    return `My approach to developing high-potential talent focuses on providing challenging opportunities, strategic exposure, and structured growth paths that accelerate their leadership readiness. I start by understanding each individual's career aspirations and identifying gaps between their current capabilities and their goals. I then create development plans that include stretch assignments, cross-functional exposure, and leadership opportunities within safe-to-fail environments. For instance, I identified a senior engineer with strong technical skills but limited business exposure and gradually involved them in product planning meetings, customer conversations, and business case development. I also facilitated their presentation of technical recommendations to executive leadership, coaching them on communication strategies. Additionally, I connected them with mentors across the organization to expand their network and perspective. Within 18 months, they successfully transitioned to a technical product manager role. I also establish regular feedback cycles and ensure high-potential team members understand how their development connects to organizational succession planning, creating motivation through clear career progression opportunities.`;
+  }
+
+  if (questionText.includes('setting and communicating goals for your team') || questionText.includes('communicating goals')) {
+    return `I approach goal-setting as a collaborative process that balances organizational objectives with team input and individual development needs. I start with company and department OKRs, then work with the team to understand how our work contributes to these broader goals while identifying opportunities for innovation and improvement. I facilitate goal-setting sessions where team members contribute ideas and take ownership of specific outcomes. For example, when setting quarterly goals for a platform reliability initiative, I involved engineers in defining both the technical metrics and the business impact measurements, ensuring they understood the "why" behind our work. I then break down larger goals into weekly milestones with clear success criteria and regular check-in points. I communicate goals through multiple channels - team meetings, individual one-on-ones, and written documentation - and ensure they're visible through dashboards and regular progress updates. I also connect individual goals to career development opportunities, showing team members how achieving team objectives advances their personal growth. The key is making goals meaningful, achievable, and clearly connected to both business value and individual success.`;
+  }
+
+  if (questionText.includes('lead a project or initiative with limited authority') || questionText.includes('limited authority')) {
+    return `Leading without formal authority requires building influence through expertise, relationship-building, and demonstrating value to stakeholders. I focus on understanding what motivates each stakeholder and aligning project benefits with their individual and organizational objectives. For instance, I led a cross-team security initiative where I had no direct authority over the participating engineers. I started by conducting individual meetings with each team lead to understand their constraints, priorities, and concerns about security work. I then developed a project plan that showed how security improvements would reduce each team's operational burden and improve their feature delivery velocity. I also established clear communication protocols, regular progress updates, and celebrated early wins publicly to build momentum. When resistance emerged, I addressed concerns directly and modified approaches based on feedback rather than trying to enforce compliance. By the project's end, we had improved security posture by 60% and established ongoing practices that teams voluntarily maintained. The key was treating influence as earned through value delivery rather than demanded through position.`;
+  }
+
+  if (questionText.includes('identified and drove a process improvement') || questionText.includes('process improvement')) {
+    return `I identified inefficiencies in our incident response process where coordination delays were extending mean time to resolution by 40%. The existing process involved manual escalation chains and ad-hoc communication during critical outages. I analyzed six months of incident data and discovered that communication overhead, not technical complexity, was the primary driver of resolution delays. I proposed an automated incident response system that integrated our monitoring tools with communication platforms and established clear role assignments. To drive adoption, I started with a pilot during non-critical incidents, demonstrating improved coordination and faster resolution times. I also created training materials and ran simulation exercises to ensure team comfort with the new process. When a major incident occurred during the pilot period, the new process reduced resolution time from 4 hours to 45 minutes, providing compelling evidence for organization-wide adoption. I worked with other engineering teams to customize the process for their specific needs and established metrics to track ongoing improvement. The initiative resulted in 65% faster incident resolution and became a model for process improvement across the engineering organization.`;
+  }
+
+  if (questionText.includes('navigate organizational politics to achieve your objectives') || questionText.includes('organizational politics')) {
+    return `I approach organizational dynamics by focusing on stakeholder interests, building coalitions around shared objectives, and maintaining transparency in decision-making processes. Rather than viewing politics as obstacles, I see them as information about different perspectives and priorities that need to be understood and addressed. For instance, when advocating for a major architectural modernization that required significant resource investment, I identified that different departments had legitimate concerns about timeline, cost, and risk. I spent time understanding each stakeholder's perspective, then developed a proposal that addressed their concerns while advancing the technical objectives. I created a coalition by showing finance how the modernization would reduce operational costs, demonstrating to product teams how it would accelerate feature delivery, and assuring operations teams that migration would be incremental and low-risk. I also established an advisory committee with representatives from each stakeholder group to ensure ongoing alignment and feedback. By treating organizational dynamics as coordination challenges rather than political battles, I was able to secure executive approval and cross-functional support for a successful 18-month modernization effort.`;
+  }
+
+  if (questionText.includes('make an unpopular decision') || questionText.includes('unpopular decision')) {
+    return `I had to make the decision to discontinue a popular internal tool that the engineering team had developed and used extensively, because it was becoming a security liability and maintenance burden that was diverting resources from customer-facing features. Despite the team's emotional attachment to the tool, security audits revealed critical vulnerabilities, and maintenance was consuming 20% of our engineering capacity. I started by transparently sharing the security assessment and opportunity cost analysis, showing how continued investment in the internal tool was impacting our ability to deliver customer value. I acknowledged the team's pride in their creation while explaining the business and security imperatives. I also provided a migration path to commercial alternatives and allocated time for proper knowledge transfer. To ease the transition, I worked with team members to identify aspects of the internal tool that could be contributed to open-source projects, preserving their work's legacy. I also used the decision as a teaching moment about technical debt and lifecycle management. While initially unpopular, the decision freed up significant engineering capacity that enabled us to accelerate feature delivery by 30%, ultimately validating the difficult choice and strengthening team trust in leadership decision-making.`;
+  }
+
+  if (questionText.includes('manage a underperforming team member') || questionText.includes('underperforming team member')) {
+    return `I managed a senior engineer whose performance had declined significantly, impacting both code quality and team morale. Rather than immediately implementing formal performance management, I started with diagnosis to understand the root causes. Through regular one-on-ones, I discovered they were struggling with personal issues that were affecting focus and motivation. I worked with HR to provide appropriate support resources while establishing clear, achievable performance expectations with regular check-in points. I also adjusted their responsibilities temporarily, focusing on areas where they could succeed while providing additional mentoring for areas of struggle. I paired them with a strong technical mentor and ensured they had the tools and training needed to meet expectations. I documented all interactions and progress clearly, both to support the individual and to maintain team fairness. Over four months, their performance gradually improved, and they became a productive team member again. However, I also maintained clear standards and timelines, prepared to escalate to formal performance improvement if necessary. The key was balancing empathy and support with accountability and team protection, demonstrating that management involves both developing talent and maintaining performance standards.`;
+  }
+
+  if (questionText.includes('make a difficult decision with incomplete information') || questionText.includes('incomplete information')) {
+    return `During a critical system outage affecting major customers, I had to decide whether to implement a rapid fix with unknown side effects or pursue a comprehensive diagnosis that would extend downtime. We had partial information suggesting a database configuration issue, but the root cause analysis would require additional hours while customers remained impacted. I gathered the available data, consulted with senior engineers, and assessed the risk profile of each option. I decided to implement the rapid fix while simultaneously preparing rollback procedures and continuing diagnostic work in parallel. I communicated transparently with stakeholders about the uncertainty and our mitigation strategies. The rapid fix resolved the immediate issue, and subsequent analysis confirmed our diagnosis was correct. However, I also established post-incident reviews to improve our diagnostic capabilities and reduce future dependence on incomplete information decisions. I created runbooks for similar scenarios and invested in better monitoring tools to provide more complete system visibility. The key was making the best decision possible with available information while building capabilities to reduce future uncertainty and managing risk through preparation and communication.`;
+  }
+
+  if (questionText.includes('adapt your leadership style for different team members') || questionText.includes('adapt your leadership style')) {
+    return `I adapt my leadership approach based on individual team members' experience levels, communication preferences, and motivational drivers. For example, I managed a diverse team including a detail-oriented senior engineer who needed comprehensive context, a high-performing junior developer who thrived on autonomy, and an experienced team lead who preferred strategic discussions. With the senior engineer, I provided detailed background information and collaborative decision-making opportunities, ensuring they understood the broader context and felt their expertise was valued. For the junior developer, I established clear objectives with creative freedom in implementation, providing support when requested but avoiding micromanagement that would stifle their growth. With the team lead, I focused our interactions on strategic alignment and organizational challenges, treating them as a leadership partner rather than a direct report. I also adjusted communication styles - some team members preferred written documentation while others worked better with verbal discussions. I established different meeting rhythms and feedback approaches based on individual preferences while maintaining consistent expectations and standards. This adaptive approach resulted in higher engagement and performance across the team, demonstrating that effective leadership requires flexibility while maintaining core principles of clarity, support, and accountability.`;
+  }
+
+  if (questionText.includes('turn around a failing project or initiative') || questionText.includes('failing project')) {
+    return `I inherited a customer onboarding platform project that was six months behind schedule, 40% over budget, and had significant quality issues. The team was demoralized, stakeholders had lost confidence, and there was discussion of project cancellation. I started with a comprehensive assessment including technical debt analysis, stakeholder interviews, and team retrospectives to understand root causes. I discovered that unclear requirements, technical complexity underestimation, and insufficient testing had created a cascade of problems. I worked with stakeholders to redefine success criteria and establish realistic milestones based on current capabilities. I also restructured the team, bringing in additional expertise for critical areas and implementing better project management practices. Most importantly, I focused on rebuilding confidence through early wins - we shipped a minimal viable version that addressed core user needs within six weeks. I established regular stakeholder communication and transparent progress reporting that demonstrated steady improvement. Over the following months, we delivered a successful platform that improved customer activation by 35% and became a foundation for subsequent product features. The turnaround required balancing immediate delivery pressure with long-term sustainability, ultimately creating both project success and team growth.`;
+  }
+
+  if (questionText.includes('build a business case for a new initiative') || questionText.includes('business case')) {
+    return `I developed a business case for implementing automated testing infrastructure that required a $300K investment and six months of engineering time. The challenge was demonstrating ROI for infrastructure work that wouldn't immediately produce customer-visible features. I gathered comprehensive data on our current testing practices, including time spent on manual testing, bug rates in production, and customer impact of quality issues. I quantified the current costs: manual testing consumed 25% of engineering time, production bugs required an average of 12 hours to resolve, and quality issues were affecting customer satisfaction scores. I then projected the benefits of automated testing: 60% reduction in manual testing time, 40% reduction in production bugs, and improved feature velocity through faster feedback cycles. I created financial models showing break-even within 12 months and $500K annual savings thereafter. I also addressed potential objections by outlining implementation risks and mitigation strategies. To strengthen the case, I included competitive analysis showing how automated testing enabled faster innovation cycles. I presented multiple investment options with different scope and timeline trade-offs, giving executives flexibility in decision-making. The business case was approved, and the infrastructure investment delivered the projected benefits, validating the analysis and establishing credibility for future technical initiatives.`;
+  }
+
+  if (questionText.includes('manage competing deadlines and resource constraints') || questionText.includes('competing deadlines and resource constraints')) {
+    return `I faced simultaneous demands for a customer-critical security fix, a promised product feature for a major client, and infrastructure work needed to prevent system scalability issues. Each had legitimate urgency, but we only had 60% of the engineering capacity needed to address all three simultaneously. I started by conducting stakeholder meetings to understand the true constraints and consequences of each option. I discovered that the security fix was mandatory but could be scoped to minimal viable implementation, the product feature was contractually committed but had some flexibility in specific requirements, and the infrastructure work was critical but could be phased. I developed multiple scenarios showing different resource allocation strategies and their business implications. Working with stakeholders, we agreed on a sequence that prioritized the security fix, implemented the core product feature requirements with follow-up enhancements, and began infrastructure work that could be completed in parallel. I also negotiated additional resources from other teams for the security work and adjusted feature scope to focus on highest-value components. Throughout the process, I maintained transparent communication about trade-offs and progress. All three initiatives were successfully completed within acceptable timeframes, demonstrating that resource constraints can be managed through stakeholder collaboration and creative problem-solving.`;
   }
 
   return `As someone moving into more senior ${position} responsibilities, I focus on combining technical excellence with business leadership. I approach this by establishing clear strategic vision, building high-performing teams, and ensuring technical decisions drive measurable business value. My methodology emphasizes stakeholder alignment, data-driven decision making, and creating organizational capabilities that scale beyond individual contributions. This leadership approach aligns well with ${company}'s focus on both technical innovation and business results.`;
