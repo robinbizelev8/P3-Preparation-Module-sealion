@@ -5,6 +5,7 @@ import { Keyboard, Mic } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { toast } from "@/hooks/use-toast";
+import VoiceRecorder from "@/components/VoiceRecorder";
 import type { Response } from "@shared/schema";
 
 interface ResponseInterfaceProps {
@@ -16,7 +17,6 @@ interface ResponseInterfaceProps {
 export default function ResponseInterface({ sessionId, questionId, currentResponse }: ResponseInterfaceProps) {
   const [inputMode, setInputMode] = useState<'text' | 'voice'>('text');
   const [responseText, setResponseText] = useState(currentResponse?.responseText || '');
-  const [isRecording, setIsRecording] = useState(false);
   const queryClient = useQueryClient();
 
   // Auto-save functionality
@@ -63,29 +63,8 @@ export default function ResponseInterface({ sessionId, questionId, currentRespon
     });
   };
 
-  const handleVoiceToggle = async () => {
-    if (inputMode === 'voice') {
-      setInputMode('text');
-      setIsRecording(false);
-    } else {
-      setInputMode('voice');
-      // Start voice recording
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        setIsRecording(true);
-        // In a real implementation, you would handle voice recording here
-        toast({
-          title: "Voice Recording",
-          description: "Voice recording functionality would be implemented here.",
-        });
-      } catch (error) {
-        toast({
-          title: "Microphone Access",
-          description: "Unable to access microphone. Please enable microphone permissions.",
-          variant: "destructive",
-        });
-      }
-    }
+  const handleResponseChange = (text: string) => {
+    setResponseText(text);
   };
 
   return (
@@ -104,7 +83,7 @@ export default function ResponseInterface({ sessionId, questionId, currentRespon
           <Button
             variant={inputMode === 'voice' ? 'default' : 'outline'}
             size="sm"
-            onClick={handleVoiceToggle}
+            onClick={() => setInputMode('voice')}
           >
             <Mic className="w-4 h-4 mr-1" />
             Voice
@@ -117,24 +96,15 @@ export default function ResponseInterface({ sessionId, questionId, currentRespon
           className="w-full h-32 resize-none"
           placeholder="Start typing your response here or switch to voice mode..."
           value={responseText}
-          onChange={(e) => setResponseText(e.target.value)}
+          onChange={(e) => handleResponseChange(e.target.value)}
         />
       ) : (
-        <div className="w-full h-32 border border-gray-300 rounded-lg flex items-center justify-center bg-gray-50">
-          <div className="text-center">
-            {isRecording ? (
-              <div className="space-y-2">
-                <div className="w-8 h-8 bg-red-500 rounded-full mx-auto animate-pulse"></div>
-                <p className="text-sm text-gray-600">Recording...</p>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <Mic className="w-8 h-8 text-gray-400 mx-auto" />
-                <p className="text-sm text-gray-600">Click Voice button to start recording</p>
-              </div>
-            )}
-          </div>
-        </div>
+        <VoiceRecorder
+          value={responseText}
+          onChange={handleResponseChange}
+          placeholder="Start speaking or click the microphone button to begin recording..."
+          className="w-full"
+        />
       )}
     </div>
   );
