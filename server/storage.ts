@@ -1,4 +1,6 @@
-import { type Session, type Question, type Response, type WgllContent, type InsertSession, type InsertQuestion, type InsertResponse, type InsertWgllContent, type InterviewType, type STARGuidance } from "@shared/schema";
+import { type Session, type Question, type Response, type WgllContent, type InsertSession, type InsertQuestion, type InsertResponse, type InsertWgllContent, type InterviewType, type STARGuidance, sessions, questions, responses, wgllContent } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -22,21 +24,18 @@ export interface IStorage {
   createWgllContent(content: InsertWgllContent): Promise<WgllContent>;
 }
 
-export class MemStorage implements IStorage {
-  private sessions: Map<string, Session>;
-  private questions: Map<string, Question>;
-  private responses: Map<string, Response>;
-  private wgllContent: Map<string, WgllContent>;
+export class DatabaseStorage implements IStorage {
+  private seedingPromise: Promise<void>;
 
   constructor() {
-    this.sessions = new Map();
-    this.questions = new Map();
-    this.responses = new Map();
-    this.wgllContent = new Map();
-    this.seedQuestions();
+    this.seedingPromise = this.seedQuestions();
   }
 
-  private seedQuestions() {
+  private async ensureSeeded() {
+    await this.seedingPromise;
+  }
+
+  private async seedQuestions() {
     // Stage 1: Phone/Initial Screening (HR)
     const phoneScreeningQuestions: InsertQuestion[] = [
       {
@@ -298,126 +297,107 @@ export class MemStorage implements IStorage {
     ];
 
     // Seed all question types
-    [phoneScreeningQuestions, functionalTeamQuestions, hiringManagerQuestions, 
-     technicalSpecialistQuestions, executiveFinalQuestions].forEach(questions => {
-      questions.forEach(q => {
-        const id = randomUUID();
-        this.questions.set(id, { 
-          ...q, 
-          id,
-          tags: q.tags || [],
-          starGuidance: q.starGuidance || {}
-        });
-      });
-    });
+    await this.seedQuestionsToDatabase([
+      ...phoneScreeningQuestions,
+      ...functionalTeamQuestions, 
+      ...hiringManagerQuestions,
+      ...technicalSpecialistQuestions, 
+      ...executiveFinalQuestions
+    ]);
+  }
+
+  private async seedQuestionsToDatabase(questionList: InsertQuestion[]) {
+    try {
+      // Check if questions already exist to avoid duplicates
+      const existingQuestions = await db.select().from(questions).limit(1);
+      if (existingQuestions.length > 0) {
+        return; // Questions already seeded
+      }
+
+      // Insert all questions
+      await db.insert(questions).values(questionList);
+    } catch (error) {
+      console.log('Questions may already be seeded:', error);
+    }
   }
 
   async getSession(id: string): Promise<Session | undefined> {
-    return this.sessions.get(id);
+    const [session] = await db.select().from(sessions).where(eq(sessions.id, id));
+    return session || undefined;
   }
 
   async createSession(insertSession: InsertSession): Promise<Session> {
-    const id = randomUUID();
-    const session: Session = {
-      ...insertSession,
-      id,
-      currentQuestionIndex: insertSession.currentQuestionIndex ?? 0,
-      totalQuestions: insertSession.totalQuestions ?? 12,
-      position: insertSession.position ?? null,
-      company: insertSession.company ?? null,
-      interviewType: insertSession.interviewType ?? null,
-      responses: insertSession.responses ?? [],
-      evaluationScores: insertSession.evaluationScores ?? {},
-      completedAt: insertSession.completedAt ?? null,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-    this.sessions.set(id, session);
+    const [session] = await db
+      .insert(sessions)
+      .values(insertSession)
+      .returning();
     return session;
   }
 
   async updateSession(id: string, updates: Partial<Session>): Promise<Session> {
-    const session = this.sessions.get(id);
-    if (!session) throw new Error('Session not found');
+    const [session] = await db
+      .update(sessions)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(sessions.id, id))
+      .returning();
     
-    const updatedSession = {
-      ...session,
-      ...updates,
-      updatedAt: new Date(),
-    };
-    this.sessions.set(id, updatedSession);
-    return updatedSession;
+    if (!session) throw new Error('Session not found');
+    return session;
   }
 
   async getQuestionsByType(type: InterviewType): Promise<Question[]> {
-    return Array.from(this.questions.values()).filter(q => q.type === type);
+    await this.ensureSeeded();
+    return await db.select().from(questions).where(eq(questions.type, type));
   }
 
   async getQuestion(id: string): Promise<Question | undefined> {
-    return this.questions.get(id);
+    const [question] = await db.select().from(questions).where(eq(questions.id, id));
+    return question || undefined;
   }
 
   async createQuestion(insertQuestion: InsertQuestion): Promise<Question> {
-    const id = randomUUID();
-    const question: Question = { 
-      ...insertQuestion, 
-      id,
-      tags: insertQuestion.tags ?? [],
-      starGuidance: insertQuestion.starGuidance ?? {}
-    };
-    this.questions.set(id, question);
+    const [question] = await db
+      .insert(questions)
+      .values(insertQuestion)
+      .returning();
     return question;
   }
 
   async getResponsesBySession(sessionId: string): Promise<Response[]> {
-    return Array.from(this.responses.values()).filter(r => r.sessionId === sessionId);
+    return await db.select().from(responses).where(eq(responses.sessionId, sessionId));
   }
 
   async createResponse(insertResponse: InsertResponse): Promise<Response> {
-    const id = randomUUID();
-    const response: Response = {
-      ...insertResponse,
-      id,
-      responseText: insertResponse.responseText ?? null,
-      responseAudio: insertResponse.responseAudio ?? null,
-      feedback: insertResponse.feedback ?? {},
-      evaluationScores: insertResponse.evaluationScores ?? {},
-      timeSpent: insertResponse.timeSpent ?? null,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-    this.responses.set(id, response);
+    const [response] = await db
+      .insert(responses)
+      .values(insertResponse)
+      .returning();
     return response;
   }
 
   async updateResponse(id: string, updates: Partial<Response>): Promise<Response> {
-    const response = this.responses.get(id);
-    if (!response) throw new Error('Response not found');
+    const [response] = await db
+      .update(responses)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(responses.id, id))
+      .returning();
     
-    const updatedResponse = {
-      ...response,
-      ...updates,
-      updatedAt: new Date(),
-    };
-    this.responses.set(id, updatedResponse);
-    return updatedResponse;
+    if (!response) throw new Error('Response not found');
+    return response;
   }
 
   async getWgllContent(questionId: string): Promise<WgllContent | undefined> {
-    return Array.from(this.wgllContent.values()).find(w => w.questionId === questionId);
+    const [content] = await db.select().from(wgllContent).where(eq(wgllContent.questionId, questionId));
+    return content || undefined;
   }
 
   async createWgllContent(insertWgllContent: InsertWgllContent): Promise<WgllContent> {
-    const id = randomUUID();
-    const content: WgllContent = { 
-      ...insertWgllContent, 
-      id,
-      expertTips: insertWgllContent.expertTips ?? [],
-      performanceMetrics: insertWgllContent.performanceMetrics ?? {}
-    };
-    this.wgllContent.set(id, content);
+    const [content] = await db
+      .insert(wgllContent)
+      .values(insertWgllContent)
+      .returning();
     return content;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
