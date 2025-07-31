@@ -1,5 +1,5 @@
 // Sea Lion API integration for AI-powered feedback
-const SEA_LION_API_URL = "https://api.aisingapore.org/v1/chat/completions";
+const SEA_LION_API_URL = "https://api.sea-lion.ai/v1/chat/completions";
 const SEA_LION_API_KEY = process.env.SEA_LION_API_KEY || "";
 
 interface FeedbackRequest {
@@ -75,7 +75,7 @@ Return only the JSON object, no additional text.`;
         'Authorization': `Bearer ${SEA_LION_API_KEY}`
       },
       body: JSON.stringify({
-        model: "sea-lion-7b-instruct",
+        model: "aisingapore/Gemma-SEA-LION-v3-9B-IT",
         messages: [
           {
             role: "system",
