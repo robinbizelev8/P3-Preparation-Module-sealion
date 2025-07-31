@@ -1,0 +1,226 @@
+import { useState } from "react";
+import { useLocation } from "wouter";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { toast } from "@/hooks/use-toast";
+import { Code, Users, TrendingUp, Building } from "lucide-react";
+import type { InterviewType } from "@shared/schema";
+
+const interviewTypes = [
+  { value: 'technical' as InterviewType, label: 'Technical Round', icon: Code, description: 'Data structures, algorithms, system design' },
+  { value: 'behavioral' as InterviewType, label: 'Behavioral Round', icon: Users, description: 'Culture fit, teamwork, communication' },
+  { value: 'management' as InterviewType, label: 'Management Round', icon: TrendingUp, description: 'Leadership, strategy, team management' },
+  { value: 'executive' as InterviewType, label: 'Executive Round', icon: Building, description: 'Vision, business impact, stakeholder management' },
+];
+
+export default function Home() {
+  const [, setLocation] = useLocation();
+  const [selectedType, setSelectedType] = useState<InterviewType | ''>('');
+  const [position, setPosition] = useState('');
+  const [company, setCompany] = useState('');
+
+  const createSessionMutation = useMutation({
+    mutationFn: async (sessionData: any) => {
+      const response = await apiRequest('POST', '/api/sessions', sessionData);
+      return response.json();
+    },
+    onSuccess: (session) => {
+      toast({
+        title: "Session Created",
+        description: "Your interview preparation session has been started.",
+      });
+      setLocation(`/practice/${session.id}`);
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: "Failed to create session. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleStartSession = () => {
+    if (!selectedType || !position || !company) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all fields to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    createSessionMutation.mutate({
+      userId: 'user-1', // In production, this would come from authentication
+      stage: 'practice',
+      interviewType: selectedType,
+      position,
+      company,
+      totalQuestions: 12,
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between py-4">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-primary-blue rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-lg">P³</span>
+              </div>
+              <h1 className="text-xl font-semibold text-gray-900">Interview Academy</h1>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            Master Your Interview Skills
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Practice with AI-powered feedback, STAR framework guidance, and expert insights 
+            to ace your next interview.
+          </p>
+        </div>
+
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle>Setup Your Practice Session</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Position and Company */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="position">Position</Label>
+                <Input
+                  id="position"
+                  placeholder="e.g., Senior Software Engineer"
+                  value={position}
+                  onChange={(e) => setPosition(e.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="company">Company</Label>
+                <Input
+                  id="company"
+                  placeholder="e.g., Microsoft"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                />
+              </div>
+            </div>
+
+            {/* Interview Type Selection */}
+            <div className="space-y-2">
+              <Label>Interview Type</Label>
+              <Select value={selectedType} onValueChange={(value) => setSelectedType(value as InterviewType)}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select interview type" />
+                </SelectTrigger>
+                <SelectContent>
+                  {interviewTypes.map((type) => (
+                    <SelectItem key={type.value} value={type.value}>
+                      {type.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Interview Type Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {interviewTypes.map((type) => {
+                const Icon = type.icon;
+                const isSelected = selectedType === type.value;
+                
+                return (
+                  <Card
+                    key={type.value}
+                    className={`cursor-pointer transition-all hover:shadow-md ${
+                      isSelected ? 'ring-2 ring-primary-blue bg-blue-50' : ''
+                    }`}
+                    onClick={() => setSelectedType(type.value)}
+                  >
+                    <CardContent className="p-4">
+                      <div className="flex items-start space-x-3">
+                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                          isSelected ? 'bg-primary-blue' : 'bg-gray-100'
+                        }`}>
+                          <Icon className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-gray-600'}`} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-sm font-semibold text-gray-900 mb-1">
+                            {type.label}
+                          </h3>
+                          <p className="text-xs text-gray-600">
+                            {type.description}
+                          </p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+
+            <Button
+              className="w-full py-3 text-lg"
+              onClick={handleStartSession}
+              disabled={createSessionMutation.isPending || !selectedType || !position || !company}
+            >
+              {createSessionMutation.isPending ? "Starting Session..." : "Start Practice Session"}
+            </Button>
+          </CardContent>
+        </Card>
+
+        {/* Features Preview */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="text-center">
+            <CardContent className="p-6">
+              <div className="w-12 h-12 bg-success-green rounded-full flex items-center justify-center mx-auto mb-4">
+                <Code className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="font-semibold text-gray-900 mb-2">AI-Powered Feedback</h3>
+              <p className="text-sm text-gray-600">
+                Get instant, intelligent feedback on your responses with actionable improvement suggestions.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="text-center">
+            <CardContent className="p-6">
+              <div className="w-12 h-12 bg-warning-yellow rounded-full flex items-center justify-center mx-auto mb-4">
+                <TrendingUp className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="font-semibold text-gray-900 mb-2">STAR Framework</h3>
+              <p className="text-sm text-gray-600">
+                Master the STAR method with guided prompts and real-time structure analysis.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="text-center">
+            <CardContent className="p-6">
+              <div className="w-12 h-12 bg-purple-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                <Building className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="font-semibold text-gray-900 mb-2">Expert Examples</h3>
+              <p className="text-sm text-gray-600">
+                Access model answers and expert tips after completing your practice session.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+    </div>
+  );
+}

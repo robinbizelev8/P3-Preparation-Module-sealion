@@ -1,0 +1,115 @@
+import { sql } from "drizzle-orm";
+import { pgTable, text, varchar, integer, jsonb, timestamp, boolean } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const sessions = pgTable("sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: text("user_id").notNull(),
+  stage: text("stage").notNull(), // 'setup', 'stage-selection', 'practice', 'review', 'complete'
+  currentQuestionIndex: integer("current_question_index").default(0),
+  totalQuestions: integer("total_questions").default(12),
+  interviewType: text("interview_type"), // 'technical', 'behavioral', 'management', 'executive'
+  position: text("position"),
+  company: text("company"),
+  responses: jsonb("responses").default([]), // Array of question responses
+  evaluationScores: jsonb("evaluation_scores").default({}), // Star ratings for criteria
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const questions = pgTable("questions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  type: text("type").notNull(), // 'technical', 'behavioral', 'management', 'executive'
+  question: text("question").notNull(),
+  tags: jsonb("tags").default([]), // Array of skill tags
+  difficulty: text("difficulty").notNull(), // 'easy', 'medium', 'hard'
+  starGuidance: jsonb("star_guidance").default({}), // STAR framework guidance
+});
+
+export const responses = pgTable("responses", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionId: varchar("session_id").references(() => sessions.id).notNull(),
+  questionId: varchar("question_id").references(() => questions.id).notNull(),
+  responseText: text("response_text"),
+  responseAudio: text("response_audio"), // URL to audio file
+  inputMode: text("input_mode").notNull(), // 'text' or 'voice'
+  feedback: jsonb("feedback").default({}), // AI-generated feedback
+  evaluationScores: jsonb("evaluation_scores").default({}), // Individual question scores
+  timeSpent: integer("time_spent"), // seconds
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const wgllContent = pgTable("wgll_content", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  questionId: varchar("question_id").references(() => questions.id).notNull(),
+  modelAnswer: text("model_answer").notNull(),
+  expertTips: jsonb("expert_tips").default([]), // Array of tips
+  performanceMetrics: jsonb("performance_metrics").default({}),
+});
+
+// Insert schemas
+export const insertSessionSchema = createInsertSchema(sessions).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertQuestionSchema = createInsertSchema(questions).omit({
+  id: true,
+});
+
+export const insertResponseSchema = createInsertSchema(responses).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertWgllContentSchema = createInsertSchema(wgllContent).omit({
+  id: true,
+});
+
+// Types
+export type Session = typeof sessions.$inferSelect;
+export type Question = typeof questions.$inferSelect;
+export type Response = typeof responses.$inferSelect;
+export type WgllContent = typeof wgllContent.$inferSelect;
+
+export type InsertSession = z.infer<typeof insertSessionSchema>;
+export type InsertQuestion = z.infer<typeof insertQuestionSchema>;
+export type InsertResponse = z.infer<typeof insertResponseSchema>;
+export type InsertWgllContent = z.infer<typeof insertWgllContentSchema>;
+
+// Additional types for frontend
+export type InterviewStage = 'setup' | 'stage-selection' | 'practice' | 'review' | 'complete';
+export type InterviewType = 'technical' | 'behavioral' | 'management' | 'executive';
+export type InputMode = 'text' | 'voice';
+export type Difficulty = 'easy' | 'medium' | 'hard';
+
+export type EvaluationCriteria = {
+  technicalDepth: number;
+  problemSolving: number;
+  communication: number;
+  leadershipImpact: number;
+  resultsFocused: number;
+};
+
+export type STARGuidance = {
+  situation: string;
+  task: string;
+  action: string;
+  result: string;
+};
+
+export type FeedbackItem = {
+  type: 'positive' | 'improvement';
+  message: string;
+};
+
+export type SessionData = Session & {
+  currentQuestion?: Question;
+  allQuestions?: Question[];
+  currentResponse?: Response;
+};
