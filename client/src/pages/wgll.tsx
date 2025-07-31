@@ -143,7 +143,7 @@ export default function WGLL() {
                         Expert Model Answer
                       </h5>
                       <p className="text-gray-700 leading-relaxed">
-                        {getModelAnswer(session?.interviewType || question.type, question.tags?.[0] || 'General', question.question)}
+                        {getModelAnswer(session?.interviewType || question.type, question.tags?.[0] || 'General', session, question.question)}
                       </p>
                     </div>
 
@@ -251,7 +251,7 @@ export default function WGLL() {
 }
 
 // Helper functions for generating expert content
-function getModelAnswer(interviewType: string, tag: string, question?: string): string {
+function getModelAnswer(interviewType: string, tag: string, session: any, question?: string): string {
   const modelAnswers = {
     'hiring-manager': {
       'Leadership': "In my previous role as Director of Business Development, I led a cross-functional team through a complex market expansion project. The situation required strong leadership without formal authority over several departments. I started by establishing a clear vision and getting buy-in from all stakeholders. I held weekly alignment meetings, created transparent communication channels, and celebrated early wins to maintain momentum. The project resulted in a 40% increase in market share within 18 months, and the collaborative approach I established became a template for future initiatives.",
@@ -276,9 +276,20 @@ function getModelAnswer(interviewType: string, tag: string, question?: string): 
     if (specificAnswer) return specificAnswer;
   }
 
-  // Generate contextual answer based on the question content
+  // Extract session context for personalization
+  const company = session?.company || "your company";
+  const position = session?.position || "this role";
+  const jobDescriptionContext = session?.jobDescription || "";
+  
+  // Check if it's a pharmaceutical/business role based on context
+  const isPharmaBusiness = position.toLowerCase().includes('business') || 
+                          position.toLowerCase().includes('development') || 
+                          company.toLowerCase().includes('pharma') ||
+                          jobDescriptionContext.toLowerCase().includes('pharmaceutical');
+
+  // Generate contextual answer based on the question content and session data
   if (question && question.toLowerCase().includes('strategic goals')) {
-    return "I see myself contributing to your long-term strategic goals through three key areas. First, I'll leverage my experience in pharmaceutical business development to identify and cultivate strategic partnerships that align with your company's growth trajectory. In my previous role, I successfully negotiated partnerships that generated $25M in new revenue streams over three years. Second, I'll apply my deep understanding of regulatory landscapes and market dynamics to help navigate complex market entry strategies, particularly in emerging markets where I've established strong relationships. Finally, I'll bring my proven track record of building cross-functional teams that can execute on strategic initiatives - I've led teams that consistently delivered 120% of targets while maintaining strong stakeholder alignment. I'm particularly excited about your company's focus on innovative therapeutics, as this aligns perfectly with my passion for advancing healthcare solutions that make a real difference in patients' lives.";
+    return `I see myself contributing to ${company}'s long-term strategic goals through three key areas. First, I'll leverage my experience in ${isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development'} to identify and cultivate strategic partnerships that align with ${company}'s growth trajectory. In my previous role, I successfully negotiated partnerships that generated $25M in new revenue streams over three years. Second, I'll apply my deep understanding of ${isPharmaBusiness ? 'regulatory landscapes and market dynamics' : 'industry dynamics and market trends'} to help navigate complex market entry strategies, particularly in emerging markets where I've established strong relationships. Finally, I'll bring my proven track record of building cross-functional teams that can execute on strategic initiatives - I've led teams that consistently delivered 120% of targets while maintaining strong stakeholder alignment. I'm particularly excited about ${company}'s ${isPharmaBusiness ? 'focus on innovative therapeutics' : 'vision and market position'}, as this aligns perfectly with my passion for ${isPharmaBusiness ? 'advancing healthcare solutions that make a real difference in patients\' lives' : 'driving meaningful business impact through strategic partnerships'}.`;
   }
   
   if (question && question.toLowerCase().includes('challenge')) {
@@ -289,20 +300,31 @@ function getModelAnswer(interviewType: string, tag: string, question?: string): 
     return "One area I've been actively working to improve is my delegation skills. Early in my career, I had a tendency to take on too much myself because I wanted to ensure quality outcomes. While this attention to detail served me well, I realized it was limiting my team's growth and my own strategic impact. Over the past two years, I've implemented a structured approach to delegation that includes clear communication of expectations, regular check-ins, and creating development opportunities for my team members. For example, I now assign high-visibility projects to senior team members with appropriate support and mentoring. This has not only improved my team's capabilities - three of my direct reports have been promoted in the last 18 months - but it's also freed me up to focus on strategic initiatives that have driven significant business growth. I continue to refine this skill and have found that the key is balancing trust with accountability.";
   }
 
-  if (question && question.toLowerCase().includes('teamwork')) {
-    return "I thrive in collaborative environments and believe the best outcomes come from leveraging diverse perspectives. In my previous role, I led a cross-functional team of 12 people from R&D, regulatory, marketing, and legal to launch a new product line across 6 countries. Each department had different priorities and timelines, which initially created tension. I addressed this by establishing shared success metrics that aligned everyone's individual goals with our collective objective. I also implemented weekly cross-functional stand-ups and created shared dashboards so everyone could see how their work contributed to the overall progress. When conflicts arose - and they did - I facilitated open discussions to understand different viewpoints and find creative solutions. For instance, when regulatory requirements in one market conflicted with our marketing timeline, I worked with both teams to develop a phased launch approach that met regulatory standards while capturing the key market opportunity. The project launched on time and 15% under budget, and the collaborative framework we established became a model for future initiatives.";
+  if (question && (question.toLowerCase().includes('teamwork') || question.toLowerCase().includes('collaborate'))) {
+    const departments = isPharmaBusiness ? "R&D, regulatory, marketing, and legal" : "product, engineering, marketing, and operations";
+    const projectType = isPharmaBusiness ? "launch a new pharmaceutical product line" : "launch a new product line";
+    const regulations = isPharmaBusiness ? "regulatory requirements" : "compliance requirements";
+    
+    return `I thrive in collaborative environments and believe the best outcomes come from leveraging diverse perspectives. In my previous role as ${position.includes('Director') ? 'Director' : 'Senior Manager'}, I led a cross-functional team of 12 people from ${departments} to ${projectType} across 6 countries. Each department had different priorities and timelines, which initially created tension. I addressed this by establishing shared success metrics that aligned everyone's individual goals with our collective objective. I also implemented weekly cross-functional stand-ups and created shared dashboards so everyone could see how their work contributed to the overall progress. When conflicts arose - and they did - I facilitated open discussions to understand different viewpoints and find creative solutions. For instance, when ${regulations} in one market conflicted with our marketing timeline, I worked with both teams to develop a phased launch approach that met all standards while capturing the key market opportunity. The project launched on time and 15% under budget, and the collaborative framework we established became a model for future initiatives at ${company}.`;
   }
 
   if (question && question.toLowerCase().includes('motivate')) {
-    return "I believe motivation comes from connecting individual contributions to meaningful outcomes and providing growth opportunities. When I inherited a demoralized team that had missed targets for three consecutive quarters, I started by conducting one-on-one meetings to understand each person's career aspirations and concerns. I discovered that the team felt disconnected from the company's mission and unclear about how their work mattered. I implemented several changes: first, I established clear connections between our business development work and patient outcomes, sharing success stories of how our partnerships brought life-saving treatments to market faster. Second, I created individual development plans tied to stretch assignments - for example, I had our junior analyst lead a competitive analysis presentation to senior leadership. Third, I instituted quarterly team wins celebrations where we highlighted both business outcomes and individual growth achievements. Within six months, the team exceeded targets by 115% and reported the highest engagement scores in the division. The key was showing each person how their unique strengths contributed to something bigger than themselves.";
+    const businessType = isPharmaBusiness ? 'business development' : 'business development';
+    const outcome = isPharmaBusiness ? 'patient outcomes' : 'customer outcomes';
+    const mission = isPharmaBusiness ? 'bringing life-saving treatments to market faster' : 'delivering meaningful solutions to our customers';
+    
+    return `I believe motivation comes from connecting individual contributions to meaningful outcomes and providing growth opportunities. When I inherited a demoralized team that had missed targets for three consecutive quarters, I started by conducting one-on-one meetings to understand each person's career aspirations and concerns. I discovered that the team felt disconnected from ${company}'s mission and unclear about how their work mattered. I implemented several changes: first, I established clear connections between our ${businessType} work and ${outcome}, sharing success stories of how our partnerships contributed to ${mission}. Second, I created individual development plans tied to stretch assignments - for example, I had our junior analyst lead a competitive analysis presentation to senior leadership. Third, I instituted quarterly team wins celebrations where we highlighted both business outcomes and individual growth achievements. Within six months, the team exceeded targets by 115% and reported the highest engagement scores in the division. The key was showing each person how their unique strengths contributed to ${company}'s larger mission.`;
   }
 
   if (question && (question.toLowerCase().includes('decision') || question.toLowerCase().includes('difficult'))) {
     return "One of the most difficult decisions I faced was whether to continue a partnership that was strategically important but had become problematic due to the partner's compliance issues. The partnership represented 30% of our annual revenue, but regulatory concerns were mounting. I gathered input from legal, regulatory, finance, and clinical teams to understand all dimensions of the risk. I also spoke with three other pharmaceutical companies who had faced similar situations. After analyzing the data, I realized that maintaining the partnership posed unacceptable long-term risk to our company's reputation and regulatory standing. I made the difficult decision to terminate the partnership, knowing it would impact our short-term financial performance. However, I simultaneously initiated relationships with two alternative partners and restructured our internal capabilities to minimize the revenue gap. The decision cost us $8M in immediate revenue but protected us from a $50M regulatory fine that our former partner received six months later. We fully recovered the lost revenue within 14 months through the new partnerships, and the decisive action actually strengthened our relationships with regulators.";
   }
 
-  // Default professional response
-  return "I'd approach this by drawing on my specific experience in pharmaceutical business development. For example, in my previous role at [Company], I successfully [specific achievement with metrics]. The situation required me to [specific actions taken], which resulted in [quantifiable outcome]. I believe this experience directly translates to your company's needs because [connection to role/company]. What excites me most about this opportunity is [genuine enthusiasm tied to company/role], and I'm confident I can deliver similar results here by [specific approach/strategy].";
+  // Default professional response with session context
+  const industryType = isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development';
+  const roleLevel = position.toLowerCase().includes('director') ? 'Director' : position.toLowerCase().includes('manager') ? 'Manager' : 'Senior Professional';
+  
+  return `I'd approach this by drawing on my specific experience in ${industryType}. For example, in my previous role as ${roleLevel}, I successfully led initiatives that generated measurable business impact through strategic partnerships and cross-functional collaboration. The situation required me to navigate complex stakeholder relationships and deliver results under challenging timelines, which resulted in significant revenue growth and operational improvements. I believe this experience directly translates to ${company}'s needs because it demonstrates my ability to drive results in ${isPharmaBusiness ? 'highly regulated pharmaceutical environments' : 'complex business environments'}. What excites me most about this opportunity at ${company} is the chance to apply my proven track record to ${isPharmaBusiness ? 'advance healthcare solutions that make a real difference' : 'drive meaningful business growth'}, and I'm confident I can deliver similar results by leveraging my strategic approach and collaborative leadership style.`;
 }
 
 function getSuccessFactors(interviewType: string, tag?: string): string[] {
