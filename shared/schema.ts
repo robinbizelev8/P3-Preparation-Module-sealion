@@ -12,11 +12,23 @@ export const sessions = pgTable("sessions", {
   interviewType: text("interview_type"), // 'phone-screening', 'functional-team', 'hiring-manager', 'technical-specialist', 'executive-final'
   position: text("position"),
   company: text("company"),
+  jobDescriptionId: varchar("job_description_id"), // Reference to uploaded JD
   responses: jsonb("responses").default([]), // Array of question responses
   evaluationScores: jsonb("evaluation_scores").default({}), // Star ratings for criteria
   completedAt: timestamp("completed_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const jobDescriptions = pgTable("job_descriptions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: text("user_id").notNull(),
+  fileName: text("file_name").notNull(),
+  fileUrl: text("file_url").notNull(), // URL to stored file
+  extractedText: text("extracted_text"), // Extracted text content for AI processing
+  fileSize: integer("file_size"),
+  mimeType: text("mime_type"),
+  uploadedAt: timestamp("uploaded_at").defaultNow(),
 });
 
 export const questions = pgTable("questions", {
@@ -55,6 +67,8 @@ export const insertSessionSchema = createInsertSchema(sessions).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  jobDescriptionId: z.string().nullable().optional(),
 });
 
 export const insertQuestionSchema = createInsertSchema(questions).omit({
@@ -71,16 +85,23 @@ export const insertWgllContentSchema = createInsertSchema(wgllContent).omit({
   id: true,
 });
 
+export const insertJobDescriptionSchema = createInsertSchema(jobDescriptions).omit({
+  id: true,
+  uploadedAt: true,
+});
+
 // Types
 export type Session = typeof sessions.$inferSelect;
 export type Question = typeof questions.$inferSelect;
 export type Response = typeof responses.$inferSelect;
 export type WgllContent = typeof wgllContent.$inferSelect;
+export type JobDescription = typeof jobDescriptions.$inferSelect;
 
 export type InsertSession = z.infer<typeof insertSessionSchema>;
 export type InsertQuestion = z.infer<typeof insertQuestionSchema>;
 export type InsertResponse = z.infer<typeof insertResponseSchema>;
 export type InsertWgllContent = z.infer<typeof insertWgllContentSchema>;
+export type InsertJobDescription = z.infer<typeof insertJobDescriptionSchema>;
 
 // Additional types for frontend
 export type InterviewStage = 'setup' | 'stage-selection' | 'practice' | 'review' | 'complete';

@@ -1,4 +1,4 @@
-import { type Session, type Question, type Response, type WgllContent, type InsertSession, type InsertQuestion, type InsertResponse, type InsertWgllContent, type InterviewType, type STARGuidance, sessions, questions, responses, wgllContent } from "@shared/schema";
+import { type Session, type Question, type Response, type WgllContent, type JobDescription, type InsertSession, type InsertQuestion, type InsertResponse, type InsertWgllContent, type InsertJobDescription, type InterviewType, type STARGuidance, sessions, questions, responses, wgllContent, jobDescriptions } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -22,6 +22,12 @@ export interface IStorage {
   // WGLL content
   getWgllContent(questionId: string): Promise<WgllContent | undefined>;
   createWgllContent(content: InsertWgllContent): Promise<WgllContent>;
+  
+  // Job Description management
+  getJobDescription(id: string): Promise<JobDescription | undefined>;
+  getJobDescriptionsByUser(userId: string): Promise<JobDescription[]>;
+  createJobDescription(jobDescription: InsertJobDescription): Promise<JobDescription>;
+  deleteJobDescription(id: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -397,6 +403,27 @@ export class DatabaseStorage implements IStorage {
       .values(insertWgllContent)
       .returning();
     return content;
+  }
+
+  async getJobDescription(id: string): Promise<JobDescription | undefined> {
+    const [jobDescription] = await db.select().from(jobDescriptions).where(eq(jobDescriptions.id, id));
+    return jobDescription || undefined;
+  }
+
+  async getJobDescriptionsByUser(userId: string): Promise<JobDescription[]> {
+    return await db.select().from(jobDescriptions).where(eq(jobDescriptions.userId, userId));
+  }
+
+  async createJobDescription(insertJobDescription: InsertJobDescription): Promise<JobDescription> {
+    const [jobDescription] = await db
+      .insert(jobDescriptions)
+      .values(insertJobDescription)
+      .returning();
+    return jobDescription;
+  }
+
+  async deleteJobDescription(id: string): Promise<void> {
+    await db.delete(jobDescriptions).where(eq(jobDescriptions.id, id));
   }
 }
 

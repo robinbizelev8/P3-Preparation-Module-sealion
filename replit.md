@@ -125,3 +125,10 @@ The application follows a modern full-stack architecture with strong typing, com
   - Stage 5: Executive alignment and long-term vision questions
 - **Schema Updates**: Modified database schema and TypeScript types to support new interview stage structure
 - **Storage Layer Enhancement**: Fixed type safety issues and implemented proper handling of optional fields
+- **Job Description Upload Feature**: Added comprehensive JD upload functionality
+  - File upload with drag-and-drop interface supporting PDF, TXT, DOC, DOCX formats
+  - PostgreSQL storage for job description metadata and text extraction
+  - Integration with practice sessions for AI-tailored feedback
+  - File management with view, download, and delete capabilities
+  - Static file serving for uploaded documents
+  - UI components for seamless user experience

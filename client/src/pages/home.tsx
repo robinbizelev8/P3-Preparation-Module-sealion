@@ -9,7 +9,8 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { toast } from "@/hooks/use-toast";
 import { Phone, Users, TrendingUp, Code, Building } from "lucide-react";
-import type { InterviewType } from "@shared/schema";
+import type { InterviewType, JobDescription } from "@shared/schema";
+import JobDescriptionUpload from "@/components/JobDescriptionUpload";
 
 const interviewTypes = [
   { value: 'phone-screening' as InterviewType, label: 'Stage 1: Phone/Initial Screening (HR)', icon: Phone, description: 'Basic qualifications, culture fit, salary expectations' },
@@ -24,6 +25,7 @@ export default function Home() {
   const [selectedType, setSelectedType] = useState<InterviewType | ''>('');
   const [position, setPosition] = useState('');
   const [company, setCompany] = useState('');
+  const [selectedJobDescription, setSelectedJobDescription] = useState<JobDescription | null>(null);
 
   const createSessionMutation = useMutation({
     mutationFn: async (sessionData: any) => {
@@ -62,6 +64,7 @@ export default function Home() {
       interviewType: selectedType,
       position,
       company,
+      jobDescriptionId: selectedJobDescription?.id || null,
       totalQuestions: 12,
     });
   };
@@ -182,6 +185,13 @@ export default function Home() {
             </Button>
           </CardContent>
         </Card>
+
+        {/* Job Description Upload */}
+        <JobDescriptionUpload
+          userId="user-1"
+          selectedJobDescriptionId={selectedJobDescription?.id}
+          onJobDescriptionSelect={setSelectedJobDescription}
+        />
 
         {/* Features Preview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
