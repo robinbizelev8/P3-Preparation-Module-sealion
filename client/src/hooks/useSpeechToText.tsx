@@ -31,6 +31,9 @@ export function useSpeechToText(options: SpeechToTextOptions = {}): UseSpeechToT
   const [interimTranscript, setInterimTranscript] = useState('');
   const [finalTranscript, setFinalTranscript] = useState('');
   const [error, setError] = useState<string | null>(null);
+  
+  // Add a confidence threshold for better accuracy
+  const CONFIDENCE_THRESHOLD = 0.7;
 
   const recognitionRef = useRef<any>(null);
   const isSupported = typeof window !== 'undefined' && 
@@ -62,11 +65,17 @@ export function useSpeechToText(options: SpeechToTextOptions = {}): UseSpeechToT
       let finalTranscript = '';
 
       for (let i = event.resultIndex; i < event.results.length; i++) {
-        const transcript = event.results[i][0].transcript;
-        if (event.results[i].isFinal) {
-          finalTranscript += transcript + ' ';
-        } else {
-          interimTranscript += transcript;
+        const result = event.results[i];
+        const transcript = result[0].transcript;
+        const confidence = result[0].confidence || 1;
+        
+        // Only accept results with sufficient confidence
+        if (confidence >= CONFIDENCE_THRESHOLD || result.isFinal) {
+          if (result.isFinal) {
+            finalTranscript += transcript + ' ';
+          } else {
+            interimTranscript += transcript;
+          }
         }
       }
 
