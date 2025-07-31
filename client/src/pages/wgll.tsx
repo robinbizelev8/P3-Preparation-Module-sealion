@@ -277,13 +277,32 @@ export default function WGLL() {
   );
 }
 
-// Clean model answer generation based on exact question matching
+// Clean model answer generation based on exact question matching and interview stage
 function getModelAnswer(question: any, session: any): string {
   const company = session?.company || "the company";
   const position = session?.position || "this role";
   const questionText = question.question.toLowerCase();
+  const interviewType = session?.interviewType || "";
 
-  // Phone/Initial Screening Questions
+  // Stage-specific answers based on interview type
+  if (interviewType === 'phone-screening') {
+    return getPhoneScreeningAnswer(questionText, company, position);
+  } else if (interviewType === 'functional-team') {
+    return getFunctionalTeamAnswer(questionText, company, position);
+  } else if (interviewType === 'hiring-manager') {
+    return getHiringManagerAnswer(questionText, company, position);
+  } else if (interviewType === 'technical-specialist') {
+    return getTechnicalSpecialistAnswer(questionText, company, position);
+  } else if (interviewType === 'executive-final') {
+    return getExecutiveFinalAnswer(questionText, company, position);
+  }
+
+  // Default fallback
+  return getDefaultAnswer(questionText, company, position);
+}
+
+// Phone/Initial Screening specific answers
+function getPhoneScreeningAnswer(questionText: string, company: string, position: string): string {
   if (questionText.includes('tell me about yourself')) {
     return `I'm a passionate ${position} with 5+ years of experience building scalable systems and leading cross-functional teams. What initially drew me to technology was the opportunity to solve complex problems that have real business impact. In my current role, I've been responsible for architecting and deploying systems that process millions of data points daily, directly contributing to measurable improvements in performance metrics. I'm particularly excited about ${company} because of your leadership in innovation and commitment to responsible technology development. The opportunity to work on cutting-edge projects while contributing to solutions that benefit millions of users aligns perfectly with my career goals. I thrive in collaborative environments where I can both contribute my technical expertise and learn from diverse perspectives.`;
   }
@@ -494,4 +513,101 @@ function getSuccessFactors(question: any, session: any): string[] {
     "Demonstrate stakeholder management and transparent communication throughout the process",
     "Connect experience directly to the company's specific challenges and strategic objectives"
   ];
+}
+
+// Functional/Team Interview specific answers
+function getFunctionalTeamAnswer(questionText: string, company: string, position: string): string {
+  if (questionText.includes('tell me about yourself')) {
+    return `I'm a collaborative ${position} with 5+ years of experience building cross-functional partnerships and delivering team-based solutions. What drives me in team environments is the opportunity to combine diverse perspectives into breakthrough outcomes. In my current role, I work closely with product managers, designers, and other engineers to transform complex requirements into scalable solutions. For example, I recently led a cross-functional initiative that improved our deployment pipeline, reducing release cycles by 40% while increasing team productivity. What excites me about ${company} is your reputation for fostering collaborative innovation and empowering teams to take ownership of end-to-end solutions. I thrive in environments where knowledge sharing and collective problem-solving drive results, and I'm particularly drawn to how ${company} structures teams around shared outcomes rather than just individual contributions.`;
+  }
+
+  if (questionText.includes('describe your experience working') && (questionText.includes('cross-functional') || questionText.includes('teams'))) {
+    return `I've had extensive experience working in cross-functional environments, particularly in a recent project where I collaborated with product, design, marketing, and data teams to launch a new feature that increased user engagement by 35%. My approach to cross-functional work focuses on three key areas: first, establishing clear communication channels and shared vocabulary so technical and non-technical stakeholders can collaborate effectively; second, creating transparent progress tracking that keeps everyone aligned on timelines and dependencies; and third, proactively identifying and addressing potential conflicts before they impact delivery. For instance, when our design team proposed a feature that would require significant backend changes, I facilitated technical design sessions that helped us find a solution that met user experience goals while maintaining system performance. I've learned that successful cross-functional collaboration requires both strong technical skills and the ability to translate complex concepts into business terms that drive decision-making.`;
+  }
+
+  if (questionText.includes('handle disagreements') || questionText.includes('conflict')) {
+    return `I approach team disagreements as opportunities to find better solutions through diverse perspectives. In my experience, most conflicts arise from misaligned priorities or incomplete information rather than fundamental incompatibilities. I use a structured approach: first, I ensure everyone's perspective is heard and understood by facilitating open dialogue; second, I focus on identifying shared objectives and success criteria; third, I work with the team to evaluate options based on data and business impact rather than personal preferences. For example, when our team disagreed about architectural approaches for a high-traffic feature, I organized a technical design review where each approach was evaluated against performance, maintainability, and timeline criteria. This led us to a hybrid solution that incorporated the best elements of both proposals. The key is maintaining focus on team goals while respecting individual expertise and creating an environment where disagreement leads to better outcomes rather than interpersonal tension.`;
+  }
+
+  if (questionText.includes('motivate') || questionText.includes('team members')) {
+    return `I believe motivation comes from connecting individual contributions to meaningful team outcomes and providing opportunities for growth and recognition. My approach involves understanding what drives each team member personally and professionally, then creating opportunities for them to leverage their strengths while developing new skills. For instance, I mentored a junior developer who was interested in system architecture by involving them in design discussions and gradually increasing their responsibility for architectural decisions. I also establish team rituals that celebrate both individual achievements and collective milestones - like code review sessions that focus on learning, or retrospectives that highlight how each person's contributions moved us toward our goals. When team members feel that their work has impact and that they're growing professionally, motivation follows naturally. I also make sure to provide constructive feedback regularly and advocate for team members' career advancement opportunities within the organization.`;
+  }
+
+  if (questionText.includes('communication') && questionText.includes('stakeholders')) {
+    return `Effective stakeholder communication requires adapting your message to your audience while maintaining technical accuracy and business relevance. I use a layered approach: executive summaries that focus on business impact and resource requirements, technical deep-dives for engineering stakeholders, and progress updates that keep everyone informed without overwhelming them with unnecessary detail. For example, when communicating about a performance optimization project, I provided executives with metrics on user experience improvements and cost savings, gave the engineering team technical details about implementation approaches, and kept product managers informed about feature delivery impacts. I also establish regular communication rhythms - like weekly stakeholder updates and monthly architectural reviews - that prevent surprises and maintain alignment. The key is proactive communication that anticipates stakeholder needs and provides the right level of detail for decision-making.`;
+  }
+
+  return `Based on my experience in collaborative ${position} roles, I approach this by leveraging team dynamics and cross-functional partnerships. I focus on building consensus through data-driven discussions and ensuring all stakeholders understand both the technical and business implications. My methodology emphasizes transparent communication, shared accountability, and iterative improvement based on team feedback. This collaborative approach has consistently delivered results that exceed individual capabilities and align with ${company}'s team-oriented culture.`;
+}
+
+// Hiring Manager Interview specific answers
+function getHiringManagerAnswer(questionText: string, company: string, position: string): string {
+  if (questionText.includes('leadership') || questionText.includes('lead')) {
+    return `My leadership philosophy centers on empowering teams to achieve outcomes that exceed what any individual could accomplish alone. I believe effective leadership combines clear vision-setting with tactical execution support. In my current role, I lead a team of 8 engineers across multiple projects, focusing on creating an environment where team members can do their best work while maintaining alignment with business objectives. For example, when we needed to rapidly scale our infrastructure to handle 10x traffic growth, I worked with the team to break down the challenge into manageable components, established clear success metrics, and ensured everyone understood how their contributions connected to the broader goal. I also invested significant time in individual career development, resulting in three team members receiving promotions within 18 months. My approach emphasizes servant leadership - removing obstacles, providing context, and enabling team members to make informed decisions autonomously.`;
+  }
+
+  if (questionText.includes('vision') || questionText.includes('strategy')) {
+    return `I approach strategic thinking by combining deep technical understanding with business context to identify opportunities that create sustainable competitive advantage. My process involves three key elements: first, thorough analysis of current state including technical capabilities, market position, and organizational strengths; second, identification of future trends and opportunities through industry research and stakeholder input; third, development of pragmatic roadmaps that balance ambitious goals with executable milestones. For instance, I developed a three-year technical strategy for our platform that anticipated the shift toward microservices architecture, allowing us to incrementally modernize our systems while maintaining service reliability. This strategic approach enabled us to reduce deployment times by 80% and support 5x user growth without proportional infrastructure cost increases. The key is ensuring strategy remains connected to daily execution through clear priorities and measurable outcomes.`;
+  }
+
+  if (questionText.includes('decision making') || questionText.includes('difficult decisions')) {
+    return `My decision-making approach balances data-driven analysis with stakeholder input and organizational context. I use a structured framework: first, clearly define the problem and success criteria; second, gather relevant information including technical constraints, business requirements, and team capacity; third, evaluate options against both short-term and long-term implications; fourth, make decisions transparently with clear rationale that stakeholders can understand and support. For difficult decisions, I involve key stakeholders in the analysis process to ensure all perspectives are considered and build consensus around the chosen path. For example, when we needed to choose between rebuilding a legacy system versus incremental improvements, I facilitated cross-functional workshops that evaluated each approach against performance, risk, timeline, and resource criteria. The collaborative analysis led to a hybrid approach that delivered immediate improvements while setting the foundation for long-term modernization.`;
+  }
+
+  if (questionText.includes('manage up') || questionText.includes('executive')) {
+    return `Managing up effectively requires understanding executive priorities and translating technical initiatives into business value. I focus on proactive communication that provides executives with the information they need for strategic decisions while keeping them informed about risks and opportunities. My approach involves regular strategic updates that connect technical progress to business outcomes, clear escalation of issues that need executive attention, and recommendations that include options with trade-offs clearly articulated. For instance, when our infrastructure costs were growing faster than revenue, I presented executives with a comprehensive analysis of optimization opportunities, including projected savings, implementation timelines, and resource requirements. This enabled informed decision-making about priority and resource allocation. I also make sure to understand the broader business context so I can anticipate executive needs and provide technical insights that support strategic planning.`;
+  }
+
+  return `As someone moving into more senior ${position} responsibilities, I focus on combining technical excellence with business leadership. I approach this by establishing clear strategic vision, building high-performing teams, and ensuring technical decisions drive measurable business value. My methodology emphasizes stakeholder alignment, data-driven decision making, and creating organizational capabilities that scale beyond individual contributions. This leadership approach aligns well with ${company}'s focus on both technical innovation and business results.`;
+}
+
+// Technical/Specialist Interview specific answers
+function getTechnicalSpecialistAnswer(questionText: string, company: string, position: string): string {
+  if (questionText.includes('system design') || questionText.includes('architecture')) {
+    return `My approach to system architecture focuses on building scalable, maintainable solutions that can evolve with business requirements. I start with thorough requirements analysis including performance expectations, reliability requirements, and future growth projections. For complex systems, I use domain-driven design principles to identify clear boundaries and interfaces. For example, when architecting a real-time data processing platform, I designed a event-driven architecture using Apache Kafka that could handle 100K+ events per second while maintaining sub-100ms latency. The key decisions involved choosing appropriate data partitioning strategies, implementing circuit breakers for fault tolerance, and designing monitoring systems that provide visibility into system behavior. I also established comprehensive testing strategies including unit tests, integration tests, and chaos engineering to validate system resilience. The architecture successfully scaled to handle 10x traffic growth while maintaining performance SLAs.`;
+  }
+
+  if (questionText.includes('debugging') || questionText.includes('troubleshoot')) {
+    return `My debugging methodology combines systematic investigation with deep technical analysis to identify root causes efficiently. I start by reproducing issues in controlled environments and gathering comprehensive diagnostic information including error logs, performance metrics, and system state. I use distributed tracing tools to understand request flows across microservices and identify bottlenecks or failure points. For example, when investigating intermittent API failures that only occurred under high load, I implemented detailed instrumentation that revealed connection pool exhaustion in our database layer. The fix involved optimizing connection management and implementing proper timeout handling, which eliminated the failures entirely. I also established monitoring dashboards that track key performance indicators and alert on anomalies before they impact users. My approach emphasizes documentation of findings and solutions to prevent similar issues and accelerate future debugging efforts.`;
+  }
+
+  if (questionText.includes('performance') || questionText.includes('optimization')) {
+    return `Performance optimization requires a data-driven approach that identifies actual bottlenecks rather than assumed problems. I start with comprehensive profiling to understand where time and resources are being consumed, then prioritize optimizations based on impact potential. My process involves establishing baseline measurements, implementing targeted improvements, and validating results through rigorous benchmarking. For instance, when optimizing a machine learning inference pipeline that was causing API timeouts, I discovered that data preprocessing was the primary bottleneck, not model execution time. I implemented caching strategies for preprocessed data and optimized data transformation algorithms, reducing inference time by 70% and enabling real-time applications. I also established continuous performance monitoring that tracks key metrics over time and alerts on regressions. The key is balancing optimization effort with business impact and ensuring improvements are sustainable as the system evolves.`;
+  }
+
+  if (questionText.includes('technology choices') || questionText.includes('evaluate')) {
+    return `Technology evaluation requires balancing innovation with pragmatic business considerations. My framework involves assessing technical capabilities, ecosystem maturity, team expertise, and long-term strategic alignment. I conduct proof-of-concept implementations to validate technology claims against real requirements and use cases. For example, when evaluating container orchestration platforms, I built comparative implementations using Kubernetes, Docker Swarm, and managed services, measuring each against performance, operational complexity, and cost criteria. The analysis showed that managed Kubernetes provided the best balance of capability and operational efficiency for our use case. I also consider factors like community support, vendor stability, and migration costs when making recommendations. The key is making decisions based on comprehensive analysis rather than technology trends, ensuring chosen solutions align with both immediate needs and long-term architectural goals.`;
+  }
+
+  if (questionText.includes('technical debt') || questionText.includes('code quality')) {
+    return `Managing technical debt requires balancing immediate delivery pressure with long-term system health. I categorize technical debt by impact and effort, prioritizing improvements that provide the highest value for engineering productivity and system reliability. My approach involves establishing code quality metrics, implementing automated testing and code review processes, and allocating dedicated time for refactoring work. For example, I led an initiative to modernize a legacy codebase that was slowing feature development by 40%. We implemented a strangler fig pattern that gradually replaced legacy components while maintaining system functionality, resulting in 60% faster development cycles and 80% fewer production issues. I also established architectural decision records to document choices and prevent similar debt accumulation. The key is making technical debt visible to stakeholders and connecting improvements to business outcomes like development velocity and system reliability.`;
+  }
+
+  return `As a technical specialist in ${position}, I approach complex technical challenges through systematic analysis, data-driven decision making, and rigorous implementation practices. I focus on building scalable, maintainable solutions that meet both immediate requirements and long-term architectural goals. My methodology emphasizes comprehensive testing, performance optimization, and knowledge transfer to ensure solutions can be successfully maintained and evolved by the broader team.`;
+}
+
+// Executive/Final Round specific answers
+function getExecutiveFinalAnswer(questionText: string, company: string, position: string): string {
+  if (questionText.includes('vision') || questionText.includes('long-term')) {
+    return `My long-term vision for technology leadership centers on building organizations that can consistently deliver breakthrough innovations while maintaining operational excellence. I see the next decade as a period of unprecedented opportunity where advances in AI, distributed systems, and developer tooling will fundamentally reshape how we build and deploy software. At ${company}, I'm excited about the potential to be at the forefront of these changes, particularly in areas like intelligent automation, real-time personalization, and global-scale system orchestration. My approach involves building technical capabilities that anticipate market needs, investing in platforms that enable rapid experimentation, and developing talent pipelines that can execute on ambitious visions. I believe successful technology organizations will differentiate themselves through their ability to rapidly adapt to changing requirements while maintaining the reliability and security that users demand.`;
+  }
+
+  if (questionText.includes('culture') || questionText.includes('organization')) {
+    return `Building exceptional technology organizations requires intentional culture development that balances individual excellence with collaborative achievement. My philosophy centers on psychological safety, technical rigor, and customer obsession. I believe the most innovative solutions emerge when diverse teams feel empowered to challenge assumptions and experiment with breakthrough approaches. At scale, this requires establishing clear principles, investing in comprehensive onboarding and development programs, and creating systems that reward both individual contributions and team outcomes. For instance, I've seen tremendous success with engineering cultures that combine high standards for code quality and system design with generous investment in learning opportunities and career development. The key is creating an environment where talented technologists can do their best work while building solutions that create meaningful value for users and businesses.`;
+  }
+
+  if (questionText.includes('competitive advantage') || questionText.includes('differentiation')) {
+    return `Sustainable competitive advantage in technology comes from building organizational capabilities that competitors cannot easily replicate. This involves three key elements: first, developing unique technical assets and platforms that create structural advantages; second, attracting and developing world-class talent that can execute on ambitious visions; third, establishing innovation processes that consistently generate breakthrough solutions. At ${company}, I see opportunities to build competitive moats through advanced AI capabilities, superior developer experiences, and global-scale infrastructure that enables new classes of applications. The key is focusing on capabilities that compound over time - each improvement makes the next breakthrough more achievable while creating barriers for competitors. I believe companies that master this approach will define the next generation of technology leadership.`;
+  }
+
+  if (questionText.includes('scale') || questionText.includes('growth')) {
+    return `Scaling technology organizations successfully requires systems thinking that addresses people, processes, and technology simultaneously. My approach involves building foundations that can support exponential growth while maintaining quality and innovation velocity. This includes establishing architectural principles that enable distributed development, creating learning and development programs that scale talent capabilities, and implementing measurement systems that maintain visibility into organizational health. For example, successful scaling requires transitioning from individual heroics to team-based delivery, from ad-hoc processes to systematic approaches, and from monolithic systems to composable platforms. The most challenging aspect is maintaining startup agility and innovation culture while building enterprise-grade capabilities. I believe the organizations that master this balance will be positioned to capture the largest opportunities in their markets.`;
+  }
+
+  return `From an executive perspective on ${position} leadership, I focus on building sustainable competitive advantages through exceptional technology capabilities and organizational excellence. My approach emphasizes long-term strategic thinking, talent development, and innovation systems that create compound value over time. I believe ${company} is positioned to define the next generation of technology leadership through thoughtful investment in both technical capabilities and organizational culture.`;
+}
+
+// Default answers for fallback
+function getDefaultAnswer(questionText: string, company: string, position: string): string {
+  return `Based on my experience as a ${position}, I would approach this situation systematically. First, I'd assess the specific requirements and constraints, gathering input from relevant stakeholders to understand all perspectives. Then I'd develop a structured plan that addresses the core objectives while managing risks and building stakeholder alignment. The key is balancing strategic thinking with tactical execution, ensuring that all decisions support ${company}'s broader objectives while delivering measurable results.`;
 }
