@@ -265,6 +265,14 @@ function getModelAnswer(question: any, session: any): string {
                           jobDescription.toLowerCase().includes('pharmaceutical');
 
   const questionText = question.question.toLowerCase();
+  
+  console.log('DEBUG - getModelAnswer called:', {
+    questionText,
+    company,
+    position,
+    isPharmaBusiness,
+    questionId: question.id
+  });
 
   // Technical-Specialist Question Patterns
   if (questionText.includes('integrate') && (questionText.includes('systems') || questionText.includes('apis'))) {
