@@ -112,7 +112,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         updates.feedback = await generateFeedback(
           updates.responseText,
-          question?.questionText,
+          question?.question,
           session
         );
       }

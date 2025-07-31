@@ -23,7 +23,7 @@ export default function Practice() {
   });
 
   const { data: questions, isLoading: questionsLoading } = useQuery({
-    queryKey: ['/api/questions'],
+    queryKey: ['/api/questions', session?.interviewType],
     queryFn: async () => {
       if (!session?.interviewType) return [];
       const response = await fetch(`/api/questions?type=${session.interviewType}`);

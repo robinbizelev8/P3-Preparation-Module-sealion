@@ -44,9 +44,10 @@ export default function VoiceRecorder({
   // Update the parent component when transcript changes
   useEffect(() => {
     if (finalTranscript && isRecordingSession) {
-      onChange(value + finalTranscript);
+      const newValue = value + finalTranscript;
+      onChange(newValue);
     }
-  }, [finalTranscript, isRecordingSession, value, onChange]);
+  }, [finalTranscript, isRecordingSession]);
 
   const handleStartRecording = () => {
     setIsRecordingSession(true);
