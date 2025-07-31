@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import ProgressTracker from "@/components/ProgressTracker";
 import StageHeader from "@/components/StageHeader";
 import QuestionInterface from "@/components/QuestionInterface";
-import STARFramework from "@/components/STARFramework";
+
 import ResponseInterface from "@/components/ResponseInterface";
 import FeedbackPanel from "@/components/FeedbackPanel";
 import QuestionNavigation from "@/components/QuestionNavigation";
@@ -141,8 +141,6 @@ export default function Practice() {
           currentIndex={currentQuestionIndex + 1}
           totalQuestions={questions.length}
         />
-        
-        <STARFramework guidance={question.starGuidance} />
         
         <ResponseInterface 
           sessionId={sessionId!}

@@ -227,9 +227,9 @@ export default function Home() {
               <div className="w-12 h-12 bg-warning-yellow rounded-full flex items-center justify-center mx-auto mb-4">
                 <TrendingUp className="w-6 h-6 text-white" />
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">STAR Framework</h3>
+              <h3 className="font-semibold text-gray-900 mb-2">AI Feedback</h3>
               <p className="text-sm text-gray-600">
-                Master the STAR method with guided prompts and real-time structure analysis.
+                Get detailed feedback on your responses with scoring across key competencies.
               </p>
             </CardContent>
           </Card>
