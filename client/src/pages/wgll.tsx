@@ -328,6 +328,18 @@ function getModelAnswer(interviewType: string, tag: string, session: any, questi
     return "One of the most difficult decisions I faced was whether to continue a partnership that was strategically important but had become problematic due to the partner's compliance issues. The partnership represented 30% of our annual revenue, but regulatory concerns were mounting. I gathered input from legal, regulatory, finance, and clinical teams to understand all dimensions of the risk. I also spoke with three other pharmaceutical companies who had faced similar situations. After analyzing the data, I realized that maintaining the partnership posed unacceptable long-term risk to our company's reputation and regulatory standing. I made the difficult decision to terminate the partnership, knowing it would impact our short-term financial performance. However, I simultaneously initiated relationships with two alternative partners and restructured our internal capabilities to minimize the revenue gap. The decision cost us $8M in immediate revenue but protected us from a $50M regulatory fine that our former partner received six months later. We fully recovered the lost revenue within 14 months through the new partnerships, and the decisive action actually strengthened our relationships with regulators.";
   }
 
+  if (question && (question.toLowerCase().includes('performance') && question.toLowerCase().includes('uncertainty'))) {
+    return `During the COVID-19 pandemic, our team at ${company} faced unprecedented uncertainty that threatened to derail our performance targets. Market conditions were volatile, key partnerships were on hold, and team morale was declining. I implemented a multi-faceted approach to maintain high performance. First, I increased communication frequency with weekly team calls and daily check-ins for struggling team members. Second, I worked with each person to adjust their goals to focus on activities within their control - relationship building, market research, and internal process improvements. Third, I created 'uncertainty planning' where we developed multiple scenarios and contingency plans for different market conditions. Fourth, I established new success metrics that measured leading indicators rather than just lagging results. For example, instead of only tracking closed deals, we measured partnership meetings, proposal quality scores, and market intelligence gathered. This approach helped the team feel productive and valuable even when external results were unpredictable. By the end of the crisis period, we had actually strengthened our market position and exceeded our adjusted targets by 125%. The key was shifting focus from results we couldn't control to activities and capabilities we could build during uncertain times.`;
+  }
+
+  if (question && (question.toLowerCase().includes('change') && question.toLowerCase().includes('leadership'))) {
+    return `When ${company} underwent a major reorganization that consolidated three regional business development teams into one global unit, I was asked to lead the change management process. The challenge was significant - each region had different processes, cultures, and success metrics. I started by conducting one-on-one interviews with all 18 team members to understand their concerns and identify the best practices from each region. Rather than imposing a single way of working, I facilitated collaborative workshops where team members designed our new operating model together. We created hybrid processes that incorporated the best elements from each region while establishing clear global standards. I also implemented a 'buddy system' pairing team members from different regions to break down silos and accelerate knowledge sharing. To maintain momentum during the transition, I established quick wins - identifying immediate opportunities for cross-regional collaboration that delivered visible results within 30 days. The change process took 6 months, but by the end, team engagement scores had increased by 35% and we achieved 15% better performance than the three separate teams had delivered individually. The key was treating change as a collaborative design process rather than a top-down mandate.`;
+  }
+
+  if (question && (question.toLowerCase().includes('conflict') || question.toLowerCase().includes('disagreement'))) {
+    return `I faced a significant conflict between our regulatory affairs team and business development team regarding market entry timing for a new therapeutic area. Regulatory wanted an additional 18 months for comprehensive compliance preparation, while business development was under pressure to enter the market within 6 months to capture a critical opportunity. Both sides had valid concerns and strong convictions. I facilitated a structured problem-solving session where each team presented their requirements and constraints. Through active listening, I identified that the core issue wasn't timing but risk tolerance and information gaps. I proposed a phased approach: we would enter the market in 6 months with a limited partnership model that required less regulatory complexity, while simultaneously working on the comprehensive strategy for broader market entry in 18 months. This required creative partnership structuring and additional due diligence, but it addressed both teams' core concerns. I also established a joint governance committee with rotating leadership to prevent similar conflicts in the future. The phased approach was successful - we captured 60% of the immediate opportunity while building the regulatory foundation for full market entry. Both teams reported higher satisfaction with the collaborative process, and we've since used this conflict resolution model for other cross-functional challenges.`;
+  }
+
   // Default professional response with session context
   const industryType = isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development';
   const roleLevel = position.toLowerCase().includes('director') ? 'Director' : position.toLowerCase().includes('manager') ? 'Manager' : 'Senior Professional';
@@ -434,6 +446,33 @@ function getSuccessFactors(interviewType: string, tag?: string, question?: strin
       "Show adaptability to changing priorities and fast-paced environments",
       "Demonstrate effective stakeholder communication in dynamic settings",
       "Present examples of delivering value incrementally under tight timelines"
+    ];
+  }
+
+  if (question && (question.toLowerCase().includes('performance') && question.toLowerCase().includes('uncertainty'))) {
+    return [
+      "Demonstrate crisis leadership and proactive communication strategies",
+      "Show ability to adapt success metrics and focus areas during volatility",
+      "Present scenario planning and contingency management examples",
+      "Highlight team motivation techniques during challenging periods"
+    ];
+  }
+
+  if (question && (question.toLowerCase().includes('change') && question.toLowerCase().includes('leadership'))) {
+    return [
+      "Show structured change management approach with stakeholder engagement",
+      "Demonstrate collaborative design and consensus-building skills",
+      "Present examples of maintaining performance during transitions",
+      "Highlight cultural integration and team development capabilities"
+    ];
+  }
+
+  if (question && (question.toLowerCase().includes('conflict') || question.toLowerCase().includes('disagreement'))) {
+    return [
+      "Demonstrate active listening and perspective-taking abilities",
+      "Show creative problem-solving that addresses underlying concerns",
+      "Present structured conflict resolution methodology",
+      "Highlight long-term relationship preservation and system improvements"
     ];
   }
   
