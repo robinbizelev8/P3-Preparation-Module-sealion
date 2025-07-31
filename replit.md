@@ -117,18 +117,29 @@ The application follows a modern full-stack architecture with strong typing, com
 - **Interview Stage Restructure**: Updated from 4 generic interview types to 5 specific interview stages
   - Replaced technical/behavioral/management/executive with the complete interview process stages
   - Each stage now has focused, relevant questions that match real interview progression
-- **Enhanced Question Bank**: Added comprehensive question sets for each of the 5 interview stages
-  - Stage 1: HR screening questions focusing on basic qualifications and culture fit
-  - Stage 2: Team collaboration and functional role questions
-  - Stage 3: Leadership and strategic thinking assessment
-  - Stage 4: Deep technical expertise and problem-solving scenarios
-  - Stage 5: Executive alignment and long-term vision questions
-- **Schema Updates**: Modified database schema and TypeScript types to support new interview stage structure
-- **Storage Layer Enhancement**: Fixed type safety issues and implemented proper handling of optional fields
+- **Enhanced Question Bank**: Significantly expanded question sets for comprehensive preparation training
+  - Stage 1 (Phone/Initial Screening): 12 questions focusing on basic qualifications and culture fit
+  - Stage 2 (Functional/Team Interview): 12 questions covering team collaboration and functional skills
+  - Stage 3 (Hiring Manager Interview): 12 questions for leadership assessment and strategic thinking
+  - Stage 4 (Technical/Specialist Interview): 12 questions for deep technical expertise and problem-solving
+  - Stage 5 (Executive/Final Round): 12 questions for executive alignment and long-term vision
+  - Total: 60 high-quality questions providing 15-30 minute practice sessions per stage
+- **AI-Powered Question Personalization**: Enhanced question generation using Sea Lion API
+  - Questions now dynamically incorporate job description context and requirements
+  - AI analyzes uploaded JD content to customize questions with role-specific skills and technologies
+  - Maintains original question structure while adding personalized context
+  - Fallback to base questions if enhancement fails for reliability
+- **STAR Framework Removal**: Streamlined user interface based on user feedback
+  - Removed STAR framework guidance components that didn't add value to practice sessions
+  - Simplified practice interface for better user focus on responses and AI feedback
+  - Updated home page to highlight AI Feedback capabilities instead
+- **AI Feedback System Enhancement**: Improved evaluation scoring with Sea Lion API integration
+  - Fixed JSON parsing issues for AI responses wrapped in markdown code blocks
+  - Enhanced evaluation criteria with 1-5 star ratings across key competencies
+  - Comprehensive feedback including overall assessment, specific improvement points, and actionable suggestions
 - **Job Description Upload Feature**: Added comprehensive JD upload functionality
   - File upload with drag-and-drop interface supporting PDF, TXT, DOC, DOCX formats
   - PostgreSQL storage for job description metadata and text extraction
-  - Integration with practice sessions for AI-tailored feedback
+  - Integration with practice sessions for AI-tailored feedback and question customization
   - File management with view, download, and delete capabilities
   - Static file serving for uploaded documents
-  - UI components for seamless user experience
