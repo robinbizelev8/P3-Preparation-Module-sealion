@@ -20,12 +20,53 @@ const interviewTypes = [
   { value: 'executive-final' as InterviewType, label: 'Stage 5: Executive/Final Round', icon: Building, description: 'Vision alignment, cultural impact, final decision' },
 ];
 
+// Helper function to suggest appropriate interview stage based on job role
+function getSuggestedInterviewStage(position: string): InterviewType {
+  const positionLower = position.toLowerCase();
+  
+  // Technical roles should use technical-specialist
+  const technicalKeywords = ['engineer', 'developer', 'programmer', 'architect', 'devops', 'qa', 'analyst', 'data scientist'];
+  if (technicalKeywords.some(keyword => positionLower.includes(keyword))) {
+    return 'technical-specialist';
+  }
+  
+  // Executive/C-level roles should use executive-final
+  const executiveKeywords = ['ceo', 'cto', 'cfo', 'vp', 'vice president', 'director', 'head of', 'chief'];
+  if (executiveKeywords.some(keyword => positionLower.includes(keyword))) {
+    return 'hiring-manager'; // Most director-level roles use hiring manager stage
+  }
+  
+  // Business/commercial roles should use hiring-manager
+  const businessKeywords = ['business', 'sales', 'marketing', 'commercial', 'product', 'strategy', 'consultant', 'manager', 'coordinator'];
+  if (businessKeywords.some(keyword => positionLower.includes(keyword))) {
+    return 'hiring-manager';
+  }
+  
+  // HR/People roles should use functional-team
+  const hrKeywords = ['hr', 'human resources', 'people', 'talent', 'recruiting'];
+  if (hrKeywords.some(keyword => positionLower.includes(keyword))) {
+    return 'functional-team';
+  }
+  
+  // Default to hiring-manager for most professional roles
+  return 'hiring-manager';
+}
+
 export default function Home() {
   const [, setLocation] = useLocation();
   const [selectedType, setSelectedType] = useState<InterviewType | ''>('');
   const [position, setPosition] = useState('');
   const [company, setCompany] = useState('');
   const [selectedJobDescription, setSelectedJobDescription] = useState<JobDescription | null>(null);
+
+  // Auto-suggest interview stage when position changes
+  const handlePositionChange = (value: string) => {
+    setPosition(value);
+    if (value && !selectedType) {
+      const suggested = getSuggestedInterviewStage(value);
+      setSelectedType(suggested);
+    }
+  };
 
   const createSessionMutation = useMutation({
     mutationFn: async (sessionData: any) => {
@@ -107,9 +148,9 @@ export default function Home() {
                 <Label htmlFor="position">Position</Label>
                 <Input
                   id="position"
-                  placeholder="e.g., Senior Software Engineer"
+                  placeholder="e.g., Business Development Director"
                   value={position}
-                  onChange={(e) => setPosition(e.target.value)}
+                  onChange={(e) => handlePositionChange(e.target.value)}
                 />
               </div>
               <div className="space-y-2">
@@ -125,7 +166,14 @@ export default function Home() {
 
             {/* Interview Stage Selection */}
             <div className="space-y-2">
-              <Label>Interview Stage</Label>
+              <div className="flex items-center justify-between">
+                <Label>Interview Stage</Label>
+                {position && selectedType && (
+                  <span className="text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded">
+                    Recommended for {position}
+                  </span>
+                )}
+              </div>
               <Select value={selectedType} onValueChange={(value) => setSelectedType(value as InterviewType)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select interview stage" />
