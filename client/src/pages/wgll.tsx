@@ -153,7 +153,7 @@ export default function WGLL() {
                         Key Success Factors
                       </h5>
                       <ul className="text-sm text-gray-700 space-y-1">
-                        {getSuccessFactors(session?.interviewType || question.type, question.tags?.[0]).map((factor, i) => (
+                        {getSuccessFactors(session?.interviewType || question.type, question.tags?.[0], question.question).map((factor, i) => (
                           <li key={i} className="flex items-start">
                             <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
                             {factor}
@@ -292,6 +292,14 @@ function getModelAnswer(interviewType: string, tag: string, session: any, questi
     return `I see myself contributing to ${company}'s long-term strategic goals through three key areas. First, I'll leverage my experience in ${isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development'} to identify and cultivate strategic partnerships that align with ${company}'s growth trajectory. In my previous role, I successfully negotiated partnerships that generated $25M in new revenue streams over three years. Second, I'll apply my deep understanding of ${isPharmaBusiness ? 'regulatory landscapes and market dynamics' : 'industry dynamics and market trends'} to help navigate complex market entry strategies, particularly in emerging markets where I've established strong relationships. Finally, I'll bring my proven track record of building cross-functional teams that can execute on strategic initiatives - I've led teams that consistently delivered 120% of targets while maintaining strong stakeholder alignment. I'm particularly excited about ${company}'s ${isPharmaBusiness ? 'focus on innovative therapeutics' : 'vision and market position'}, as this aligns perfectly with my passion for ${isPharmaBusiness ? 'advancing healthcare solutions that make a real difference in patients\' lives' : 'driving meaningful business impact through strategic partnerships'}.`;
   }
   
+  if (question && (question.toLowerCase().includes('goal') && question.toLowerCase().includes('team'))) {
+    return `My approach to setting and communicating team goals centers on creating clarity, ownership, and alignment with ${company}'s strategic objectives. I start by working with each team member to understand their individual strengths and career aspirations, then align these with our business priorities. For example, when I took over a team at my previous company, I implemented a cascading goal framework where each person had 3-4 measurable objectives that directly supported our quarterly business targets. I hold monthly one-on-ones to track progress and provide coaching, and quarterly team meetings where we celebrate wins and recalibrate objectives based on changing market conditions. The key is making goals specific and meaningful - rather than saying 'increase partnerships,' I'd set a goal like 'establish 2 new strategic partnerships in the oncology space that generate minimum $5M ARR within 18 months.' This approach resulted in 95% goal achievement across my team and improved engagement scores by 40%. At ${company}, I'd apply this same systematic approach while adapting to your specific culture and business rhythms.`;
+  }
+
+  if (question && (question.toLowerCase().includes('underperforming') || question.toLowerCase().includes('manage') && question.toLowerCase().includes('team member'))) {
+    return `When managing underperforming team members, I believe in early intervention and structured support. I faced this situation with a senior analyst who was consistently missing deadlines and producing work below our standards. First, I scheduled a private conversation to understand the root cause - I discovered they were overwhelmed by competing priorities and lacked confidence in certain technical areas. I worked with them to create a 90-day improvement plan with specific milestones: weekly check-ins, targeted training on financial modeling, and a clearer prioritization framework. I also paired them with a high-performing colleague for mentoring. Throughout the process, I documented progress and provided both positive reinforcement for improvements and clear feedback on areas still needing work. By the end of 90 days, they had not only met all improvement targets but became one of our strongest team members. The key was treating it as a development opportunity rather than a disciplinary action, while maintaining clear expectations and accountability. This approach has worked successfully with 4 out of 5 underperforming team members I've managed.`;
+  }
+  
   if (question && question.toLowerCase().includes('challenge')) {
     return "One of the most significant challenges I faced was during a critical market expansion when our primary regulatory partner suddenly withdrew from a key Asian market, jeopardizing a $40M opportunity. I immediately assembled a crisis response team and implemented a dual-track strategy. First, we accelerated our backup regulatory pathway while simultaneously building relationships with three alternative partners. I personally flew to Singapore and Hong Kong to meet with potential partners, conducting eight meetings in three days. The situation required me to quickly adapt our market entry strategy, renegotiate terms with our existing manufacturing partner, and maintain confidence with our internal stakeholders who were growing concerned about the delays. Through persistent relationship-building and creative problem-solving, we not only recovered the opportunity but actually expanded it - we ended up entering two additional markets and increased the total opportunity to $65M. This experience taught me that challenges often reveal new opportunities if you approach them with the right mindset and decisive action.";
   }
@@ -327,7 +335,7 @@ function getModelAnswer(interviewType: string, tag: string, session: any, questi
   return `I'd approach this by drawing on my specific experience in ${industryType}. For example, in my previous role as ${roleLevel}, I successfully led initiatives that generated measurable business impact through strategic partnerships and cross-functional collaboration. The situation required me to navigate complex stakeholder relationships and deliver results under challenging timelines, which resulted in significant revenue growth and operational improvements. I believe this experience directly translates to ${company}'s needs because it demonstrates my ability to drive results in ${isPharmaBusiness ? 'highly regulated pharmaceutical environments' : 'complex business environments'}. What excites me most about this opportunity at ${company} is the chance to apply my proven track record to ${isPharmaBusiness ? 'advance healthcare solutions that make a real difference' : 'drive meaningful business growth'}, and I'm confident I can deliver similar results by leveraging my strategic approach and collaborative leadership style.`;
 }
 
-function getSuccessFactors(interviewType: string, tag?: string): string[] {
+function getSuccessFactors(interviewType: string, tag?: string, question?: string): string[] {
   const factors = {
     'hiring-manager': {
       'Leadership': [
@@ -393,6 +401,42 @@ function getSuccessFactors(interviewType: string, tag?: string): string[] {
   }
   
   // Generate unique factors based on question content and tag
+  if (question && question.toLowerCase().includes('goal') && question.toLowerCase().includes('team')) {
+    return [
+      "Use SMART criteria (Specific, Measurable, Achievable, Relevant, Time-bound)",
+      "Connect team goals to organizational strategic objectives", 
+      "Establish regular check-in cadence and progress tracking systems",
+      "Balance stretch targets with achievable milestones for motivation"
+    ];
+  }
+  
+  if (question && (question.toLowerCase().includes('underperforming') || question.toLowerCase().includes('manage') && question.toLowerCase().includes('team member'))) {
+    return [
+      "Demonstrate strategic thinking with concrete examples",
+      "Show measurable leadership impact and team development",
+      "Balance confidence with humility and continuous learning",
+      "Present clear coaching methodology and development plans"
+    ];
+  }
+  
+  if (question && question.toLowerCase().includes('collaborate')) {
+    return [
+      "Showcase collaborative problem-solving abilities",
+      "Provide specific examples of cross-functional success", 
+      "Demonstrate adaptability and communication skills",
+      "Show alignment with team values and culture"
+    ];
+  }
+  
+  if (question && question.toLowerCase().includes('agile')) {
+    return [
+      "Highlight experience with agile methodologies and frameworks",
+      "Show adaptability to changing priorities and fast-paced environments",
+      "Demonstrate effective stakeholder communication in dynamic settings",
+      "Present examples of delivering value incrementally under tight timelines"
+    ];
+  }
+  
   if (tag === 'Strategic Vision') {
     return [
       "Connect personal vision to company's long-term objectives",
@@ -417,6 +461,24 @@ function getSuccessFactors(interviewType: string, tag?: string): string[] {
       "Show ability to gather and analyze relevant information",
       "Demonstrate stakeholder consultation and buy-in processes",
       "Highlight measurable outcomes and lessons learned"
+    ];
+  }
+  
+  if (tag === 'Communication') {
+    return [
+      "Use clear, structured storytelling with concrete examples",
+      "Demonstrate active listening and stakeholder management skills",
+      "Show ability to tailor communication style to different audiences",
+      "Present evidence of successful cross-functional collaboration"
+    ];
+  }
+  
+  if (tag === 'Team Management') {
+    return [
+      "Show systematic approach to goal setting and performance tracking",
+      "Demonstrate coaching and development capabilities",
+      "Present examples of building high-performing team culture",
+      "Highlight experience with performance improvement and succession planning"
     ];
   }
   
