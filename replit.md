@@ -128,6 +128,11 @@ The application follows a modern full-stack architecture with strong typing, com
   - Fixed seeding logic that was only checking for ANY questions instead of the full expanded set
   - Cleared old 4-question database and reseeded with complete 15-question sets per stage
   - Database now properly loads all 75 questions for comprehensive interview preparation
+- **Industry-Appropriate Question Generation**: Fixed AI personalization to generate truly relevant questions
+  - System now detects technical vs non-technical roles from job descriptions
+  - For non-technical roles (like pharmaceutical BD), generates completely new industry-specific questions
+  - Eliminates inappropriate coding/software questions for business, pharma, finance, etc. roles
+  - Questions now focus on actual industry skills: regulatory compliance, market analysis, business development, etc.
 - **AI-Powered Question Personalization**: Enhanced question generation using Sea Lion API
   - Questions now dynamically incorporate job description context and requirements
   - AI analyzes uploaded JD content to customize questions with role-specific skills and technologies

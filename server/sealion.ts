@@ -254,7 +254,7 @@ export async function generateContextualFeedback(
   return generateAIFeedback(request);
 }
 
-// Job Description-based question generation
+// Job Description-based question generation  
 export async function generateJobDescriptionQuestions(
   interviewType: string,
   jobDescriptionText: string,
@@ -262,7 +262,19 @@ export async function generateJobDescriptionQuestions(
   baseQuestions: any[]
 ): Promise<any[]> {
   try {
-    const prompt = `You are an expert interview coach. Based on the job description provided, enhance the existing interview questions to be more relevant and specific to this role.
+    // Analyze the job description to determine if it's technical or non-technical
+    const isCodeRelated = jobDescriptionText.toLowerCase().includes('software') || 
+                         jobDescriptionText.toLowerCase().includes('developer') ||
+                         jobDescriptionText.toLowerCase().includes('programming') ||
+                         jobDescriptionText.toLowerCase().includes('code') ||
+                         jobDescriptionText.toLowerCase().includes('technical lead') ||
+                         jobDescriptionText.toLowerCase().includes('engineer');
+
+    let prompt: string;
+    
+    if (isCodeRelated) {
+      // For technical roles, enhance existing questions
+      prompt = `You are an expert interview coach. Based on the job description provided, enhance the existing interview questions to be more relevant and specific to this technical role.
 
 Interview Stage: ${interviewType}
 Position: ${position}
@@ -273,15 +285,62 @@ ${jobDescriptionText.substring(0, 1000)}...
 Existing Questions:
 ${baseQuestions.map((q, i) => `${i + 1}. ${q.question}`).join('\n')}
 
-Please enhance these questions by:
-1. Adding specific skills/technologies mentioned in the JD
-2. Incorporating company-specific context where relevant
-3. Maintaining the same question structure and STAR framework guidance
-4. Keeping questions relevant to the interview stage
+Please enhance these questions by adding specific technologies and technical context from the job description.
 
-Return the enhanced questions in the same JSON format as the original questions. Include all original fields (id, type, question, tags, difficulty, starGuidance) with improved content.
+Return the enhanced questions in the same JSON format. Include all original fields (id, type, question, tags, difficulty, starGuidance) with improved content.
 
 Return only a JSON array of questions, no additional text.`;
+    } else {
+      // For non-technical roles, generate completely new industry-appropriate questions
+      prompt = `You are an expert interview coach. Based on the job description provided, create entirely NEW interview questions that are completely relevant to this non-technical role and industry.
+
+Interview Stage: ${interviewType}
+Position: ${position}
+
+Job Description:
+${jobDescriptionText.substring(0, 1000)}...
+
+Generate ${baseQuestions.length} completely new questions that are:
+1. Specific to the industry mentioned in the job description
+2. Relevant to the actual role responsibilities 
+3. Appropriate for the ${interviewType} interview stage
+4. NEVER about coding, programming, software development, or technical implementation
+5. Focused on business skills, industry knowledge, relationship management, strategy, etc.
+
+For each question, provide:
+- A unique ID (generate new UUID)
+- The interview type: "${interviewType}"
+- A relevant question specific to this industry and role
+- Appropriate tags for the skills being assessed
+- Difficulty level (easy/medium/hard)
+- STAR framework guidance specific to the question
+
+Example for a pharmaceutical business development role might include questions about:
+- Regulatory compliance and FDA processes
+- Drug licensing and partnership negotiations
+- Market access strategies
+- Clinical trial understanding
+- Pharmaceutical industry dynamics
+
+Return only a JSON array of NEW questions in this format:
+[
+  {
+    "id": "generated-uuid",
+    "type": "${interviewType}",
+    "question": "Industry-specific question text",
+    "tags": ["Relevant", "Skills", "Tags"],
+    "difficulty": "medium",
+    "starGuidance": {
+      "situation": "Relevant context for this industry",
+      "task": "Specific responsibility description", 
+      "action": "Actions relevant to this field",
+      "result": "Results that matter in this industry"
+    }
+  }
+]
+
+Return only the JSON array, no additional text.`;
+    }
 
     const response = await fetch(SEA_LION_API_URL, {
       method: 'POST',
@@ -294,7 +353,7 @@ Return only a JSON array of questions, no additional text.`;
         messages: [
           {
             role: "system",
-            content: "You are an expert interview coach who enhances interview questions based on job descriptions. Return only JSON arrays of questions with enhanced content."
+            content: "You are an expert interview coach who creates industry-appropriate interview questions based on job descriptions. For non-technical roles, never generate questions about coding or software development."
           },
           {
             role: "user",
