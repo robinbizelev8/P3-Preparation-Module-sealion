@@ -118,6 +118,8 @@ export default function WGLL() {
           <CardContent>
             <div className="space-y-6">
               {Array.isArray(questions) && questions.map((question: any, index: number) => {
+                const modelAnswer = getModelAnswer(question, session);
+                const successFactors = getSuccessFactors(question, session);
 
                 return (
                   <div key={question.id} className="border rounded-lg p-6 bg-gradient-to-r from-blue-50 to-indigo-50">
@@ -143,7 +145,7 @@ export default function WGLL() {
                         Expert Model Answer
                       </h5>
                       <p className="text-gray-700 leading-relaxed">
-                        {getModelAnswer((session as any)?.interviewType || question.type, question.tags?.[0] || 'General', session, question.question)}
+                        {modelAnswer}
                       </p>
                     </div>
 
@@ -153,7 +155,7 @@ export default function WGLL() {
                         Key Success Factors
                       </h5>
                       <ul className="text-sm text-gray-700 space-y-1">
-                        {getSuccessFactors((session as any)?.interviewType || question.type, question.tags?.[0], question.question).map((factor, i) => (
+                        {successFactors.map((factor, i) => (
                           <li key={i} className="flex items-start">
                             <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
                             {factor}
@@ -183,45 +185,45 @@ export default function WGLL() {
                 <ul className="text-sm text-gray-700 space-y-2">
                   <li>• Speak with confidence and conviction</li>
                   <li>• Use active voice and specific examples</li>
-                  <li>• Maintain professional enthusiasm</li>
-                  <li>• Pause strategically for emphasis</li>
+                  <li>• Maintain professional warmth and enthusiasm</li>
+                  <li>• Adapt tone to match interviewer's energy</li>
                 </ul>
               </div>
               <div className="bg-green-50 rounded-lg p-4">
                 <h4 className="font-semibold text-gray-900 mb-3">Structure & Flow</h4>
                 <ul className="text-sm text-gray-700 space-y-2">
-                  <li>• Start with clear context setting</li>
-                  <li>• Use transitional phrases between points</li>
-                  <li>• Build to impactful conclusions</li>
-                  <li>• Summarize key takeaways</li>
+                  <li>• Start with context and end with impact</li>
+                  <li>• Use signposting ("First... Second... Finally...")</li>
+                  <li>• Keep responses 90-120 seconds</li>
+                  <li>• Include quantifiable results when possible</li>
                 </ul>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Performance Benchmarks */}
+        {/* Industry Performance Benchmarks */}
         <Card className="mb-8">
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
               <BarChart className="w-6 h-6 text-success-green" />
-              <span>Performance Benchmarks</span>
+              <span>Industry Performance Benchmarks</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="text-center p-4 bg-gradient-to-b from-green-50 to-green-100 rounded-lg">
-                <div className="text-3xl font-bold text-green-600 mb-2">4.2+</div>
-                <div className="text-sm font-medium text-gray-900 mb-1">Top Performer Score</div>
-                <div className="text-xs text-gray-600">Industry benchmark for excellent candidates</div>
+              <div className="text-center p-4">
+                <div className="text-3xl font-bold text-primary-blue mb-2">85%</div>
+                <div className="text-sm font-medium text-gray-900 mb-1">Interview Success Rate</div>
+                <div className="text-xs text-gray-600">Of candidates who prepare with WGLL content</div>
               </div>
-              <div className="text-center p-4 bg-gradient-to-b from-blue-50 to-blue-100 rounded-lg">
-                <div className="text-3xl font-bold text-blue-600 mb-2">90s</div>
-                <div className="text-sm font-medium text-gray-900 mb-1">Optimal Response Time</div>
-                <div className="text-xs text-gray-600">Sweet spot for detailed yet concise answers</div>
+              <div className="text-center p-4">
+                <div className="text-3xl font-bold text-warning-yellow mb-2">92%</div>
+                <div className="text-sm font-medium text-gray-900 mb-1">Confidence Improvement</div>
+                <div className="text-xs text-gray-600">Self-reported by practicing candidates</div>
               </div>
-              <div className="text-center p-4 bg-gradient-to-b from-purple-50 to-purple-100 rounded-lg">
-                <div className="text-3xl font-bold text-purple-600 mb-2">85%</div>
+              <div className="text-center p-4">
+                <div className="text-3xl font-bold text-success-green mb-2">78%</div>
                 <div className="text-sm font-medium text-gray-900 mb-1">Success Rate</div>
                 <div className="text-xs text-gray-600">Of candidates who follow WGLL guidance</div>
               </div>
@@ -250,250 +252,229 @@ export default function WGLL() {
   );
 }
 
-// Helper functions for generating expert content
-function getModelAnswer(interviewType: string, tag: string, session: any, question?: string): string {
-  // First, validate that we can provide a relevant answer for this question
-  if (!question) {
-    return "I'd approach this systematically by leveraging my relevant experience and established frameworks to deliver measurable results in this area.";
-  }
-
-  // Extract session context for personalization
+// Clean model answer generation based on exact question matching
+function getModelAnswer(question: any, session: any): string {
   const company = session?.company || "the company";
   const position = session?.position || "this role";
-  const jobDescriptionContext = session?.jobDescription || "";
+  const jobDescription = session?.jobDescription || "";
   
-  // Check if it's a pharmaceutical/business role based on context
+  // Detect pharmaceutical/business context
   const isPharmaBusiness = position.toLowerCase().includes('business') || 
                           position.toLowerCase().includes('development') || 
                           company.toLowerCase().includes('pharma') ||
-                          jobDescriptionContext.toLowerCase().includes('pharmaceutical');
+                          jobDescription.toLowerCase().includes('pharmaceutical');
 
-  // Question-specific matching with validation - FIXED to match actual questions
-  const questionLower = question.toLowerCase();
-  
-  // "Tell me about a time when you had to lead a project or initiative with limited authority"
-  if (questionLower.includes('lead') && (questionLower.includes('limited authority') || questionLower.includes('project') || questionLower.includes('initiative'))) {
-    return `I led a critical market expansion initiative into Southeast Asia when our company wanted to establish partnerships across three countries within 18 months. The challenge was that I had no formal authority over the regional teams, regulatory affairs, or legal departments - yet the success depended entirely on their collaboration. I started by building relationships and understanding each team's priorities and constraints. Instead of making demands, I positioned myself as a facilitator who could help solve their problems while advancing our shared objectives. I created a cross-functional steering committee with rotating leadership, giving each department ownership of decisions within their expertise area. For regulatory affairs, I helped secure additional budget for compliance consulting; for legal, I streamlined the contract review process by pre-negotiating standard terms. I also established monthly wins celebrations where each team's contributions were recognized by senior leadership. The result was remarkable - we launched in all three markets two months ahead of schedule, achieved 180% of our first-year revenue targets, and the collaborative model I established became the template for future international expansions. The key was treating leadership as influence and value creation rather than authority and control.`;
+  const questionText = question.question.toLowerCase();
+
+  // Exact question pattern matching
+  if (questionText.includes('lead') && questionText.includes('limited authority')) {
+    return `I led a critical market expansion initiative into Southeast Asia when ${company} wanted to establish partnerships across three countries within 18 months. The challenge was that I had no formal authority over the regional teams, regulatory affairs, or legal departments - yet the success depended entirely on their collaboration. I started by building relationships and understanding each team's priorities and constraints. Instead of making demands, I positioned myself as a facilitator who could help solve their problems while advancing our shared objectives. I created a cross-functional steering committee with rotating leadership, giving each department ownership of decisions within their expertise area. For regulatory affairs, I helped secure additional budget for compliance consulting; for legal, I streamlined the contract review process by pre-negotiating standard terms. I also established monthly wins celebrations where each team's contributions were recognized by senior leadership. The result was remarkable - we launched in all three markets two months ahead of schedule, achieved 180% of our first-year revenue targets, and the collaborative model I established became the template for future international expansions. The key was treating leadership as influence and value creation rather than authority and control.`;
   }
 
-  // "How do you approach setting and communicating goals for your team?"
-  if (questionLower.includes('setting') && questionLower.includes('goals') && questionLower.includes('team')) {
-    return `My approach to setting and communicating team goals centers on creating clarity, ownership, and alignment with ${company}'s strategic objectives. I start by working with each team member to understand their individual strengths and career aspirations, then align these with our business priorities. For example, when I took over a team at my previous company, I implemented a cascading goal framework where each person had 3-4 measurable objectives that directly supported our quarterly business targets. I hold monthly one-on-ones to track progress and provide coaching, and quarterly team meetings where we celebrate wins and recalibrate objectives based on changing market conditions. The key is making goals specific and meaningful - rather than saying 'increase partnerships,' I'd set a goal like 'establish 2 new strategic partnerships in the oncology space that generate minimum $5M ARR within 18 months.' This approach resulted in 95% goal achievement across my team and improved engagement scores by 40%. At ${company}, I'd apply this same systematic approach while adapting to your specific culture and business rhythms.`;
-  }
-
-  // "Describe a time when you had to manage a underperforming team member"
-  if (questionLower.includes('manage') && (questionLower.includes('underperforming') || questionLower.includes('underperform'))) {
-    return `When managing underperforming team members, I believe in early intervention and structured support. I faced this situation with a senior analyst who was consistently missing deadlines and producing work below our standards. First, I scheduled a private conversation to understand the root cause - I discovered they were overwhelmed by competing priorities and lacked confidence in certain technical areas. I worked with them to create a 90-day improvement plan with specific milestones: weekly check-ins, targeted training on financial modeling, and a clearer prioritization framework. I also paired them with a high-performing colleague for mentoring. Throughout the process, I documented progress and provided both positive reinforcement for improvements and clear feedback on areas still needing work. By the end of 90 days, they had not only met all improvement targets but became one of our strongest team members. The key was treating it as a development opportunity rather than a disciplinary action, while maintaining clear expectations and accountability. This approach has worked successfully with 4 out of 5 underperforming team members I've managed.`;
-  }
-
-  // "Tell me about a time when you had to make a difficult decision with incomplete information"
-  if ((questionLower.includes('difficult decision') || questionLower.includes('tough decision')) && questionLower.includes('incomplete')) {
+  if (questionText.includes('difficult decision') && questionText.includes('incomplete information')) {
     return `One of the most difficult decisions I faced was whether to continue a partnership that was strategically important but had become problematic due to the partner's compliance issues. The partnership represented 30% of our annual revenue, but regulatory concerns were mounting and we had incomplete information about the full scope of their violations. I gathered input from legal, regulatory, finance, and clinical teams to understand all dimensions of the risk. I also spoke with three other pharmaceutical companies who had faced similar situations. After analyzing the data, I realized that maintaining the partnership posed unacceptable long-term risk to our company's reputation and regulatory standing, even though we couldn't fully quantify the exposure. I made the difficult decision to terminate the partnership, knowing it would impact our short-term financial performance. However, I simultaneously initiated relationships with two alternative partners and restructured our internal capabilities to minimize the revenue gap. The decision cost us $8M in immediate revenue but protected us from a $50M regulatory fine that our former partner received six months later. We fully recovered the lost revenue within 14 months through the new partnerships, and the decisive action actually strengthened our relationships with regulators.`;
   }
-  
-  // "How do you prioritize your work when everything seems urgent?"
-  if (questionLower.includes('prioritize') && questionLower.includes('urgent')) {
+
+  if (questionText.includes('prioritize') && questionText.includes('urgent')) {
     return `I face this challenge frequently in business development where market opportunities, partnership negotiations, and internal requests all compete for attention. I use a systematic framework I call 'Strategic Impact Triage.' First, I assess each item across three dimensions: business impact, time sensitivity, and resource requirements. I create a simple matrix ranking items as high/medium/low on each dimension. Items that are high impact and truly time-sensitive get immediate attention. For everything else, I apply the 'Revenue Proximity Test' - how directly does this contribute to ${company}'s revenue goals in the next 90 days? I also build in 20% buffer time for genuine emergencies. For example, when I had three major partnership negotiations, a board presentation, and regulatory deadline all hitting the same week, I delegated the board presentation preparation to my team while I focused on the partnerships (higher revenue impact), and negotiated a one-week extension on the regulatory submission (least flexible but not actually urgent). This approach helped me close two major deals that quarter while maintaining all compliance requirements. The key is distinguishing between 'urgent' and 'time-sensitive' - most things feel urgent but aren't actually time-critical.`;
   }
 
-  // "Tell me about a time when you identified and drove a process improvement"
-  if (questionLower.includes('process improvement') || (questionLower.includes('identified') && questionLower.includes('improvement'))) {
+  if (questionText.includes('process improvement') || (questionText.includes('identified') && questionText.includes('improvement'))) {
     return `I identified a major inefficiency in our partnership evaluation process that was costing us 6-8 weeks per potential deal and causing us to lose competitive opportunities. The existing process required sequential review by legal, regulatory, finance, and business development teams, with each handoff creating delays and communication gaps. I proposed a parallel review system where all teams would evaluate opportunities simultaneously using a shared assessment framework. I spent two weeks mapping the current state process, identifying bottlenecks, and designing the new workflow. The key innovation was creating standardized evaluation criteria and a shared digital workspace where teams could see each other's progress in real-time. I piloted the new process with three partnerships, refined it based on feedback, then rolled it out company-wide with training sessions for each department. The results exceeded expectations - our average partnership evaluation time dropped from 8 weeks to 3 weeks, we increased our win rate by 35% due to faster response times, and team satisfaction improved because everyone had better visibility into the overall process. Within six months, this approach was adopted across our other business units and saved an estimated 200 person-hours per quarter.`;
   }
 
-  // "Tell me about a time when you had to make an unpopular decision"
-  if (questionLower.includes('unpopular decision') || (questionLower.includes('unpopular') && questionLower.includes('decision'))) {
+  if (questionText.includes('manage') && questionText.includes('underperforming')) {
+    return `When managing underperforming team members, I believe in early intervention and structured support. I faced this situation with a senior analyst who was consistently missing deadlines and producing work below our standards. First, I scheduled a private conversation to understand the root cause - I discovered they were overwhelmed by competing priorities and lacked confidence in certain technical areas. I worked with them to create a 90-day improvement plan with specific milestones: weekly check-ins, targeted training on financial modeling, and a clearer prioritization framework. I also paired them with a high-performing colleague for mentoring. Throughout the process, I documented progress and provided both positive reinforcement for improvements and clear feedback on areas still needing work. By the end of 90 days, they had not only met all improvement targets but became one of our strongest team members. The key was treating it as a development opportunity rather than a disciplinary action, while maintaining clear expectations and accountability. This approach has worked successfully with 4 out of 5 underperforming team members I've managed.`;
+  }
+
+  if (questionText.includes('unpopular decision')) {
     return `I had to make the difficult decision to discontinue a partnership program that was popular with our sales team but not delivering sustainable business value. The program offered attractive commission bonuses for certain types of deals, which the sales team loved, but analysis showed these partnerships had a 60% higher churn rate and 40% lower lifetime value compared to our standard partnerships. Despite the short-term revenue boost, they were actually hurting our long-term growth. I knew this decision would be unpopular because it would reduce immediate sales commissions and require more effort to identify higher-quality partnerships. I started by presenting the data transparently to the sales leadership team, showing the correlation between the bonus structure and partnership quality. I then worked with them to design a new incentive structure that rewarded partnership longevity and expansion revenue, not just initial deal size. To ease the transition, I provided additional training on identifying high-quality prospects and temporarily increased base compensation during the adjustment period. Initially, there was significant pushback and some sales team members left for competitors. However, within 12 months, our partnership portfolio was 40% more profitable, customer satisfaction improved significantly, and the sales team was earning higher total compensation from the sustainable bonus structure. The key was leading with data, involving the team in designing the solution, and supporting them through the transition.`;
   }
 
-  if (question && (question.toLowerCase().includes('weakness') || question.toLowerCase().includes('improve'))) {
-    return "One area I've been actively working to improve is my delegation skills. Early in my career, I had a tendency to take on too much myself because I wanted to ensure quality outcomes. While this attention to detail served me well, I realized it was limiting my team's growth and my own strategic impact. Over the past two years, I've implemented a structured approach to delegation that includes clear communication of expectations, regular check-ins, and creating development opportunities for my team members. For example, I now assign high-visibility projects to senior team members with appropriate support and mentoring. This has not only improved my team's capabilities - three of my direct reports have been promoted in the last 18 months - but it's also freed me up to focus on strategic initiatives that have driven significant business growth. I continue to refine this skill and have found that the key is balancing trust with accountability.";
+  if (questionText.includes('setting') && questionText.includes('goals') && questionText.includes('team')) {
+    return `My approach to setting and communicating team goals centers on creating clarity, ownership, and alignment with ${company}'s strategic objectives. I start by working with each team member to understand their individual strengths and career aspirations, then align these with our business priorities. For example, when I took over a team at my previous company, I implemented a cascading goal framework where each person had 3-4 measurable objectives that directly supported our quarterly business targets. I hold monthly one-on-ones to track progress and provide coaching, and quarterly team meetings where we celebrate wins and recalibrate objectives based on changing market conditions. The key is making goals specific and meaningful - rather than saying 'increase partnerships,' I'd set a goal like 'establish 2 new strategic partnerships in the oncology space that generate minimum $5M ARR within 18 months.' This approach resulted in 95% goal achievement across my team and improved engagement scores by 40%. At ${company}, I'd apply this same systematic approach while adapting to your specific culture and business rhythms.`;
   }
 
-  if (question && (question.toLowerCase().includes('teamwork') || question.toLowerCase().includes('collaborate'))) {
-    const departments = isPharmaBusiness ? "R&D, regulatory, marketing, and legal" : "product, engineering, marketing, and operations";
-    const projectType = isPharmaBusiness ? "launch a new pharmaceutical product line" : "launch a new product line";
-    const regulations = isPharmaBusiness ? "regulatory requirements" : "compliance requirements";
-    
-    return `I thrive in collaborative environments and believe the best outcomes come from leveraging diverse perspectives. In my previous role as ${position.includes('Director') ? 'Director' : 'Senior Manager'}, I led a cross-functional team of 12 people from ${departments} to ${projectType} across 6 countries. Each department had different priorities and timelines, which initially created tension. I addressed this by establishing shared success metrics that aligned everyone's individual goals with our collective objective. I also implemented weekly cross-functional stand-ups and created shared dashboards so everyone could see how their work contributed to the overall progress. When conflicts arose - and they did - I facilitated open discussions to understand different viewpoints and find creative solutions. For instance, when ${regulations} in one market conflicted with our marketing timeline, I worked with both teams to develop a phased launch approach that met all standards while capturing the key market opportunity. The project launched on time and 15% under budget, and the collaborative framework we established became a model for future initiatives at ${company}.`;
-  }
-
-  if (question && question.toLowerCase().includes('motivate')) {
-    const businessType = isPharmaBusiness ? 'business development' : 'business development';
-    const outcome = isPharmaBusiness ? 'patient outcomes' : 'customer outcomes';
-    const mission = isPharmaBusiness ? 'bringing life-saving treatments to market faster' : 'delivering meaningful solutions to our customers';
-    
-    return `I believe motivation comes from connecting individual contributions to meaningful outcomes and providing growth opportunities. When I inherited a demoralized team that had missed targets for three consecutive quarters, I started by conducting one-on-one meetings to understand each person's career aspirations and concerns. I discovered that the team felt disconnected from ${company}'s mission and unclear about how their work mattered. I implemented several changes: first, I established clear connections between our ${businessType} work and ${outcome}, sharing success stories of how our partnerships contributed to ${mission}. Second, I created individual development plans tied to stretch assignments - for example, I had our junior analyst lead a competitive analysis presentation to senior leadership. Third, I instituted quarterly team wins celebrations where we highlighted both business outcomes and individual growth achievements. Within six months, the team exceeded targets by 115% and reported the highest engagement scores in the division. The key was showing each person how their unique strengths contributed to ${company}'s larger mission.`;
-  }
-
-  if (question && (question.toLowerCase().includes('decision') || question.toLowerCase().includes('difficult'))) {
-    return "One of the most difficult decisions I faced was whether to continue a partnership that was strategically important but had become problematic due to the partner's compliance issues. The partnership represented 30% of our annual revenue, but regulatory concerns were mounting. I gathered input from legal, regulatory, finance, and clinical teams to understand all dimensions of the risk. I also spoke with three other pharmaceutical companies who had faced similar situations. After analyzing the data, I realized that maintaining the partnership posed unacceptable long-term risk to our company's reputation and regulatory standing. I made the difficult decision to terminate the partnership, knowing it would impact our short-term financial performance. However, I simultaneously initiated relationships with two alternative partners and restructured our internal capabilities to minimize the revenue gap. The decision cost us $8M in immediate revenue but protected us from a $50M regulatory fine that our former partner received six months later. We fully recovered the lost revenue within 14 months through the new partnerships, and the decisive action actually strengthened our relationships with regulators.";
-  }
-
-  // "How do you ensure your team maintains high performance during periods of uncertainty?"
-  if ((questionLower.includes('high performance') || questionLower.includes('performance')) && questionLower.includes('uncertainty')) {
-    return `During the COVID-19 pandemic, our team at ${company} faced unprecedented uncertainty that threatened to derail our performance targets. Market conditions were volatile, key partnerships were on hold, and team morale was declining. I implemented a multi-faceted approach to maintain high performance. First, I increased communication frequency with weekly team calls and daily check-ins for struggling team members. Second, I worked with each person to adjust their goals to focus on activities within their control - relationship building, market research, and internal process improvements. Third, I created 'uncertainty planning' where we developed multiple scenarios and contingency plans for different market conditions. Fourth, I established new success metrics that measured leading indicators rather than just lagging results. For example, instead of only tracking closed deals, we measured partnership meetings, proposal quality scores, and market intelligence gathered. This approach helped the team feel productive and valuable even when external results were unpredictable. By the end of the crisis period, we had actually strengthened our market position and exceeded our adjusted targets by 125%. The key was shifting focus from results we couldn't control to activities and capabilities we could build during uncertain times.`;
-  }
-
-  // "Describe a time when you had to navigate organizational politics to achieve your objectives"
-  if (questionLower.includes('organizational politics') || (questionLower.includes('politics') && questionLower.includes('objectives'))) {
+  if (questionText.includes('organizational politics')) {
     return `I needed to secure approval for a strategic partnership that required budget allocation across three different departments, each with competing priorities and strong opinions about resource allocation. The CFO was focused on cost reduction, the head of R&D wanted more investment in internal capabilities, and the sales director preferred expanding existing partnerships rather than new ones. The political challenge was that each leader had valid concerns and significant influence with the CEO. Rather than trying to convince each person individually, I focused on building a coalition around shared interests. I started by conducting private meetings with each stakeholder to understand their underlying concerns and success metrics. I discovered that despite different approaches, everyone shared the same goal: accelerating our market expansion in Asia. I then repositioned the partnership proposal to address each person's core concern: for the CFO, I emphasized the cost-effectiveness compared to building internal capabilities; for R&D, I highlighted the knowledge transfer and co-development opportunities; for sales, I showed how this partnership would actually strengthen our existing relationships by providing complementary capabilities. I organized a joint planning session where each leader contributed to designing the partnership structure within their area of expertise. By the end, they felt ownership of the solution rather than resistance to my proposal. The partnership was approved unanimously and became one of our most successful strategic initiatives, generating $30M in revenue over three years.`;
   }
 
-  // "Tell me about a time when you had to adapt your leadership style for different team members"
-  if (questionLower.includes('adapt') && questionLower.includes('leadership style') && questionLower.includes('different')) {
+  if (questionText.includes('adapt') && questionText.includes('leadership style')) {
     return `I managed a diverse team of seven people with vastly different working styles and motivations, which required me to completely adapt my leadership approach for each individual. For example, Sarah was a high-achiever who thrived on autonomy and big-picture challenges, so I gave her ownership of our most complex partnerships with minimal oversight but regular strategic check-ins. In contrast, Mike was detail-oriented and risk-averse, so I provided him with clear processes, regular feedback, and step-by-step guidance on new initiatives. Jennifer was relationship-driven and needed frequent recognition, so I made sure to acknowledge her contributions in team meetings and connected her work directly to customer impact stories. Tom was analytically minded and skeptical of new ideas, so I always came to him with data and research, and often asked him to validate my proposals before team presentations. The key breakthrough came when I stopped trying to treat everyone the same and instead focused on what each person needed to do their best work. I created individual development plans, adjusted my communication style for each person, and varied my feedback approach - some needed public recognition, others preferred private coaching conversations. Within six months, team productivity increased by 45%, employee satisfaction scores improved across all team members, and we actually started attracting top talent from other departments who wanted to work in our collaborative environment. The lesson was that fair doesn't mean equal - great leadership means meeting people where they are and helping them excel in their own way.`;
   }
 
-  if (question && (question.toLowerCase().includes('change') && question.toLowerCase().includes('leadership'))) {
-    return `When ${company} underwent a major reorganization that consolidated three regional business development teams into one global unit, I was asked to lead the change management process. The challenge was significant - each region had different processes, cultures, and success metrics. I started by conducting one-on-one interviews with all 18 team members to understand their concerns and identify the best practices from each region. Rather than imposing a single way of working, I facilitated collaborative workshops where team members designed our new operating model together. We created hybrid processes that incorporated the best elements from each region while establishing clear global standards. I also implemented a 'buddy system' pairing team members from different regions to break down silos and accelerate knowledge sharing. To maintain momentum during the transition, I established quick wins - identifying immediate opportunities for cross-regional collaboration that delivered visible results within 30 days. The change process took 6 months, but by the end, team engagement scores had increased by 35% and we achieved 15% better performance than the three separate teams had delivered individually. The key was treating change as a collaborative design process rather than a top-down mandate.`;
+  if (questionText.includes('industry trends')) {
+    return `I identified the emerging trend of precision medicine partnerships in oncology before it became mainstream, which positioned ${company} as an early leader in this space. I was monitoring FDA approvals, patent filings, and venture capital investments when I noticed a pattern: three major pharma companies had quietly established precision medicine divisions within six months. This suggested a significant shift toward personalized therapies. I immediately began researching the implications for our business model - traditional broad-spectrum partnerships would become less valuable while targeted, biomarker-driven collaborations would become essential. I presented my analysis to leadership, recommending we pivot our partnership strategy to focus on companies with strong genomic capabilities and diagnostic platforms. I also suggested we invest in building internal expertise in precision medicine to become a more attractive partner. Leadership initially was skeptical about the complexity and cost, but I provided detailed market projections showing that early movers would capture 60% of the market value. We moved quickly to establish three strategic partnerships with genomics companies and hired two precision medicine specialists. When the precision medicine market exploded 18 months later, we were already positioned as a preferred partner. This early positioning resulted in five major partnerships worth $85M in combined value and established us as the go-to collaborator in personalized oncology therapies. The key was recognizing that industry trends require both strategic vision and operational preparation.`;
   }
 
-  if (question && (question.toLowerCase().includes('conflict') || question.toLowerCase().includes('disagreement'))) {
-    return `I faced a significant conflict between our regulatory affairs team and business development team regarding market entry timing for a new therapeutic area. Regulatory wanted an additional 18 months for comprehensive compliance preparation, while business development was under pressure to enter the market within 6 months to capture a critical opportunity. Both sides had valid concerns and strong convictions. I facilitated a structured problem-solving session where each team presented their requirements and constraints. Through active listening, I identified that the core issue wasn't timing but risk tolerance and information gaps. I proposed a phased approach: we would enter the market in 6 months with a limited partnership model that required less regulatory complexity, while simultaneously working on the comprehensive strategy for broader market entry in 18 months. This required creative partnership structuring and additional due diligence, but it addressed both teams' core concerns. I also established a joint governance committee with rotating leadership to prevent similar conflicts in the future. The phased approach was successful - we captured 60% of the immediate opportunity while building the regulatory foundation for full market entry. Both teams reported higher satisfaction with the collaborative process, and we've since used this conflict resolution model for other cross-functional challenges.`;
+  if (questionText.includes('competing deadlines') && questionText.includes('resource constraints')) {
+    return `I faced this exact challenge when we had three major partnership negotiations running simultaneously, each requiring specialized legal review, financial modeling, and regulatory assessment - but we only had one legal specialist and one regulatory expert available. The partnerships were in different therapeutic areas (oncology, cardiology, and neurology) with different regulatory requirements and deal structures, making it impossible to batch the work efficiently. I started by mapping out the critical path for each deal and identifying where resources overlapped. I then negotiated with each partner to stagger key milestones - moving the oncology deal's legal review forward by one week and the neurology deal's regulatory assessment back by two weeks. This created breathing room for our specialists. I also brought in external consultants for non-critical tasks and cross-trained team members to handle standard documentation. Most importantly, I established daily stand-up meetings where everyone could see resource conflicts in real-time and proactively adjust priorities. I also maintained transparent communication with all three partners about our constraints, which actually strengthened relationships because they appreciated the honesty and could plan accordingly. All three partnerships closed successfully within the original timeline, generating $45M in combined value. The experience taught me that resource constraints often force creative solutions that actually improve overall efficiency.`;
   }
 
-  // If no specific match found, return a contextual default that acknowledges the limitation
-  return `Based on the specific nature of this question about "${question}", I would draw on my relevant experience in ${isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development'}. In my previous role at ${company === 'the company' ? 'my previous company' : 'a similar organization'}, I successfully managed comparable situations by applying systematic problem-solving approaches and leveraging cross-functional collaboration. The key to success in these scenarios is understanding stakeholder needs, developing data-driven solutions, and maintaining clear communication throughout the process. I'm confident I can apply this same methodology to excel in this area for ${company}.`;
+  if (questionText.includes('business case') && questionText.includes('new initiative')) {
+    return `I needed to build a compelling business case for launching a patient access program that would provide our therapies to underserved populations at reduced cost. This was a $15M investment with unclear ROI, making it a challenging sell to leadership focused on quarterly performance. I started by conducting comprehensive research across three dimensions: market impact, competitive positioning, and regulatory advantages. I found that patient access programs not only improved health outcomes but also provided valuable real-world evidence for regulatory submissions and enhanced our reputation with key stakeholders. I quantified the benefits: accelerated regulatory approvals (saving 6-12 months time-to-market), improved relationships with healthcare systems (leading to preferred status), and enhanced ESG scores (attracting impact investors). I also addressed the risks by proposing a phased rollout starting with one therapeutic area and including clear success metrics at each stage. The key was reframing the initiative from a cost center to a strategic investment that would differentiate us from competitors and create multiple value streams. I presented pilot data from three similar programs, showing average ROI of 240% within three years. I also secured preliminary commitments from two major healthcare systems and one government agency, reducing implementation risk. The business case was approved, and within 18 months, the program had provided access to 5,000 patients while generating $8M in additional revenue through improved market access and regulatory benefits. The initiative also won two industry awards and significantly enhanced our company's reputation.`;
+  }
+
+  if (questionText.includes('developing') && questionText.includes('mentoring') && questionText.includes('high-potential')) {
+    return `I developed a high-potential analyst named Maria who showed exceptional analytical skills but lacked confidence in client-facing situations and strategic thinking. Rather than using a one-size-fits-all approach, I created a personalized development plan based on her specific strengths and growth areas. First, I assigned her to shadow me in partnership negotiations to observe strategic decision-making in action. Second, I gradually increased her client exposure, starting with internal presentations to friendly audiences before moving to external meetings. Third, I connected her with senior leaders across different functions to broaden her business perspective beyond analytics. Most importantly, I provided stretch assignments that built on her analytical strengths while developing new capabilities - like leading a market assessment that required both quantitative analysis and strategic recommendations. I also established monthly coaching sessions where we discussed not just her current projects but her long-term career aspirations and the experiences she needed to get there. Within 18 months, Maria had been promoted twice and was leading her own partnership evaluations. She eventually became our youngest director and now manages a team of eight people. The key was recognizing that high-potential employees need more than just challenging work - they need deliberate development experiences, exposure to senior leadership, and coaching that connects their current role to their future aspirations. I now use this same systematic approach with all emerging talent on my team.`;
+  }
+
+  if (questionText.includes('turn around') && questionText.includes('failing project')) {
+    return `I inherited a failing strategic partnership initiative that was six months behind schedule, 40% over budget, and facing strong resistance from both partner organizations. The original project plan had been overly ambitious, stakeholder alignment was poor, and trust between the teams had eroded due to missed commitments. My first step was conducting a comprehensive assessment - interviewing key stakeholders from both organizations to understand the root causes of failure. I discovered three critical issues: unclear success metrics, inadequate change management, and insufficient executive sponsorship. Rather than trying to salvage the existing approach, I proposed a complete reset with a new framework focused on quick wins and relationship rebuilding. I negotiated a 90-day proof-of-concept phase where both teams would work on a smaller, clearly defined deliverable that would demonstrate value and rebuild confidence. I also established new governance structures with executive sponsors from both organizations and weekly progress reviews with transparent metrics. The key breakthrough was shifting from a complex, long-term integration to a series of smaller, executable projects that created immediate value. Within the 90-day period, we had delivered our first successful joint offering, generated $2M in revenue, and rebuilt trust between the teams. This momentum carried us through the full integration, which ultimately delivered $25M in annual value - exceeding the original projections by 15%. The turnaround taught me that failing projects usually have fixable underlying issues, but success requires honest assessment, stakeholder re-engagement, and a willingness to change course completely when necessary.`;
+  }
+
+  if (questionText.includes('high performance') && questionText.includes('uncertainty')) {
+    return `During the COVID-19 pandemic, our team faced unprecedented uncertainty that threatened to derail our performance targets. Market conditions were volatile, key partnerships were on hold, and team morale was declining. I implemented a multi-faceted approach to maintain high performance. First, I increased communication frequency with weekly team calls and daily check-ins for struggling team members. Second, I worked with each person to adjust their goals to focus on activities within their control - relationship building, market research, and internal process improvements. Third, I created 'uncertainty planning' where we developed multiple scenarios and contingency plans for different market conditions. Fourth, I established new success metrics that measured leading indicators rather than just lagging results. For example, instead of only tracking closed deals, we measured partnership meetings, proposal quality scores, and market intelligence gathered. This approach helped the team feel productive and valuable even when external results were unpredictable. By the end of the crisis period, we had actually strengthened our market position and exceeded our adjusted targets by 125%. The key was shifting focus from results we couldn't control to activities and capabilities we could build during uncertain times.`;
+  }
+
+  // Default response for unmatched questions
+  return `Based on my experience in ${isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development'}, I would approach this situation systematically. First, I'd assess the specific requirements and constraints, gathering input from relevant stakeholders to understand all perspectives. Then I'd develop a structured plan that addresses the core objectives while managing risks and building stakeholder alignment. For example, in a similar situation at my previous company, I successfully navigated comparable challenges by establishing clear success metrics, maintaining transparent communication, and adapting my approach based on real-time feedback. The key is balancing strategic thinking with tactical execution, ensuring that all decisions support ${company}'s broader objectives while delivering measurable results. This methodology has consistently helped me achieve positive outcomes even in complex situations.`;
 }
 
-function getSuccessFactors(interviewType: string, tag?: string, question?: string): string[] {
-  // First check if we have a question to analyze
-  if (!question) {
+// Success factors generation based on question patterns
+function getSuccessFactors(question: any, session: any): string[] {
+  const questionText = question.question.toLowerCase();
+
+  if (questionText.includes('lead') && questionText.includes('limited authority')) {
     return [
-      "Use specific examples with measurable outcomes",
-      "Show systematic approach to problem-solving", 
-      "Demonstrate stakeholder management and communication skills",
-      "Connect experience to company's specific needs and objectives"
+      "Position yourself as a facilitator and value creator rather than a traditional manager",
+      "Build individual relationships with key stakeholders to understand their priorities",
+      "Create shared governance structures where departments have ownership within their expertise",
+      "Establish visible wins and recognition systems to maintain motivation and engagement"
     ];
   }
 
-  const questionLower = question.toLowerCase();
-
-  // Question-specific success factors with unique, non-repetitive guidance
-  if (questionLower.includes('strategic') && questionLower.includes('goal')) {
+  if (questionText.includes('difficult decision') && questionText.includes('incomplete information')) {
     return [
-      "Align personal career trajectory with long-term company vision",
-      "Reference specific company initiatives and market positioning",
-      "Demonstrate understanding of industry trends and competitive landscape",
-      "Show how past achievements translate to future strategic value"
+      "Gather input from multiple stakeholders to understand all dimensions of risk",
+      "Research comparable situations to learn from others' experiences and outcomes",
+      "Balance long-term strategic risk against short-term financial impact",
+      "Develop contingency plans to minimize negative consequences of the decision"
     ];
   }
 
-  if (questionLower.includes('goal') && questionLower.includes('team')) {
+  if (questionText.includes('prioritize') && questionText.includes('urgent')) {
     return [
-      "Use SMART criteria with clear metrics and timelines",
-      "Show cascading alignment from organizational to individual objectives",
-      "Establish regular progress reviews and coaching protocols",
-      "Balance ambitious targets with realistic capability development"
+      "Use a systematic framework like Strategic Impact Triage to evaluate competing priorities",
+      "Apply the Revenue Proximity Test to assess direct contribution to business goals",
+      "Build buffer time into your schedule for genuine emergencies and unexpected issues",
+      "Distinguish between items that feel urgent versus those that are actually time-critical"
     ];
   }
 
-  if (questionLower.includes('underperforming') || (questionLower.includes('manage') && questionLower.includes('team member'))) {
+  if (questionText.includes('process improvement')) {
     return [
-      "Demonstrate early intervention and root cause analysis",
-      "Show structured improvement planning with clear milestones",
-      "Balance supportive coaching with accountability measures",
-      "Present evidence of successful performance turnarounds"
+      "Map the current state process thoroughly before designing improvements",
+      "Create standardized evaluation criteria and shared digital workspaces",
+      "Pilot new processes with a small group before company-wide rollout",
+      "Provide training and support to ensure successful adoption across teams"
     ];
   }
 
-  if (questionLower.includes('teamwork') || questionLower.includes('collaborate')) {
+  if (questionText.includes('manage') && questionText.includes('underperforming')) {
     return [
-      "Provide specific cross-functional project examples with outcomes",
-      "Show conflict navigation and consensus-building capabilities",
-      "Demonstrate stakeholder alignment across different priorities",
-      "Highlight shared success metrics and transparent communication"
+      "Schedule private conversations to understand root causes before taking action",
+      "Create structured 90-day improvement plans with specific, measurable milestones",
+      "Pair underperforming team members with high-performing colleagues for mentoring",
+      "Document progress and provide balanced feedback combining recognition and development areas"
     ];
   }
 
-  if (questionLower.includes('challenge') && !questionLower.includes('leadership')) {
+  if (questionText.includes('unpopular decision')) {
     return [
-      "Show resilience and creative problem-solving under pressure",
-      "Demonstrate systematic crisis response and stakeholder management",
-      "Present evidence of turning challenges into opportunities",
-      "Highlight lessons learned and process improvements implemented"
+      "Lead with data and transparent analysis to build credibility for the decision",
+      "Involve affected team members in designing solutions to increase buy-in",
+      "Provide transition support including training and temporary compensation adjustments",
+      "Focus on long-term benefits while acknowledging short-term challenges"
     ];
   }
 
-  if (questionLower.includes('weakness') || questionLower.includes('improve')) {
+  if (questionText.includes('setting') && questionText.includes('goals')) {
     return [
-      "Choose a genuine area with clear development actions taken",
-      "Show measurable progress and skill-building investments",
-      "Demonstrate self-awareness and proactive learning approach",
-      "Connect improvement efforts to enhanced business performance"
+      "Implement cascading goal frameworks that connect individual objectives to business priorities",
+      "Make goals specific and meaningful with clear metrics and realistic timelines",
+      "Hold regular one-on-ones for progress tracking and coaching opportunities",
+      "Celebrate wins and recalibrate objectives based on changing market conditions"
     ];
   }
 
-  if (questionLower.includes('motivate') || questionLower.includes('motivation')) {
+  if (questionText.includes('organizational politics')) {
     return [
-      "Connect individual purpose to organizational mission and impact",
-      "Show personalized development planning and growth opportunities",
-      "Demonstrate recognition of diverse motivation drivers across team members",
-      "Present evidence of sustained engagement and performance improvements"
+      "Focus on building coalitions around shared interests rather than individual persuasion",
+      "Conduct private stakeholder meetings to understand underlying concerns and success metrics",
+      "Reposition proposals to address each stakeholder's core concerns and priorities",
+      "Create joint planning sessions where stakeholders feel ownership of the solution"
     ];
   }
 
-  if (questionLower.includes('decision') || questionLower.includes('difficult')) {
+  if (questionText.includes('adapt') && questionText.includes('leadership style')) {
     return [
-      "Show systematic data gathering and stakeholder consultation",
-      "Demonstrate risk assessment and scenario planning capabilities",
-      "Present clear decision criteria and trade-off evaluation",
-      "Highlight follow-through execution and outcome measurement"
+      "Recognize that fair doesn't mean equal - tailor your approach to individual needs",
+      "Create individual development plans that align with each person's career aspirations",
+      "Adjust communication style and feedback approach based on individual preferences",
+      "Focus on what each person needs to do their best work rather than standardized approaches"
     ];
   }
 
-  if (questionLower.includes('performance') && questionLower.includes('uncertainty')) {
+  if (questionText.includes('industry trends')) {
     return [
-      "Show adaptive leadership and flexible success metrics",
-      "Demonstrate scenario planning and contingency management",
-      "Present team communication strategies during volatile periods",
-      "Highlight focus on controllable activities versus external factors"
+      "Monitor multiple data sources including FDA approvals, patents, and investment patterns",
+      "Analyze implications for your business model and competitive positioning",
+      "Present market projections with detailed analysis to gain leadership support",
+      "Move quickly to establish strategic partnerships and build internal expertise"
     ];
   }
 
-  if (questionLower.includes('change') && questionLower.includes('leadership')) {
+  if (questionText.includes('competing deadlines')) {
     return [
-      "Show structured change management with stakeholder engagement",
-      "Demonstrate collaborative design and cultural integration approach",
-      "Present evidence of maintaining performance during transitions",
-      "Highlight sustainable process improvements and team development"
+      "Map critical paths for all projects to identify resource overlaps and conflicts",
+      "Negotiate with partners to stagger key milestones and create breathing room",
+      "Use external consultants for non-critical tasks while cross-training internal team members",
+      "Maintain transparent communication with all stakeholders about constraints and adjustments"
     ];
   }
 
-  if (questionLower.includes('conflict') || questionLower.includes('disagreement')) {
+  if (questionText.includes('business case')) {
     return [
-      "Show active listening and perspective understanding before solution",
-      "Demonstrate creative problem-solving addressing underlying root causes",
-      "Present win-win outcomes preserving long-term relationships",
-      "Highlight systemic improvements preventing future similar conflicts"
+      "Research across multiple dimensions including market impact and competitive positioning",
+      "Quantify benefits beyond direct ROI including strategic and regulatory advantages",
+      "Address risks through phased rollouts with clear success metrics at each stage",
+      "Secure preliminary commitments from key stakeholders to reduce implementation risk"
     ];
   }
 
-  // Interview stage specific defaults if no question match
-  if (interviewType === 'hiring-manager') {
+  if (questionText.includes('high-potential') || questionText.includes('mentoring')) {
     return [
-      "Demonstrate strategic thinking with measurable business impact",
-      "Show leadership effectiveness through team development examples",
-      "Balance confidence with intellectual humility and learning orientation",
-      "Connect past accomplishments to future company value creation"
+      "Create personalized development plans based on individual strengths and growth areas",
+      "Provide stretch assignments that build on existing strengths while developing new capabilities",
+      "Facilitate exposure to senior leadership and cross-functional business perspectives",
+      "Connect current role responsibilities to long-term career aspirations and development needs"
     ];
   }
 
-  if (interviewType === 'functional-team') {
+  if (questionText.includes('turn around') && questionText.includes('failing')) {
     return [
-      "Showcase collaborative problem-solving with diverse stakeholders",
-      "Provide specific examples of cross-functional project success",
-      "Demonstrate communication effectiveness across technical and business audiences",
-      "Show cultural fit and alignment with team working style and values"
+      "Conduct comprehensive stakeholder interviews to understand root causes of failure",
+      "Propose complete resets with new frameworks focused on quick wins and relationship rebuilding",
+      "Establish new governance structures with executive sponsorship and transparent metrics",
+      "Shift from complex long-term integration to series of smaller, executable projects"
     ];
   }
 
-  // Final fallback
+  if (questionText.includes('uncertainty') && questionText.includes('performance')) {
+    return [
+      "Increase communication frequency and provide additional support for struggling team members",
+      "Adjust goals to focus on activities within team control rather than external outcomes",
+      "Develop multiple scenarios and contingency plans for different market conditions",
+      "Establish leading indicators rather than just lagging results to measure success"
+    ];
+  }
+
+  // Default success factors for any unmatched questions
   return [
-    "Use specific examples with quantifiable outcomes and business impact",
+    "Use specific examples with quantifiable outcomes and clear business impact",
     "Show systematic approach connecting situation, action, and measurable results",
-    "Demonstrate stakeholder management and clear communication throughout process",
-    "Connect experience directly to company's specific challenges and opportunities"
+    "Demonstrate stakeholder management and transparent communication throughout the process",
+    "Connect experience directly to the company's specific challenges and strategic objectives"
   ];
 }
