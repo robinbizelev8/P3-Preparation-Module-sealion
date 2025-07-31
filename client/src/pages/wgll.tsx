@@ -775,6 +775,278 @@ function getSuccessFactors(question: any, session: any): string[] {
     ];
   }
 
+  // Stage 5 (Executive/Final Round) specific success factors
+  if (questionText.includes('building high-performing teams and culture') || questionText.includes('high-performing teams')) {
+    return [
+      "Balance psychological safety with high performance standards and clear accountability measures",
+      "Implement systematic talent development programs that scale individual and organizational capabilities",
+      "Create transparent communication systems and career progression paths that retain exceptional talent",
+      "Build diverse teams with complementary strengths while maintaining shared commitment to excellence and innovation"
+    ];
+  }
+
+  if (questionText.includes('drive organizational change') || questionText.includes('organizational change')) {
+    return [
+      "Build coalition support through early wins and systematic expansion of successful practices",
+      "Maintain transparent communication about progress, challenges, and plan adjustments throughout transformation",
+      "Address both technical and cultural aspects with comprehensive training and knowledge transfer programs",
+      "Demonstrate measurable value early and consistently while managing stakeholder concerns and resistance"
+    ];
+  }
+
+  if (questionText.includes('balance short-term pressures with long-term strategic objectives') || questionText.includes('short-term pressures with long-term')) {
+    return [
+      "Use portfolio approach allocating resources across immediate, medium-term, and long-term strategic priorities",
+      "Establish transparent stakeholder communication about trade-offs and consistent progress metrics across all horizons",
+      "Implement quarterly reviews for priority adjustment while protecting minimum investment in strategic capabilities",
+      "Ensure tactical decisions align with rather than compromise long-term strategic direction and competitive positioning"
+    ];
+  }
+
+  if (questionText.includes('questions about our company culture and leadership philosophy') || questionText.includes('company culture and leadership')) {
+    return [
+      "Ask thoughtful questions about innovation processes, decision-making autonomy, and strategic alignment practices",
+      "Inquire about talent development, risk-taking philosophy, and maintaining cultural DNA during organizational growth",
+      "Understand how leadership stays connected to technical realities and customer needs at scale",
+      "Assess cultural fit and growth opportunities while demonstrating genuine interest in organizational success"
+    ];
+  }
+
+  if (questionText.includes('budget management and resource allocation') || questionText.includes('budget management')) {
+    return [
+      "Combine rigorous financial discipline with strategic flexibility using portfolio theory for investment allocation",
+      "Implement zero-based budgeting for operational expenses and clear ROI metrics for strategic investments",
+      "Establish quarterly reviews for resource reallocation based on changing priorities and emerging opportunities",
+      "Maintain transparent stakeholder communication about trade-offs while tracking actual versus projected returns"
+    ];
+  }
+
+  if (questionText.includes('measure success and what metrics matter most') || questionText.includes('measure success')) {
+    return [
+      "Use balanced scorecard capturing customer value, operational excellence, and organizational health metrics",
+      "Focus on leading indicators that predict future performance alongside lagging indicators measuring results",
+      "Connect metrics to strategic objectives ensuring short-term optimizations don't compromise long-term capabilities",
+      "Implement regular stakeholder reviews for alignment and rapid course correction when performance diverges"
+    ];
+  }
+
+  if (questionText.includes('building and maintaining relationships with key stakeholders') || questionText.includes('key stakeholders')) {
+    return [
+      "Map stakeholder interests and influence levels then establish appropriate communication rhythms for each relationship",
+      "Adapt information depth and frequency based on different stakeholder decision-making styles and success criteria",
+      "Build trust through consistent transparent communication and reliable follow-through on all commitments",
+      "Invest time understanding stakeholder perspectives during decision-making to ensure broad organizational support"
+    ];
+  }
+
+  if (questionText.includes('questions about our leadership team and company direction') || questionText.includes('leadership team and company direction')) {
+    return [
+      "Ask strategic questions about market opportunities, competitive challenges, and organizational positioning plans",
+      "Understand decision-making processes for major initiatives and how leadership balances competing priorities",
+      "Inquire about innovation philosophy, experimentation at scale, and connection to customer needs and technical realities",
+      "Connect role expectations to broader strategic objectives while assessing mutual alignment and growth opportunities"
+    ];
+  }
+
+  if (questionText.includes('philosophy on risk-taking and innovation') || questionText.includes('risk-taking and innovation')) {
+    return [
+      "Implement portfolio strategies balancing proven approaches with experimental initiatives using clear success criteria",
+      "Create organizational cultures that reward intelligent failure and rapid learning from unsuccessful experiments",
+      "Establish systematic innovation processes encouraging diverse perspectives and rapid customer feedback integration",
+      "Balance innovation with operational excellence ensuring breakthrough capabilities don't compromise core business performance"
+    ];
+  }
+
+  if (questionText.includes('career in the next 3-5 years') || questionText.includes('how does this role fit')) {
+    return [
+      "Articulate clear career progression from tactical execution to strategic organizational impact and business leadership",
+      "Connect role opportunities to specific skill development goals and long-term leadership preparation needs",
+      "Demonstrate understanding of company's strategic importance and how it accelerates professional growth",
+      "Show commitment to mutual value creation rather than just using position as career stepping stone"
+    ];
+  }
+
+  if (questionText.includes('influenced a major business decision or change') || questionText.includes('influenced a major business decision')) {
+    return [
+      "Build comprehensive business cases quantifying current constraints and projected benefits of proposed changes",
+      "Address stakeholder concerns proactively while demonstrating viability through pilot projects and early wins",
+      "Translate technical concepts into business impact facilitating stakeholder alignment and executive approval",
+      "Connect technical improvements to measurable business value demonstrating strategic leadership capabilities"
+    ];
+  }
+
+  if (questionText.includes('decision with significant business impact') || questionText.includes('significant business impact')) {
+    return [
+      "Conduct comprehensive analysis including technical feasibility, market implications, and opportunity cost evaluation",
+      "Present multiple options with clear trade-offs enabling informed executive decision-making about priority and resources",
+      "Manage team and stakeholder expectations while extracting valuable learning from discontinued initiatives",
+      "Focus on long-term strategic positioning over short-term optimization or sunk cost considerations"
+    ];
+  }
+
+  if (questionText.includes('contributing to our company\'s long-term strategic goals') || questionText.includes('long-term strategic goals')) {
+    return [
+      "Build technical capabilities creating sustainable competitive advantages while enabling rapid market opportunity response",
+      "Develop organizational capabilities for consistent innovation and execution at pace required for market leadership",
+      "Create technical assets and intellectual property providing structural advantages over competitors",
+      "Connect technical initiatives to measurable business outcomes supporting revenue growth and market expansion"
+    ];
+  }
+
+  if (questionText.includes('decisions align with company values and ethics') || questionText.includes('company values and ethics')) {
+    return [
+      "Implement systematic decision-making frameworks explicitly evaluating choices against company values and stakeholder impact",
+      "Prioritize long-term organizational health and stakeholder trust over short-term convenience or optimization",
+      "Address ethical concerns proactively through transparent communication and appropriate resource engagement",
+      "Balance technical capabilities with user rights, privacy expectations, and broader community impact considerations"
+    ];
+  }
+
+  if (questionText.includes('crisis management or handling unexpected challenges') || questionText.includes('crisis management')) {
+    return [
+      "Establish clear crisis response protocols with defined roles, communication channels, and decision-making authority",
+      "Balance urgent containment actions with careful analysis ensuring proper regulatory and stakeholder notification",
+      "Maintain transparent communication with stakeholders even when full situation details are unclear or evolving",
+      "Extract valuable learning from crisis situations to improve preparation, response capabilities, and prevention measures"
+    ];
+  }
+
+  // Stage 4 (Technical/Specialist Interview) specific success factors
+  if (questionText.includes('stay current with emerging technologies') || questionText.includes('decide which ones to adopt')) {
+    return [
+      "Use structured evaluation framework assessing technical maturity, ecosystem support, and strategic alignment",
+      "Balance innovation opportunities with practical delivery constraints and team learning curves",
+      "Conduct proof-of-concept implementations to validate technology claims against real requirements",
+      "Leverage industry relationships and community knowledge to understand real-world implementation experiences"
+    ];
+  }
+
+  if (questionText.includes('debug a critical system failure') || questionText.includes('system failure')) {
+    return [
+      "Implement systematic debugging approach using distributed tracing and comprehensive diagnostic information collection",
+      "Coordinate incident response with clear communication protocols and stakeholder updates",
+      "Balance immediate mitigation actions with root cause analysis to prevent future occurrences",
+      "Document findings and improve monitoring systems to enable faster detection and response"
+    ];
+  }
+
+  if (questionText.includes('approach to solving a complex technical problem') || questionText.includes('complex technical problem')) {
+    return [
+      "Use systematic problem decomposition with comprehensive analysis of business context and technical constraints",
+      "Implement iterative solution development with performance benchmarking and validation at each phase",
+      "Maintain detailed documentation and conduct knowledge transfer to ensure team understanding",
+      "Connect technical solutions to measurable business outcomes and long-term strategic goals"
+    ];
+  }
+
+  if (questionText.includes('cloud platforms and DevOps practices') || questionText.includes('DevOps practices')) {
+    return [
+      "Demonstrate expertise across multiple cloud platforms with infrastructure-as-code and container orchestration",
+      "Implement comprehensive security practices including infrastructure scanning and secret management",
+      "Build self-service deployment platforms that scale with organizational growth while maintaining reliability",
+      "Emphasize automation, observability, and developer experience in DevOps philosophy and implementation"
+    ];
+  }
+
+  if (questionText.includes('balance technical excellence with business requirements') || questionText.includes('business requirements and deadlines')) {
+    return [
+      "Use risk-based approach categorizing technical decisions by business impact and implementation cost",
+      "Communicate transparently about technical trade-offs and long-term implications to business stakeholders",
+      "Document technical debt systematically and establish regular review sessions for continuous improvement",
+      "Demonstrate reliability in delivering business objectives to build trust for technical excellence advocacy"
+    ];
+  }
+
+  if (questionText.includes('technical documentation and knowledge sharing') || questionText.includes('knowledge sharing')) {
+    return [
+      "Create living documentation that evolves with systems using documentation-as-code practices",
+      "Implement multiple documentation layers for different audiences: strategic, technical, and operational",
+      "Combine formal documentation with informal knowledge transfer through pairing and review sessions",
+      "Measure success through team onboarding time, incident resolution speed, and reduced knowledge dependencies"
+    ];
+  }
+
+  if (questionText.includes('implement security best practices') || questionText.includes('security best practices')) {
+    return [
+      "Start with threat modeling to identify attack vectors and implement security-by-design principles",
+      "Balance security requirements with user experience and development velocity through developer-friendly tools",
+      "Implement comprehensive security practices including authentication, authorization, encryption, and monitoring",
+      "Achieve compliance certifications while maintaining development agility through automation and training"
+    ];
+  }
+
+  if (questionText.includes('learn a new technology quickly') || questionText.includes('new technology quickly')) {
+    return [
+      "Create structured learning plan balancing theoretical understanding with hands-on experimentation",
+      "Engage with developer communities and subject matter experts to understand real-world implementation patterns",
+      "Build proof-of-concept implementations to validate technical approaches and identify integration challenges",
+      "Document learning process and conduct knowledge transfer to accelerate team understanding"
+    ];
+  }
+
+  if (questionText.includes('integrate multiple systems or APIs') || questionText.includes('multiple systems or APIs')) {
+    return [
+      "Use event-driven architecture with message buses to enable loose coupling and resilient communication",
+      "Implement dedicated adapter services handling API-specific concerns like rate limiting and data transformation",
+      "Handle partial failures and maintain data consistency using patterns like Saga for distributed transactions",
+      "Provide comprehensive monitoring and operational visibility into complex distributed workflows"
+    ];
+  }
+
+  if (questionText.includes('ensure code quality and maintainability') || questionText.includes('code quality')) {
+    return [
+      "Implement comprehensive automated quality practices including static analysis, test coverage, and peer reviews",
+      "Make quality tools fast and developer-friendly rather than burdensome obstacles to development velocity",
+      "Establish team coding standards through collaborative sessions and regular architectural reviews",
+      "Balance quality standards with development velocity by treating quality as enabler rather than overhead"
+    ];
+  }
+
+  if (questionText.includes('complex technical problem you solved that others struggled with') || questionText.includes('others struggled with')) {
+    return [
+      "Use systematic investigation approach with comprehensive data collection and distributed tracing",
+      "Recognize that distributed systems failures often result from subtle timing and ordering issues",
+      "Implement solutions that handle network partitions, clock inconsistencies, and concurrent operations gracefully",
+      "Document root causes and solutions to prevent similar issues and accelerate future problem resolution"
+    ];
+  }
+
+  if (questionText.includes('refactor legacy code or systems') || questionText.includes('legacy code')) {
+    return [
+      "Use strangler fig pattern for gradual extraction while maintaining business continuity and data consistency",
+      "Start with comprehensive system analysis to understand data flows, business logic, and integration points",
+      "Prioritize extraction based on business impact and technical complexity with comprehensive testing",
+      "Implement feature flags and monitoring to enable safe migration with immediate rollback capabilities"
+    ];
+  }
+
+  if (questionText.includes('database design and optimization') || questionText.includes('database optimization')) {
+    return [
+      "Choose appropriate technologies for different access patterns using lambda architecture for hot and cold data",
+      "Implement intelligent indexing strategies, materialized views, and query result caching for performance",
+      "Design for horizontal scalability from the beginning with automated partition management",
+      "Establish comprehensive monitoring for query performance and implement automated optimization strategies"
+    ];
+  }
+
+  if (questionText.includes('optimize system performance or scalability') || questionText.includes('performance or scalability')) {
+    return [
+      "Conduct systematic performance profiling to identify actual bottlenecks rather than assumed problems",
+      "Implement architectural redesign for scalability including pre-computed embeddings and distributed caching",
+      "Use comprehensive monitoring with distributed tracing and custom metrics for visibility into all components",
+      "Validate optimizations through performance benchmarking and gradual rollout with monitoring"
+    ];
+  }
+
+  if (questionText.includes('testing strategies and quality assurance') || questionText.includes('testing strategies')) {
+    return [
+      "Implement comprehensive testing pyramid including unit, integration, and end-to-end tests with clear coverage goals",
+      "Use property-based testing for complex calculations and chaos engineering for system resilience validation",
+      "Establish automated testing in CI/CD pipelines with quality gates preventing deployment of inadequate code",
+      "Treat testing as strategic investment in system reliability rather than development overhead"
+    ];
+  }
+
   // Default success factors for unmatched questions
   return [
     "Use specific examples with quantifiable outcomes and clear business impact",
@@ -936,45 +1208,129 @@ function getHiringManagerAnswer(questionText: string, company: string, position:
 
 // Technical/Specialist Interview specific answers
 function getTechnicalSpecialistAnswer(questionText: string, company: string, position: string): string {
-  if (questionText.includes('system design') || questionText.includes('architecture')) {
-    return `My approach to system architecture focuses on building scalable, maintainable solutions that can evolve with business requirements. I start with thorough requirements analysis including performance expectations, reliability requirements, and future growth projections. For complex systems, I use domain-driven design principles to identify clear boundaries and interfaces. For example, when architecting a real-time data processing platform, I designed a event-driven architecture using Apache Kafka that could handle 100K+ events per second while maintaining sub-100ms latency. The key decisions involved choosing appropriate data partitioning strategies, implementing circuit breakers for fault tolerance, and designing monitoring systems that provide visibility into system behavior. I also established comprehensive testing strategies including unit tests, integration tests, and chaos engineering to validate system resilience. The architecture successfully scaled to handle 10x traffic growth while maintaining performance SLAs.`;
+  if (questionText.includes('stay current with emerging technologies') || questionText.includes('decide which ones to adopt')) {
+    return `I maintain technical currency through a structured approach combining continuous learning with practical experimentation. I allocate 20% of my time to exploring emerging technologies through industry publications, conference presentations, and hands-on prototyping. My evaluation framework assesses new technologies against five criteria: technical maturity, ecosystem support, team learning curve, business alignment, and long-term strategic value. For example, when evaluating Rust for performance-critical services, I built comparative benchmarks against our existing Go implementation, measured development productivity impact, and assessed team adoption feasibility. The analysis showed 40% performance improvements but identified significant learning curve costs. I recommended a gradual adoption strategy starting with non-critical services to build team expertise. I also maintain relationships with technology leaders at other companies to understand real-world implementation experiences beyond vendor marketing. The key is balancing innovation opportunities with practical delivery constraints, ensuring technology choices enhance rather than complicate our ability to solve business problems effectively.`;
   }
 
-  if (questionText.includes('debugging') || questionText.includes('troubleshoot')) {
-    return `My debugging methodology combines systematic investigation with deep technical analysis to identify root causes efficiently. I start by reproducing issues in controlled environments and gathering comprehensive diagnostic information including error logs, performance metrics, and system state. I use distributed tracing tools to understand request flows across microservices and identify bottlenecks or failure points. For example, when investigating intermittent API failures that only occurred under high load, I implemented detailed instrumentation that revealed connection pool exhaustion in our database layer. The fix involved optimizing connection management and implementing proper timeout handling, which eliminated the failures entirely. I also established monitoring dashboards that track key performance indicators and alert on anomalies before they impact users. My approach emphasizes documentation of findings and solutions to prevent similar issues and accelerate future debugging efforts.`;
+  if (questionText.includes('debug a critical system failure') || questionText.includes('system failure')) {
+    return `During a Black Friday traffic surge, our payment processing system experienced cascading failures that threatened to impact millions of transactions. The initial symptom was increased API response times, but within minutes we saw complete service unavailability. I immediately implemented our incident response protocol, establishing a war room and coordinating with infrastructure, database, and application teams. My systematic debugging approach started with service dependency analysis - I used distributed tracing to understand request flows and identified that our Redis cache cluster was experiencing memory pressure, causing frequent evictions and overwhelming the downstream database. The root cause was a recent code deployment that introduced a memory leak in session data handling. While the team worked on a hotfix, I implemented emergency mitigation by scaling Redis clusters and enabling request rate limiting to protect database capacity. I also coordinated with business teams to communicate status to customers and stakeholders. We restored full service within 90 minutes and implemented comprehensive monitoring to prevent similar issues. The incident taught me the importance of load testing deployment changes, implementing circuit breakers for critical dependencies, and maintaining detailed incident runbooks that enable rapid response even under extreme pressure.`;
   }
 
-  if (questionText.includes('performance') || questionText.includes('optimization')) {
-    return `Performance optimization requires a data-driven approach that identifies actual bottlenecks rather than assumed problems. I start with comprehensive profiling to understand where time and resources are being consumed, then prioritize optimizations based on impact potential. My process involves establishing baseline measurements, implementing targeted improvements, and validating results through rigorous benchmarking. For instance, when optimizing a machine learning inference pipeline that was causing API timeouts, I discovered that data preprocessing was the primary bottleneck, not model execution time. I implemented caching strategies for preprocessed data and optimized data transformation algorithms, reducing inference time by 70% and enabling real-time applications. I also established continuous performance monitoring that tracks key metrics over time and alerts on regressions. The key is balancing optimization effort with business impact and ensuring improvements are sustainable as the system evolves.`;
+  if (questionText.includes('approach to solving a complex technical problem') || questionText.includes('complex technical problem')) {
+    return `My systematic approach to complex technical problems involves problem decomposition, hypothesis-driven investigation, and iterative solution development. I start with comprehensive problem definition including business context, technical constraints, and success criteria. For example, when tasked with reducing API latency by 50% while handling 10x traffic growth, I began with detailed performance profiling to identify bottlenecks. The analysis revealed three primary issues: inefficient database queries, lack of caching strategy, and synchronous processing of non-critical operations. I developed a multi-phase solution: first, optimized critical database queries and added strategic caching layers; second, implemented asynchronous processing for non-blocking operations; third, redesigned the API architecture using event-driven patterns. Each phase included comprehensive testing, performance benchmarking, and gradual rollout with monitoring. I maintained detailed documentation throughout the process and conducted knowledge transfer sessions to ensure team understanding. The solution achieved 60% latency reduction and successfully handled the traffic increase during peak periods. The key success factors were systematic analysis, iterative implementation with validation, and collaborative team involvement throughout the process.`;
   }
 
-  if (questionText.includes('technology choices') || questionText.includes('evaluate')) {
-    return `Technology evaluation requires balancing innovation with pragmatic business considerations. My framework involves assessing technical capabilities, ecosystem maturity, team expertise, and long-term strategic alignment. I conduct proof-of-concept implementations to validate technology claims against real requirements and use cases. For example, when evaluating container orchestration platforms, I built comparative implementations using Kubernetes, Docker Swarm, and managed services, measuring each against performance, operational complexity, and cost criteria. The analysis showed that managed Kubernetes provided the best balance of capability and operational efficiency for our use case. I also consider factors like community support, vendor stability, and migration costs when making recommendations. The key is making decisions based on comprehensive analysis rather than technology trends, ensuring chosen solutions align with both immediate needs and long-term architectural goals.`;
+  if (questionText.includes('cloud platforms and DevOps practices') || questionText.includes('DevOps practices')) {
+    return `My cloud and DevOps experience spans AWS, Azure, and Google Cloud, with deep expertise in infrastructure-as-code, CI/CD pipelines, and container orchestration. I've led migrations from on-premises infrastructure to cloud-native architectures using Terraform for infrastructure management and Kubernetes for container orchestration. For example, I architected a complete AWS migration that reduced infrastructure costs by 30% while improving system reliability and deployment velocity. The solution included EKS clusters for application hosting, RDS for managed databases, and comprehensive monitoring using CloudWatch and Datadog. I implemented GitOps workflows using ArgoCD that enabled automated deployments with rollback capabilities. I also established comprehensive security practices including infrastructure scanning, secret management using AWS Secrets Manager, and network security through VPC configuration and security groups. My DevOps philosophy emphasizes automation, observability, and developer experience - I've implemented self-service deployment platforms that enable engineering teams to deploy independently while maintaining security and reliability standards. The key is building platforms that scale with organizational growth while maintaining operational excellence and cost efficiency.`;
   }
 
-  if (questionText.includes('technical debt') || questionText.includes('code quality')) {
-    return `Managing technical debt requires balancing immediate delivery pressure with long-term system health. I categorize technical debt by impact and effort, prioritizing improvements that provide the highest value for engineering productivity and system reliability. My approach involves establishing code quality metrics, implementing automated testing and code review processes, and allocating dedicated time for refactoring work. For example, I led an initiative to modernize a legacy codebase that was slowing feature development by 40%. We implemented a strangler fig pattern that gradually replaced legacy components while maintaining system functionality, resulting in 60% faster development cycles and 80% fewer production issues. I also established architectural decision records to document choices and prevent similar debt accumulation. The key is making technical debt visible to stakeholders and connecting improvements to business outcomes like development velocity and system reliability.`;
+  if (questionText.includes('balance technical excellence with business requirements') || questionText.includes('business requirements and deadlines')) {
+    return `Balancing technical excellence with business delivery requires strategic thinking about technical debt, stakeholder communication, and long-term sustainability. I use a risk-based approach that categorizes technical decisions by business impact and implementation cost. For immediate delivery pressure, I implement minimum viable technical solutions while documenting technical debt for future remediation. For example, when facing an aggressive product launch deadline, I proposed a phased technical approach: deliver core functionality using proven technologies and patterns, then incrementally improve architecture post-launch based on real usage patterns. I maintained technical quality through comprehensive testing and code review while accepting some architectural compromises that could be addressed systematically. I also established regular technical debt review sessions with product stakeholders to ensure continuous improvement alignment. The key is transparent communication about technical trade-offs and their long-term implications, ensuring business partners understand both the benefits and costs of different approaches. I've found that demonstrating reliability in delivering business objectives builds trust that enables advocacy for technical excellence initiatives that create sustainable competitive advantages.`;
+  }
+
+  if (questionText.includes('technical documentation and knowledge sharing') || questionText.includes('knowledge sharing')) {
+    return `My approach to technical documentation and knowledge sharing focuses on creating living documentation that evolves with systems and enables team scalability. I implement documentation-as-code practices using tools like GitBook, Confluence, and inline code documentation that stays synchronized with implementation changes. For complex systems, I create multiple documentation layers: high-level architectural decisions for strategic context, detailed technical specifications for implementation guidance, and operational runbooks for incident response. For example, I established a comprehensive documentation system for a microservices platform that included service catalogs, API documentation, deployment guides, and troubleshooting runbooks. I also implemented regular documentation reviews and established team processes for updating documentation as part of feature development. For knowledge sharing, I facilitate architecture review sessions, technical brown bag presentations, and pairing sessions that transfer knowledge organically. I've found that combining formal documentation with informal knowledge transfer creates robust institutional knowledge that survives team changes. The key is making documentation valuable enough that teams want to maintain it rather than treating it as overhead. I measure success through team onboarding time, incident resolution speed, and reduced dependency on individual knowledge holders.`;
+  }
+
+  if (questionText.includes('implement security best practices') || questionText.includes('security best practices')) {
+    return `I implemented comprehensive security measures for a financial services platform handling sensitive customer data and payment information. The challenge involved balancing security requirements with user experience and development velocity. My approach started with threat modeling to identify attack vectors and data flow risks. I established security-by-design principles including least privilege access, defense in depth, and comprehensive audit logging. The technical implementation included OAuth 2.0 with JWT tokens for authentication, role-based access control for authorization, and AES-256 encryption for data at rest. I also implemented comprehensive input validation, SQL injection prevention, and CSRF protection. For infrastructure security, I configured VPC isolation, WAF rules, and comprehensive monitoring using SIEM tools. I established secure development practices including static code analysis, dependency vulnerability scanning, and penetration testing in CI/CD pipelines. The most challenging aspect was implementing PCI DSS compliance while maintaining development agility. I created developer-friendly security tools and comprehensive training that made security practices easy to follow. The implementation achieved SOC 2 Type II certification and passed external security audits without significant findings. The key success factors were early security involvement in design, comprehensive automation, and making security convenient for developers.`;
+  }
+
+  if (questionText.includes('learn a new technology quickly') || questionText.includes('new technology quickly')) {
+    return `When our team needed to implement real-time collaboration features similar to Google Docs, I had to rapidly learn WebRTC, operational transformation algorithms, and conflict resolution strategies within a three-week deadline. My systematic learning approach started with understanding the business requirements and technical constraints, then identifying key concepts and best practices through authoritative sources and real-world implementations. I created a learning plan that balanced theoretical understanding with hands-on experimentation: I spent the first week studying operational transformation fundamentals and analyzing existing solutions like ShareJS and Yjs. The second week involved building proof-of-concept implementations to validate technical approaches and identify integration challenges. I also engaged with developer communities and subject matter experts through forums and direct outreach to understand common pitfalls and successful patterns. By the third week, I had developed a working implementation that handled concurrent edits, conflict resolution, and network partition recovery. The key success factors were focused learning objectives, rapid prototyping to validate understanding, and leveraging community knowledge to avoid common mistakes. I also documented my learning process and conducted knowledge transfer sessions to accelerate team understanding and prevent single points of failure.`;
+  }
+
+  if (questionText.includes('integrate multiple systems or APIs') || questionText.includes('multiple systems or APIs')) {
+    return `I led the integration of five disparate systems for a customer onboarding platform that needed to combine CRM data, identity verification services, payment processing, document management, and notification systems. The challenge involved handling different data formats, authentication mechanisms, rate limiting policies, and reliability characteristics across systems with varying SLAs. My integration architecture used an event-driven approach with Apache Kafka as the central message bus, enabling loose coupling and resilient communication patterns. I implemented dedicated adapter services for each external system that handled API-specific concerns like rate limiting, retry logic, and data transformation. For data consistency, I used the Saga pattern to manage distributed transactions and compensation logic. The most complex aspect was handling partial failures and maintaining data consistency across systems with different availability guarantees. I implemented comprehensive monitoring and alerting that provided visibility into each integration point and established clear escalation procedures for system failures. I also created detailed integration testing suites that validated end-to-end workflows and error handling scenarios. The solution successfully processed 50,000+ customer onboarding requests with 99.9% success rate and enabled business expansion into new markets. The key architectural decisions were emphasizing loose coupling, implementing comprehensive error handling, and providing operational visibility into complex distributed workflows.`;
+  }
+
+  if (questionText.includes('ensure code quality and maintainability') || questionText.includes('code quality')) {
+    return `I establish code quality through comprehensive practices that balance automation with human judgment. My approach includes automated static analysis using tools like SonarQube and Checkmarx, comprehensive test coverage requirements (minimum 80% for critical paths), and mandatory peer code reviews with clear quality criteria. I implement pre-commit hooks that enforce coding standards, run security scans, and validate test coverage before code reaches review. For maintainability, I emphasize consistent architectural patterns, comprehensive documentation, and clear separation of concerns. For example, I established a code quality system for a 50-person engineering team that included automated quality gates, reviewable checklists, and technical debt tracking. I also implemented regular architectural reviews and refactoring sprints to address accumulating technical debt. The challenge was balancing quality standards with development velocity - I addressed this by making quality tools fast and developer-friendly rather than burdensome. I created custom linting rules specific to our codebase patterns and established team coding standards through collaborative sessions rather than top-down mandates. The results included 60% reduction in production bugs, faster onboarding for new team members, and improved development velocity over time. The key is making quality practices feel like enablers rather than obstacles, ensuring tools provide valuable feedback that developers want to use.`;
+  }
+
+  if (questionText.includes('complex technical problem you solved that others struggled with') || questionText.includes('others struggled with')) {
+    return `I solved a distributed systems issue where our microservices platform experienced intermittent data inconsistencies that only occurred under high load and couldn't be reproduced in testing environments. Multiple senior engineers had investigated for weeks without identifying the root cause, and the issue was impacting customer data integrity. My systematic approach started with comprehensive data collection - I implemented detailed distributed tracing across all services and collected timing information for every database operation. I also analyzed the inconsistency patterns to identify potential correlation with system load, network conditions, and deployment timing. The breakthrough came from recognizing that the issue only occurred when specific services experienced concurrent requests that triggered race conditions in our eventual consistency implementation. The root cause was subtle: our event ordering relied on timestamp-based sequencing, but clock drift between servers caused events to be processed out of order during high concurrency. The solution involved implementing vector clocks for event ordering and adding conflict resolution logic for concurrent operations. I also redesigned the data synchronization protocol to handle network partitions and clock inconsistencies gracefully. The fix eliminated data inconsistencies entirely and improved system resilience under adverse conditions. The key insight was recognizing that distributed systems failures often result from subtle timing and ordering issues that require careful analysis of system behavior under stress.`;
+  }
+
+  if (questionText.includes('refactor legacy code or systems') || questionText.includes('legacy code')) {
+    return `I led the refactoring of a 200,000-line monolithic e-commerce platform that had become unmaintainable after five years of rapid feature development. The system suffered from tight coupling, inconsistent patterns, and extensive technical debt that was slowing development by 70%. My refactoring strategy used the strangler fig pattern to gradually extract functionality while maintaining business continuity. I started with comprehensive system analysis to understand data flows, business logic, and integration points. I identified natural service boundaries using domain-driven design principles and prioritized extraction based on business impact and technical complexity. The first phase focused on extracting the most isolated components with clear interfaces - user authentication, payment processing, and inventory management. Each extraction included comprehensive testing, performance validation, and gradual traffic migration with rollback capabilities. I implemented feature flags to enable safe migration and established monitoring to detect regressions immediately. The most challenging aspect was maintaining data consistency during the transition - I implemented event sourcing patterns and careful migration scripts to ensure zero data loss. Over 18 months, we successfully extracted 80% of the monolith into 12 microservices, reducing deployment time from hours to minutes and enabling independent team development. The key success factors were gradual migration with safety mechanisms, comprehensive testing, and maintaining business value delivery throughout the transformation.`;
+  }
+
+  if (questionText.includes('database design and optimization') || questionText.includes('database optimization')) {
+    return `I designed and optimized database architecture for a high-traffic analytics platform that needed to handle 100M+ events per day while supporting real-time queries and batch processing. The challenge involved balancing write performance, query flexibility, and cost efficiency across different access patterns. My architecture used a lambda architecture approach with separate optimizations for hot and cold data paths. For hot data, I implemented a time-series database using InfluxDB that could handle high-velocity writes with automatic data rollups and retention policies. For analytical queries, I used Apache Druid for real-time aggregations and Amazon Redshift for complex analytical workloads. The most complex optimization involved query performance tuning - I implemented intelligent indexing strategies, materialized views for common aggregations, and query result caching. I also optimized data partitioning strategies based on query patterns and implemented automated partition pruning to maintain performance as data volume grew. For write performance, I implemented batching strategies, connection pooling, and async processing patterns that could handle traffic spikes without dropping data. The solution successfully scaled to handle 10x traffic growth while maintaining sub-second query response times for 95% of requests. Key architectural decisions included choosing appropriate technologies for different access patterns, implementing comprehensive monitoring for query performance, and designing for horizontal scalability from the beginning.`;
+  }
+
+  if (questionText.includes('optimize system performance or scalability') || questionText.includes('performance or scalability')) {
+    return `I optimized a social media platform's recommendation system that was experiencing performance degradation as user base grew from 1M to 10M users. The existing system used collaborative filtering with real-time computation, which couldn't scale beyond our current load. My optimization strategy involved both algorithmic improvements and infrastructure scaling. I analyzed the recommendation pipeline and identified that real-time similarity calculations were the primary bottleneck. I redesigned the architecture using pre-computed user embeddings updated through batch processing, with real-time serving from a distributed cache layer. I implemented Apache Spark for batch processing user embeddings and Redis Cluster for low-latency serving. For the machine learning pipeline, I optimized the model training using distributed computing and implemented incremental learning to handle new user data efficiently. I also implemented sophisticated caching strategies with cache warming and intelligent expiration policies. The infrastructure improvements included horizontal scaling of the API layer with load balancing and auto-scaling based on CPU and memory metrics. I established comprehensive performance monitoring using distributed tracing and custom metrics that provided visibility into every component. The optimizations achieved 80% latency reduction and successfully handled 10x traffic growth while improving recommendation quality by 25%. The key success factors were systematic performance profiling, architectural redesign for scalability, and comprehensive monitoring to validate improvements.`;
+  }
+
+  if (questionText.includes('testing strategies and quality assurance') || questionText.includes('testing strategies')) {
+    return `I established comprehensive testing strategies for a financial trading platform where system reliability and data accuracy were critical business requirements. My testing pyramid approach included unit tests for individual components, integration tests for service interactions, and end-to-end tests for complete user workflows. The challenge was balancing comprehensive coverage with execution speed and maintenance overhead. I implemented property-based testing using Hypothesis for complex financial calculations, ensuring correctness across edge cases that traditional example-based tests might miss. For performance testing, I used JMeter and custom load testing frameworks that simulated realistic trading patterns and validated system behavior under stress. I also implemented chaos engineering practices using tools like Chaos Monkey to validate system resilience under failure conditions. The most critical aspect was data quality testing - I created comprehensive data validation frameworks that checked mathematical consistency, regulatory compliance, and business rule adherence. I implemented automated testing in CI/CD pipelines with quality gates that prevented deployment of code that didn't meet coverage or performance criteria. I also established comprehensive monitoring and alerting that detected regressions in production immediately. The testing strategy achieved 99.99% system uptime and zero data consistency issues over two years of operation. The key was treating testing as a strategic investment in system reliability rather than development overhead, ensuring tests provided valuable feedback for both correctness and performance.`;
   }
 
   return `As a technical specialist in ${position}, I approach complex technical challenges through systematic analysis, data-driven decision making, and rigorous implementation practices. I focus on building scalable, maintainable solutions that meet both immediate requirements and long-term architectural goals. My methodology emphasizes comprehensive testing, performance optimization, and knowledge transfer to ensure solutions can be successfully maintained and evolved by the broader team.`;
 }
 
 // Executive/Final Round specific answers
-function getExecutiveFinalAnswer(questionText: string, company: string, position: string): string {
-  if (questionText.includes('vision') || questionText.includes('long-term')) {
-    return `My long-term vision for technology leadership centers on building organizations that can consistently deliver breakthrough innovations while maintaining operational excellence. I see the next decade as a period of unprecedented opportunity where advances in AI, distributed systems, and developer tooling will fundamentally reshape how we build and deploy software. At ${company}, I'm excited about the potential to be at the forefront of these changes, particularly in areas like intelligent automation, real-time personalization, and global-scale system orchestration. My approach involves building technical capabilities that anticipate market needs, investing in platforms that enable rapid experimentation, and developing talent pipelines that can execute on ambitious visions. I believe successful technology organizations will differentiate themselves through their ability to rapidly adapt to changing requirements while maintaining the reliability and security that users demand.`;
+function getExecutiveFinalAnswer(questionText: string, company: String, position: string): string {
+  if (questionText.includes('building high-performing teams and culture') || questionText.includes('high-performing teams')) {
+    return `My approach to building high-performing teams centers on creating psychological safety, establishing clear accountability, and fostering continuous learning cultures that attract and retain exceptional talent. I believe the most effective teams combine diverse perspectives with shared commitment to excellence, where individuals feel empowered to take calculated risks while maintaining collective responsibility for outcomes. In practice, this means implementing transparent communication systems, investing significantly in professional development, and creating career progression paths that reward both individual contributions and collaborative leadership. For example, I've successfully scaled engineering organizations by establishing technical mentorship programs, implementing peer code review processes that prioritize learning over criticism, and creating cross-functional project opportunities that broaden individual expertise while strengthening team cohesion. The key is balancing high performance standards with sustainable work practices, ensuring that excellence becomes a cultural norm rather than an unsustainable sprint. At ${company}, I see tremendous opportunity to build upon your existing culture of innovation while scaling the organizational capabilities needed to achieve your ambitious long-term vision.`;
   }
 
-  if (questionText.includes('culture') || questionText.includes('organization')) {
-    return `Building exceptional technology organizations requires intentional culture development that balances individual excellence with collaborative achievement. My philosophy centers on psychological safety, technical rigor, and customer obsession. I believe the most innovative solutions emerge when diverse teams feel empowered to challenge assumptions and experiment with breakthrough approaches. At scale, this requires establishing clear principles, investing in comprehensive onboarding and development programs, and creating systems that reward both individual contributions and team outcomes. For instance, I've seen tremendous success with engineering cultures that combine high standards for code quality and system design with generous investment in learning opportunities and career development. The key is creating an environment where talented technologists can do their best work while building solutions that create meaningful value for users and businesses.`;
+  if (questionText.includes('drive organizational change') || questionText.includes('organizational change')) {
+    return `I led a comprehensive digital transformation at a traditional enterprise that required migrating from monolithic legacy systems to cloud-native microservices architecture while simultaneously retraining 200+ engineers and maintaining business continuity. The challenge was not just technical but cultural - convincing seasoned engineers to embrace new development practices while managing executive concerns about disruption and cost. My approach began with building a coalition of early adopters who could demonstrate value through pilot projects, then systematically expanding successful practices across the organization. I established clear communication channels that kept all stakeholders informed of progress, challenges, and adjustments to the plan. I also created comprehensive training programs and paired experienced engineers with cloud-native experts to accelerate knowledge transfer. Over 18 months, we successfully migrated 80% of critical systems, reduced infrastructure costs by 40%, and improved deployment frequency from monthly to daily releases. Most importantly, the change positioned the organization to innovate at a pace that matched market demands. The key lessons were the importance of visible leadership commitment, transparent communication about both successes and setbacks, and ensuring that change initiatives deliver measurable value early and consistently.`;
   }
 
-  if (questionText.includes('competitive advantage') || questionText.includes('differentiation')) {
-    return `Sustainable competitive advantage in technology comes from building organizational capabilities that competitors cannot easily replicate. This involves three key elements: first, developing unique technical assets and platforms that create structural advantages; second, attracting and developing world-class talent that can execute on ambitious visions; third, establishing innovation processes that consistently generate breakthrough solutions. At ${company}, I see opportunities to build competitive moats through advanced AI capabilities, superior developer experiences, and global-scale infrastructure that enables new classes of applications. The key is focusing on capabilities that compound over time - each improvement makes the next breakthrough more achievable while creating barriers for competitors. I believe companies that master this approach will define the next generation of technology leadership.`;
+  if (questionText.includes('balance short-term pressures with long-term strategic objectives') || questionText.includes('short-term pressures with long-term')) {
+    return `Balancing immediate delivery pressures with strategic positioning requires a portfolio approach that allocates resources across multiple time horizons while maintaining clear decision-making frameworks for trade-off situations. I typically structure this as a three-tier strategy: immediate tactical responses that address urgent business needs, medium-term capability building that strengthens competitive position, and long-term strategic investments that create new market opportunities. For example, when facing immediate customer escalations while trying to modernize our technology stack, I allocated 60% of engineering capacity to tactical fixes and customer requests, 30% to systematic technical debt reduction and infrastructure improvements, and 10% to experimental projects exploring emerging technologies. The key is transparent stakeholder communication about these trade-offs and consistent metrics that demonstrate progress across all three horizons. I also established quarterly reviews where we could adjust allocations based on changing business priorities while protecting minimum investment levels in long-term capabilities. This approach enabled us to maintain customer satisfaction and competitive positioning while building the foundation for breakthrough innovations. The discipline required is saying no to good short-term opportunities that would compromise strategic objectives, and ensuring that tactical decisions align with rather than contradict long-term direction.`;
   }
 
-  if (questionText.includes('scale') || questionText.includes('growth')) {
-    return `Scaling technology organizations successfully requires systems thinking that addresses people, processes, and technology simultaneously. My approach involves building foundations that can support exponential growth while maintaining quality and innovation velocity. This includes establishing architectural principles that enable distributed development, creating learning and development programs that scale talent capabilities, and implementing measurement systems that maintain visibility into organizational health. For example, successful scaling requires transitioning from individual heroics to team-based delivery, from ad-hoc processes to systematic approaches, and from monolithic systems to composable platforms. The most challenging aspect is maintaining startup agility and innovation culture while building enterprise-grade capabilities. I believe the organizations that master this balance will be positioned to capture the largest opportunities in their markets.`;
+  if (questionText.includes('questions about our company culture and leadership philosophy') || questionText.includes('company culture and leadership')) {
+    return `I'm deeply interested in understanding how ${company} fosters innovation while scaling operational excellence, particularly how you balance autonomous decision-making with strategic alignment across your growing organization. What are the key cultural principles that guide difficult trade-off decisions, especially when balancing speed of execution with long-term architectural quality? I'm also curious about your approach to talent development - how do you identify and nurture future leaders while maintaining the cultural DNA that has driven your success? Additionally, I'd like to understand how ${company} approaches risk-taking and failure - what does intelligent experimentation look like at your scale, and how do you maintain entrepreneurial thinking while operating mission-critical systems? Finally, how does your leadership team stay connected to technical realities and customer needs as the organization continues to grow? Understanding these aspects would help me assess how I can most effectively contribute to your continued success while growing professionally in an environment that aligns with my values and working style.`;
+  }
+
+  if (questionText.includes('budget management and resource allocation') || questionText.includes('budget management')) {
+    return `My approach to budget management combines rigorous financial discipline with strategic flexibility, ensuring that resource allocation decisions drive both immediate business results and long-term competitive advantage. I start with comprehensive planning that maps resource needs to business objectives, then establish clear metrics for measuring ROI across different types of investments. For operational expenses, I implement zero-based budgeting principles that require justification for all expenditures rather than incremental adjustments to previous budgets. For strategic investments, I use portfolio theory to balance high-certainty/moderate-return projects with higher-risk/higher-potential initiatives. For example, in managing a $50M technology budget, I allocated 70% to proven operational needs and incremental improvements, 20% to strategic capability building with measurable 18-month ROI targets, and 10% to experimental projects with longer payback periods but significant potential impact. I also established quarterly budget reviews that could reallocate resources based on changing priorities and emerging opportunities. The key success factors were transparent stakeholder communication about trade-offs, rigorous tracking of actual versus projected returns, and maintaining sufficient flexibility to capitalize on unexpected opportunities while meeting committed objectives. This approach consistently delivered budget targets while funding innovations that created lasting competitive advantages.`;
+  }
+
+  if (questionText.includes('measure success and what metrics matter most') || questionText.includes('measure success')) {
+    return `I measure success through a balanced scorecard that captures both quantitative business impact and qualitative organizational health, recognizing that sustainable high performance requires excellence across multiple dimensions. My primary metrics focus on customer value creation - user engagement, satisfaction scores, and revenue impact - because these ultimately determine long-term business viability. I also track operational excellence indicators including system reliability, feature delivery velocity, and cost efficiency, as these enable consistent value delivery. Equally important are organizational health metrics like employee engagement, talent retention, and skills development, because sustainable success depends on building capabilities that compound over time. For example, in my current role, I track monthly active users, customer lifetime value, system uptime, deployment frequency, engineering productivity metrics, and team satisfaction scores. The key is connecting these metrics to strategic objectives and ensuring that short-term optimizations don't compromise long-term capabilities. I also believe in leading indicators that predict future performance, such as innovation pipeline strength, technical debt accumulation, and competitive positioning metrics. Regular metric reviews with stakeholders ensure alignment on priorities and enable rapid course corrections when performance diverges from expectations. Success ultimately means building sustainable competitive advantages that create lasting value for customers, employees, and shareholders.`;
+  }
+
+  if (questionText.includes('building and maintaining relationships with key stakeholders') || questionText.includes('key stakeholders')) {
+    return `Effective stakeholder relationship management requires understanding that different stakeholders have different information needs, decision-making styles, and success criteria, then adapting communication and engagement approaches accordingly. My framework involves first mapping stakeholder interests and influence levels, then establishing regular communication rhythms that provide appropriate depth and frequency for each relationship. With executive stakeholders, I focus on strategic updates that connect technical initiatives to business outcomes, quarterly reviews that address both successes and challenges, and proactive escalation of issues that require their attention or resources. With peer leaders, I emphasize collaboration opportunities, resource sharing, and joint problem-solving on organizational challenges. With technical teams, I provide context about business priorities, career development opportunities, and technical autonomy within clear strategic boundaries. For example, I maintain monthly one-on-ones with key executives, quarterly cross-functional leadership meetings, and weekly team communication that cascades strategic context throughout the organization. The key is consistent, transparent communication that builds trust through reliable follow-through on commitments. I also invest significant time in understanding stakeholder perspectives during decision-making processes, ensuring that different viewpoints are considered and that final decisions have broad organizational support. Building these relationships requires genuine interest in others' success and willingness to invest time in understanding their challenges and objectives.`;
+  }
+
+  if (questionText.includes('questions about our leadership team and company direction') || questionText.includes('leadership team and company direction')) {
+    return `I'm particularly interested in understanding ${company}'s strategic priorities for the next 3-5 years and how technology leadership can most effectively contribute to achieving those goals. What are the key market opportunities or competitive challenges that will shape your strategic direction, and how is the leadership team positioning the organization to capitalize on them? I'd also like to understand the decision-making processes for major strategic initiatives - how does the leadership team balance different perspectives and navigate complex trade-offs between competing priorities? Additionally, I'm curious about how ${company} approaches innovation and experimentation at scale - what's your philosophy on balancing proven approaches with breakthrough initiatives? How does the leadership team stay connected to both customer needs and technical realities as the organization continues to grow? Finally, what does success look like for this role in the context of your broader strategic objectives, and how will progress be measured? Understanding these aspects would help me assess how my experience and approach align with your organization's needs and culture, while also giving me insight into the growth opportunities and challenges that would make this role compelling for my career development.`;
+  }
+
+  if (questionText.includes('philosophy on risk-taking and innovation') || questionText.includes('risk-taking and innovation')) {
+    return `My philosophy on risk and innovation centers on intelligent experimentation within clear strategic frameworks - taking calculated risks that have asymmetric upside potential while maintaining operational excellence in core business areas. I believe the greatest risk is actually avoiding risk entirely, as this leads to competitive stagnation and missed opportunities. However, effective risk-taking requires systematic approaches that maximize learning while minimizing potential downside. I implement portfolio strategies that balance high-certainty improvements with experimental initiatives, establishing clear success criteria and decision points for continuing, pivoting, or discontinuing projects. For example, I typically allocate 70% of resources to proven approaches with predictable returns, 20% to adjacent innovations that extend current capabilities, and 10% to transformational experiments that could create new business opportunities. The key is creating organizational cultures that reward intelligent failure - where teams learn rapidly from unsuccessful experiments and apply those insights to future initiatives. I also establish innovation processes that encourage diverse perspectives, rapid prototyping, and customer feedback integration to validate assumptions early. At ${company}, I see significant opportunities to build systematic innovation capabilities that can consistently identify and develop breakthrough solutions while maintaining the operational excellence that customers depend on. The goal is making innovation a sustainable competitive advantage rather than sporadic lucky breaks.`;
+  }
+
+  if (questionText.includes('career in the next 3-5 years') || questionText.includes('how does this role fit')) {
+    return `My career vision centers on becoming a technology leader who can drive organizational transformation at scale while building sustainable competitive advantages through exceptional team development and strategic innovation. Over the next 3-5 years, I see myself progressing from tactical execution excellence to strategic organizational impact, taking on increasing responsibility for business outcomes and market positioning. This role at ${company} represents an ideal next step because it combines the technical challenges I'm passionate about with the organizational scale and strategic importance that will accelerate my leadership development. I'm particularly excited about the opportunity to work on problems that impact millions of users while building the technical capabilities and organizational culture needed to maintain ${company}'s competitive advantage. I see this role as enabling me to contribute to significant business outcomes while developing skills in areas like large-scale system design, cross-functional leadership, and strategic planning that will prepare me for eventually leading entire technology organizations. The learning opportunities around ${company}'s scale, technical complexity, and market position align perfectly with my goal of understanding how exceptional technology capabilities create business value. Additionally, I'm drawn to your culture of innovation and excellence, which provides an environment where I can grow while contributing to meaningful impact. Long-term, I aspire to roles where I can influence industry direction and build organizations that consistently deliver breakthrough innovations.`;
+  }
+
+  if (questionText.includes('influenced a major business decision or change') || questionText.includes('influenced a major business decision')) {
+    return `I influenced our company's decision to adopt a microservices architecture, which ultimately became a $15M transformation initiative that repositioned us for cloud-native scalability. The existing monolithic system was limiting our ability to scale development teams and respond to market demands, but executives were concerned about the complexity and cost of architectural changes. I built a comprehensive business case that quantified the current constraints - development velocity had decreased 50% as the codebase grew, deployment cycles were monthly instead of the daily releases competitors achieved, and infrastructure costs were growing faster than user adoption. I proposed a gradual migration strategy using the strangler fig pattern, starting with new feature development in microservices while incrementally extracting functionality from the monolith. To demonstrate viability, I led a pilot project that showed 3x faster feature delivery and 40% lower infrastructure costs for equivalent functionality. I also addressed executive concerns by creating detailed risk mitigation plans and establishing clear success metrics. Throughout the process, I facilitated stakeholder alignment by translating technical concepts into business impact and ensuring all concerns were addressed. The initiative received unanimous executive approval and ultimately enabled us to reduce time-to-market by 60% while supporting 10x user growth without proportional infrastructure cost increases. The key success factors were building coalition support through early wins, addressing stakeholder concerns proactively, and connecting technical improvements to clear business value. This experience demonstrated how strategic technical leadership can drive organizational transformation when coupled with effective stakeholder communication and business impact focus.`;
+  }
+
+  if (questionText.includes('decision with significant business impact') || questionText.includes('significant business impact')) {
+    return `I made the decision to abandon a $2M AI initiative that had consumed 18 months of development but was not delivering the promised business value, despite significant organizational investment and executive expectations. The project aimed to implement predictive analytics for customer behavior, but early results showed accuracy rates of only 60% - insufficient for the automated decision-making we had envisioned. The team was deeply invested in the technical challenges and believed more time could improve outcomes, while executives were concerned about sunk costs and competitive implications of delays. I conducted a comprehensive analysis including technical feasibility assessment, competitive market analysis, and opportunity cost evaluation. The data showed that even with optimistic projections, achieving production-ready accuracy would require another 12 months and significant additional resources, while alternative approaches could deliver 80% of the business value in 6 months with proven technologies. I presented three options to executives: continue with the current approach, pivot to a simpler but more reliable solution, or discontinue entirely and reallocate resources to higher-impact initiatives. I recommended the pivot strategy, which involved using established machine learning techniques for customer segmentation while building organizational capabilities for future AI initiatives. The decision required managing team disappointment while maintaining morale and extracting valuable learning from the experience. The pivot delivered successful customer segmentation capabilities within 6 months, improved marketing campaign effectiveness by 35%, and positioned us for more strategic AI investments based on practical experience and proven ROI models.`;
+  }
+
+  if (questionText.includes('contributing to our company\'s long-term strategic goals') || questionText.includes('long-term strategic goals')) {
+    return `I see my contribution to ${company}'s long-term strategic goals centered on building technical capabilities that create sustainable competitive advantages while enabling rapid response to market opportunities. Based on my understanding of your strategic priorities, I would focus on three key areas: first, developing scalable technology platforms that can support exponential growth while maintaining performance and reliability standards; second, building organizational capabilities that can consistently innovate and execute at the pace required to maintain market leadership; third, creating technical assets and intellectual property that provide structural advantages over competitors. Specifically, I would invest in next-generation architecture capabilities that enable faster experimentation and deployment, establish comprehensive testing and monitoring systems that ensure reliability at scale, and develop data analytics platforms that provide superior insights for product and business decisions. I also see significant opportunity to contribute to talent development and organizational scaling, helping to build the engineering culture and capabilities needed to execute on ambitious technical visions. My approach would emphasize connecting technical initiatives to measurable business outcomes, ensuring that technology investments directly support revenue growth, market expansion, and customer satisfaction objectives. I'm particularly excited about the potential to work on technical challenges that impact millions of users while building the foundational capabilities that will enable ${company} to maintain its competitive position as markets and technologies continue to evolve. The key is balancing innovation with execution excellence, ensuring that technical capabilities enable rather than constrain business strategy.`;
+  }
+
+  if (questionText.includes('decisions align with company values and ethics') || questionText.includes('company values and ethics')) {
+    return `I ensure ethical alignment through systematic decision-making frameworks that explicitly evaluate choices against both company values and broader stakeholder impact, recognizing that sustainable business success requires maintaining trust and integrity across all relationships. My approach begins with clearly understanding and internalizing organizational values, then establishing decision-making processes that consistently apply these principles even under pressure. I implement stakeholder impact analysis for significant decisions, considering effects on customers, employees, shareholders, and broader communities rather than optimizing for single metrics. For example, when facing pressure to ship features faster by reducing testing protocols, I advocate for approaches that maintain quality standards while improving development efficiency, ensuring that short-term pressures don't compromise long-term customer trust. I also establish transparent communication practices that acknowledge trade-offs and ensure that stakeholders understand the reasoning behind difficult decisions. When ethical concerns arise, I prioritize addressing them directly rather than hoping they resolve themselves, engaging appropriate resources including legal, compliance, and executive leadership when necessary. I believe ethical leadership requires proactive consideration of unintended consequences and willingness to make difficult decisions that prioritize long-term organizational health over short-term convenience. At ${company}, I would contribute to ethical decision-making by advocating for technical approaches that prioritize user privacy and security, ensuring that AI and data analytics initiatives respect user rights and expectations, and maintaining transparent communication about technical limitations and risks. The goal is building technology capabilities that create value while earning and maintaining stakeholder trust.`;
+  }
+
+  if (questionText.includes('crisis management or handling unexpected challenges') || questionText.includes('crisis management')) {
+    return `I managed a critical security incident where unauthorized access was detected in our customer data systems during peak business hours, requiring immediate response to protect customer information while maintaining business operations. The incident triggered our crisis management protocols, but the scope and timeline were initially unclear, creating pressure to balance urgent action with careful analysis. I immediately assembled our incident response team including security, engineering, legal, and communications specialists, establishing a war room with clear roles and communication protocols. My first priority was containing the potential breach - we temporarily restricted access to affected systems while implementing additional monitoring to understand the scope of compromise. Simultaneously, I coordinated with legal and compliance teams to ensure proper regulatory notification procedures while preparing customer communication that balanced transparency with accuracy. The technical investigation revealed that the access was caused by a misconfigured API that had been exposed during a recent deployment, not a sophisticated attack. However, we discovered that customer email addresses had been accessible for approximately 6 hours before detection. I made the decision to proactively notify all potentially affected customers within 12 hours of discovery, implement additional security measures, and conduct a comprehensive review of our deployment procedures. Throughout the crisis, I maintained regular communication with executives, provided hourly updates to stakeholders, and ensured that team members had the resources and support needed for sustained response efforts. The incident was resolved within 18 hours with no evidence of data misuse, and our transparent communication approach actually strengthened customer trust. The key lessons were the importance of preparation through established protocols, clear decision-making authority during emergencies, and the value of transparent communication even when the full situation is unclear.`;
   }
 
   return `From an executive perspective on ${position} leadership, I focus on building sustainable competitive advantages through exceptional technology capabilities and organizational excellence. My approach emphasizes long-term strategic thinking, talent development, and innovation systems that create compound value over time. I believe ${company} is positioned to define the next generation of technology leadership through thoughtful investment in both technical capabilities and organizational culture.`;
