@@ -21,6 +21,13 @@ interface FeedbackResponse {
     result: boolean;
   };
   score: number;
+  evaluationScores: {
+    technicalDepth: number;
+    problemSolving: number;
+    communication: number;
+    leadershipImpact: number;
+    resultsFocused: number;
+  };
   suggestions: string[];
 }
 
@@ -62,6 +69,13 @@ Please analyze this response and provide detailed feedback in the following JSON
     "result": boolean
   },
   "score": number (1-10),
+  "evaluationScores": {
+    "technicalDepth": number (1-5),
+    "problemSolving": number (1-5),
+    "communication": number (1-5),
+    "leadershipImpact": number (1-5),
+    "resultsFocused": number (1-5)
+  },
   "suggestions": ["Specific actionable suggestion 1", "Specific actionable suggestion 2"]
 }
 
@@ -99,10 +113,24 @@ Return only the JSON object, no additional text.`;
     const aiResponse = responseData.choices[0]?.message?.content || "";
     
     try {
+      // Clean up the AI response (remove markdown code blocks if present)
+      let cleanResponse = aiResponse.trim();
+      if (cleanResponse.startsWith('```json')) {
+        cleanResponse = cleanResponse.replace(/```json\s*/, '').replace(/\s*```$/, '');
+      } else if (cleanResponse.startsWith('```')) {
+        cleanResponse = cleanResponse.replace(/```\s*/, '').replace(/\s*```$/, '');
+      }
+      
       // Try to parse as JSON
-      const feedback = JSON.parse(aiResponse);
+      const feedback = JSON.parse(cleanResponse);
       
       // Validate and ensure all required fields
+      const evaluationScores = feedback.evaluationScores || {};
+      
+      // Generate basic evaluation scores if not provided by AI
+      const baseScore = Math.min(Math.max(feedback.score || 5, 1), 10);
+      const normalizedScore = Math.ceil(baseScore / 2); // Convert 1-10 to 1-5 scale
+      
       return {
         overall: feedback.overall || "Response analyzed successfully.",
         items: Array.isArray(feedback.items) ? feedback.items : [],
@@ -112,7 +140,14 @@ Return only the JSON object, no additional text.`;
           action: feedback.starCompliance?.action || false,
           result: feedback.starCompliance?.result || false
         },
-        score: Math.min(Math.max(feedback.score || 5, 1), 10),
+        score: baseScore,
+        evaluationScores: {
+          technicalDepth: evaluationScores.technicalDepth || normalizedScore,
+          problemSolving: evaluationScores.problemSolving || normalizedScore,
+          communication: evaluationScores.communication || normalizedScore,
+          leadershipImpact: evaluationScores.leadershipImpact || normalizedScore,
+          resultsFocused: evaluationScores.resultsFocused || normalizedScore
+        },
         suggestions: Array.isArray(feedback.suggestions) ? feedback.suggestions : []
       };
     } catch (parseError) {
@@ -140,6 +175,13 @@ Return only the JSON object, no additional text.`;
         result: false
       },
       score: 5,
+      evaluationScores: {
+        technicalDepth: 3,
+        problemSolving: 3,
+        communication: 3,
+        leadershipImpact: 3,
+        resultsFocused: 3
+      },
       suggestions: [
         "Try recording your response again",
         "Ensure you address all parts of the question",
@@ -180,6 +222,13 @@ function generateFallbackFeedback(responseText: string, aiResponse: string): Fee
     ],
     starCompliance,
     score: Math.min(Math.max(totalScore, 1), 10),
+    evaluationScores: {
+      technicalDepth: Math.min(Math.max(starScore, 1), 5),
+      problemSolving: Math.min(Math.max(lengthScore, 1), 5),
+      communication: Math.min(Math.max(wordCount / 20, 1), 5),
+      leadershipImpact: Math.min(Math.max(starScore, 1), 5),
+      resultsFocused: Math.min(Math.max(starScore, 1), 5)
+    },
     suggestions: [
       "Structure your response using STAR framework",
       "Provide specific examples and metrics",
