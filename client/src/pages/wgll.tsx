@@ -117,7 +117,7 @@ export default function WGLL() {
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
-              {Array.isArray(questions) && questions.slice(0, 5).map((question: any, index: number) => {
+              {Array.isArray(questions) && questions.map((question: any, index: number) => {
 
                 return (
                   <div key={question.id} className="border rounded-lg p-6 bg-gradient-to-r from-blue-50 to-indigo-50">
@@ -293,6 +293,14 @@ function getModelAnswer(interviewType: string, tag: string, question?: string): 
     return "I thrive in collaborative environments and believe the best outcomes come from leveraging diverse perspectives. In my previous role, I led a cross-functional team of 12 people from R&D, regulatory, marketing, and legal to launch a new product line across 6 countries. Each department had different priorities and timelines, which initially created tension. I addressed this by establishing shared success metrics that aligned everyone's individual goals with our collective objective. I also implemented weekly cross-functional stand-ups and created shared dashboards so everyone could see how their work contributed to the overall progress. When conflicts arose - and they did - I facilitated open discussions to understand different viewpoints and find creative solutions. For instance, when regulatory requirements in one market conflicted with our marketing timeline, I worked with both teams to develop a phased launch approach that met regulatory standards while capturing the key market opportunity. The project launched on time and 15% under budget, and the collaborative framework we established became a model for future initiatives.";
   }
 
+  if (question && question.toLowerCase().includes('motivate')) {
+    return "I believe motivation comes from connecting individual contributions to meaningful outcomes and providing growth opportunities. When I inherited a demoralized team that had missed targets for three consecutive quarters, I started by conducting one-on-one meetings to understand each person's career aspirations and concerns. I discovered that the team felt disconnected from the company's mission and unclear about how their work mattered. I implemented several changes: first, I established clear connections between our business development work and patient outcomes, sharing success stories of how our partnerships brought life-saving treatments to market faster. Second, I created individual development plans tied to stretch assignments - for example, I had our junior analyst lead a competitive analysis presentation to senior leadership. Third, I instituted quarterly team wins celebrations where we highlighted both business outcomes and individual growth achievements. Within six months, the team exceeded targets by 115% and reported the highest engagement scores in the division. The key was showing each person how their unique strengths contributed to something bigger than themselves.";
+  }
+
+  if (question && (question.toLowerCase().includes('decision') || question.toLowerCase().includes('difficult'))) {
+    return "One of the most difficult decisions I faced was whether to continue a partnership that was strategically important but had become problematic due to the partner's compliance issues. The partnership represented 30% of our annual revenue, but regulatory concerns were mounting. I gathered input from legal, regulatory, finance, and clinical teams to understand all dimensions of the risk. I also spoke with three other pharmaceutical companies who had faced similar situations. After analyzing the data, I realized that maintaining the partnership posed unacceptable long-term risk to our company's reputation and regulatory standing. I made the difficult decision to terminate the partnership, knowing it would impact our short-term financial performance. However, I simultaneously initiated relationships with two alternative partners and restructured our internal capabilities to minimize the revenue gap. The decision cost us $8M in immediate revenue but protected us from a $50M regulatory fine that our former partner received six months later. We fully recovered the lost revenue within 14 months through the new partnerships, and the decisive action actually strengthened our relationships with regulators.";
+  }
+
   // Default professional response
   return "I'd approach this by drawing on my specific experience in pharmaceutical business development. For example, in my previous role at [Company], I successfully [specific achievement with metrics]. The situation required me to [specific actions taken], which resulted in [quantifiable outcome]. I believe this experience directly translates to your company's needs because [connection to role/company]. What excites me most about this opportunity is [genuine enthusiasm tied to company/role], and I'm confident I can deliver similar results here by [specific approach/strategy].";
 }
@@ -355,18 +363,45 @@ function getSuccessFactors(interviewType: string, tag?: string): string[] {
 
   const interviewFactors = factors[interviewType as keyof typeof factors];
   if (interviewFactors && typeof interviewFactors === 'object') {
-    return interviewFactors[tag as keyof typeof interviewFactors] || interviewFactors['default'] || [
-      "Provide specific, quantifiable examples",
-      "Show clear problem-solving methodology", 
-      "Demonstrate alignment with role requirements",
-      "Express genuine enthusiasm for the opportunity"
+    const specificFactors = interviewFactors[tag as keyof typeof interviewFactors];
+    if (specificFactors && Array.isArray(specificFactors)) return specificFactors;
+    
+    const defaultFactors = interviewFactors['default'];
+    if (defaultFactors && Array.isArray(defaultFactors)) return defaultFactors;
+  }
+  
+  // Generate unique factors based on question content and tag
+  if (tag === 'Strategic Vision') {
+    return [
+      "Connect personal vision to company's long-term objectives",
+      "Demonstrate understanding of market dynamics and trends",
+      "Show ability to think beyond immediate responsibilities",
+      "Present specific examples of strategic contributions"
+    ];
+  }
+  
+  if (tag === 'Leadership') {
+    return [
+      "Provide measurable examples of team performance improvement",
+      "Demonstrate ability to inspire and motivate others",
+      "Show experience managing through challenges and change",
+      "Highlight development of team members and succession planning"
+    ];
+  }
+  
+  if (tag === 'Decision Making') {
+    return [
+      "Present structured approach to complex decision-making",
+      "Show ability to gather and analyze relevant information",
+      "Demonstrate stakeholder consultation and buy-in processes",
+      "Highlight measurable outcomes and lessons learned"
     ];
   }
   
   return [
-    "Provide specific, quantifiable examples",
-    "Show clear problem-solving methodology",
-    "Demonstrate alignment with role requirements", 
-    "Express genuine enthusiasm for the opportunity"
+    "Provide specific, quantifiable examples with clear metrics",
+    "Show systematic approach to problem identification and resolution",
+    "Demonstrate direct alignment with role requirements and company needs", 
+    "Express authentic enthusiasm backed by research and preparation"
   ];
 }
