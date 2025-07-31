@@ -8,14 +8,15 @@ import { Label } from "@/components/ui/label";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { toast } from "@/hooks/use-toast";
-import { Code, Users, TrendingUp, Building } from "lucide-react";
+import { Phone, Users, TrendingUp, Code, Building } from "lucide-react";
 import type { InterviewType } from "@shared/schema";
 
 const interviewTypes = [
-  { value: 'technical' as InterviewType, label: 'Technical Round', icon: Code, description: 'Data structures, algorithms, system design' },
-  { value: 'behavioral' as InterviewType, label: 'Behavioral Round', icon: Users, description: 'Culture fit, teamwork, communication' },
-  { value: 'management' as InterviewType, label: 'Management Round', icon: TrendingUp, description: 'Leadership, strategy, team management' },
-  { value: 'executive' as InterviewType, label: 'Executive Round', icon: Building, description: 'Vision, business impact, stakeholder management' },
+  { value: 'phone-screening' as InterviewType, label: 'Stage 1: Phone/Initial Screening (HR)', icon: Phone, description: 'Basic qualifications, culture fit, salary expectations' },
+  { value: 'functional-team' as InterviewType, label: 'Stage 2: Functional/Team Interview', icon: Users, description: 'Team dynamics, collaboration, role-specific skills' },
+  { value: 'hiring-manager' as InterviewType, label: 'Stage 3: Hiring Manager Interview', icon: TrendingUp, description: 'Leadership assessment, strategic thinking, team fit' },
+  { value: 'technical-specialist' as InterviewType, label: 'Stage 4: Technical/Specialist Interview', icon: Code, description: 'Deep technical skills, problem solving, expertise' },
+  { value: 'executive-final' as InterviewType, label: 'Stage 5: Executive/Final Round', icon: Building, description: 'Vision alignment, cultural impact, final decision' },
 ];
 
 export default function Home() {
@@ -119,12 +120,12 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Interview Type Selection */}
+            {/* Interview Stage Selection */}
             <div className="space-y-2">
-              <Label>Interview Type</Label>
+              <Label>Interview Stage</Label>
               <Select value={selectedType} onValueChange={(value) => setSelectedType(value as InterviewType)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select interview type" />
+                  <SelectValue placeholder="Select interview stage" />
                 </SelectTrigger>
                 <SelectContent>
                   {interviewTypes.map((type) => (

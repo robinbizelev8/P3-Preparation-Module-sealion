@@ -2,7 +2,7 @@
 
 ## Overview
 
-P³ Interview Academy is a full-stack interview preparation platform built with React, Express.js, and PostgreSQL. The application provides structured interview practice sessions with voice/text input capabilities, real-time feedback, and performance analytics across different interview types (technical, behavioral, management, executive).
+P³ Interview Academy is a full-stack interview preparation platform built with React, Express.js, and PostgreSQL. The application provides structured interview practice sessions with voice/text input capabilities, real-time feedback, and performance analytics across 5 specific interview stages: Phone/Initial Screening (HR), Functional/Team Interview, Hiring Manager Interview, Technical/Specialist Interview, and Executive/Final Round.
 
 ## User Preferences
 
@@ -37,11 +37,16 @@ Preferred communication style: Simple, everyday language.
 - Multi-stage interview sessions (setup → practice → review → complete)
 - Progress tracking with visual indicators
 - Session persistence with auto-save functionality
-- Support for different interview types and difficulty levels
+- Support for 5 distinct interview stages with stage-specific questions and difficulty levels
 
 ### Question System
-- Pre-seeded question bank organized by interview type
-- STAR framework guidance for behavioral questions
+- Pre-seeded question bank organized by 5 interview stages:
+  - Stage 1: Phone/Initial Screening (HR) - Basic qualifications, culture fit, salary expectations
+  - Stage 2: Functional/Team Interview - Team dynamics, collaboration, role-specific skills
+  - Stage 3: Hiring Manager Interview - Leadership assessment, strategic thinking, team fit
+  - Stage 4: Technical/Specialist Interview - Deep technical skills, problem solving, expertise
+  - Stage 5: Executive/Final Round - Vision alignment, cultural impact, final decision
+- STAR framework guidance for all question types
 - Tagging system for skill categorization
 - Difficulty levels (easy, medium, hard)
 
@@ -59,8 +64,8 @@ Preferred communication style: Simple, everyday language.
 
 ## Data Flow
 
-1. **Session Creation**: User selects interview type, position, and company
-2. **Question Retrieval**: System fetches questions based on interview type
+1. **Session Creation**: User selects interview stage, position, and company
+2. **Question Retrieval**: System fetches stage-specific questions relevant to the selected interview stage
 3. **Practice Loop**: User navigates through questions, provides responses
 4. **Auto-save**: Responses automatically saved during input
 5. **Evaluation**: AI feedback generated for completed responses
@@ -105,4 +110,18 @@ Preferred communication style: Simple, everyday language.
 - Component-based architecture for maintainability
 - Type safety throughout the stack for reliability
 
-The application follows a modern full-stack architecture with strong typing, component reusability, and developer experience optimizations. The modular design allows for easy extension of interview types, question categories, and evaluation criteria.
+The application follows a modern full-stack architecture with strong typing, component reusability, and developer experience optimizations. The modular design allows for easy extension of interview stages, question categories, and evaluation criteria.
+
+## Recent Changes (January 31, 2025)
+
+- **Interview Stage Restructure**: Updated from 4 generic interview types to 5 specific interview stages
+  - Replaced technical/behavioral/management/executive with the complete interview process stages
+  - Each stage now has focused, relevant questions that match real interview progression
+- **Enhanced Question Bank**: Added comprehensive question sets for each of the 5 interview stages
+  - Stage 1: HR screening questions focusing on basic qualifications and culture fit
+  - Stage 2: Team collaboration and functional role questions
+  - Stage 3: Leadership and strategic thinking assessment
+  - Stage 4: Deep technical expertise and problem-solving scenarios
+  - Stage 5: Executive alignment and long-term vision questions
+- **Schema Updates**: Modified database schema and TypeScript types to support new interview stage structure
+- **Storage Layer Enhancement**: Fixed type safety issues and implemented proper handling of optional fields

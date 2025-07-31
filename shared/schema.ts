@@ -9,7 +9,7 @@ export const sessions = pgTable("sessions", {
   stage: text("stage").notNull(), // 'setup', 'stage-selection', 'practice', 'review', 'complete'
   currentQuestionIndex: integer("current_question_index").default(0),
   totalQuestions: integer("total_questions").default(12),
-  interviewType: text("interview_type"), // 'technical', 'behavioral', 'management', 'executive'
+  interviewType: text("interview_type"), // 'phone-screening', 'functional-team', 'hiring-manager', 'technical-specialist', 'executive-final'
   position: text("position"),
   company: text("company"),
   responses: jsonb("responses").default([]), // Array of question responses
@@ -21,7 +21,7 @@ export const sessions = pgTable("sessions", {
 
 export const questions = pgTable("questions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  type: text("type").notNull(), // 'technical', 'behavioral', 'management', 'executive'
+  type: text("type").notNull(), // 'phone-screening', 'functional-team', 'hiring-manager', 'technical-specialist', 'executive-final'
   question: text("question").notNull(),
   tags: jsonb("tags").default([]), // Array of skill tags
   difficulty: text("difficulty").notNull(), // 'easy', 'medium', 'hard'
@@ -84,7 +84,7 @@ export type InsertWgllContent = z.infer<typeof insertWgllContentSchema>;
 
 // Additional types for frontend
 export type InterviewStage = 'setup' | 'stage-selection' | 'practice' | 'review' | 'complete';
-export type InterviewType = 'technical' | 'behavioral' | 'management' | 'executive';
+export type InterviewType = 'phone-screening' | 'functional-team' | 'hiring-manager' | 'technical-specialist' | 'executive-final';
 export type InputMode = 'text' | 'voice';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
