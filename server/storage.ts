@@ -975,16 +975,18 @@ export class DatabaseStorage implements IStorage {
 
   private async seedQuestionsToDatabase(questionList: InsertQuestion[]) {
     try {
-      // Check if questions already exist to avoid duplicates
-      const existingQuestions = await db.select().from(questions).limit(1);
-      if (existingQuestions.length > 0) {
-        return; // Questions already seeded
+      // Check if we have the expected number of questions (60 total = 12 per stage × 5 stages)
+      const existingQuestions = await db.select().from(questions);
+      if (existingQuestions.length >= 60) {
+        return; // Questions already fully seeded
       }
 
-      // Insert all questions
+      // Clear existing questions and insert the full expanded set
+      await db.delete(questions);
       await db.insert(questions).values(questionList);
+      console.log(`Seeded ${questionList.length} questions to database`);
     } catch (error) {
-      console.log('Questions may already be seeded:', error);
+      console.log('Question seeding error:', error);
     }
   }
 
