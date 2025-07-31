@@ -21,13 +21,13 @@ export default function WGLL() {
   });
 
   const { data: questions } = useQuery({
-    queryKey: ['/api/questions', session?.interviewType],
+    queryKey: ['/api/questions', (session as any)?.interviewType],
     queryFn: async () => {
-      if (!session?.interviewType) return [];
-      const response = await fetch(`/api/questions?type=${session.interviewType}`);
+      if (!(session as any)?.interviewType) return [];
+      const response = await fetch(`/api/questions?type=${(session as any).interviewType}`);
       return response.json();
     },
-    enabled: !!session?.interviewType,
+    enabled: !!(session as any)?.interviewType,
   });
 
   if (!session || !responses || !questions) {
@@ -69,7 +69,7 @@ export default function WGLL() {
           <div>
             <h1 className="text-3xl font-bold text-gray-900">What Good Looks Like (WGLL)</h1>
             <p className="text-gray-600 mt-2">
-              {session?.interviewType ? interviewTypeDisplay[session.interviewType as keyof typeof interviewTypeDisplay] : 'Interview'} - Expert guidance and model answers
+              {(session as any)?.interviewType ? interviewTypeDisplay[(session as any).interviewType as keyof typeof interviewTypeDisplay] : 'Interview'} - Expert guidance and model answers
             </p>
           </div>
         </div>
@@ -143,7 +143,7 @@ export default function WGLL() {
                         Expert Model Answer
                       </h5>
                       <p className="text-gray-700 leading-relaxed">
-                        {getModelAnswer(session?.interviewType || question.type, question.tags?.[0] || 'General', session, question.question)}
+                        {getModelAnswer((session as any)?.interviewType || question.type, question.tags?.[0] || 'General', session, question.question)}
                       </p>
                     </div>
 
@@ -153,7 +153,7 @@ export default function WGLL() {
                         Key Success Factors
                       </h5>
                       <ul className="text-sm text-gray-700 space-y-1">
-                        {getSuccessFactors(session?.interviewType || question.type, question.tags?.[0], question.question).map((factor, i) => (
+                        {getSuccessFactors((session as any)?.interviewType || question.type, question.tags?.[0], question.question).map((factor, i) => (
                           <li key={i} className="flex items-start">
                             <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
                             {factor}
