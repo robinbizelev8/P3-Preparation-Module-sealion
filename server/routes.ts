@@ -53,10 +53,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const type = req.query.type as string;
       const sessionId = req.query.sessionId as string;
       
-      // If no type is provided, return all questions
       if (!type) {
-        const allQuestions = await storage.getAllQuestions();
-        return res.json(allQuestions);
+        return res.status(400).json({ error: "Question type is required" });
       }
       
       // Get base questions for the interview type

@@ -158,9 +158,3 @@ The application follows a modern full-stack architecture with strong typing, com
   - Integration with practice sessions for AI-tailored feedback and question customization
   - File management with view, download, and delete capabilities
   - Static file serving for uploaded documents
-- **Universal Platform Design**: Removed all industry-specific content to make platform truly universal (January 31, 2025)
-  - Eliminated pharmaceutical/biotech conditional logic from WGLL model answers
-  - Replaced industry-specific examples with universally applicable business scenarios
-  - Made all expert answers work for any job and industry without conditional branching
-  - Platform now serves all professionals: tech, business, finance, healthcare, manufacturing, etc.
-  - Maintained technical depth while ensuring broad applicability across all career fields
