@@ -148,6 +148,7 @@ The application follows a modern full-stack architecture with strong typing, com
   - Implemented stage-specific expert content (different answers for Hiring Manager vs Technical Specialist stages)
   - Added communication excellence tips and industry performance benchmarks
   - Fixed TypeScript errors preventing proper data loading and display
+  - Fixed "Start New Session" button navigation by replacing setLocation with Link component
 - **AI Feedback System Enhancement**: Improved evaluation scoring with Sea Lion API integration
   - Fixed JSON parsing issues for AI responses wrapped in markdown code blocks
   - Enhanced evaluation criteria with 1-5 star ratings across key competencies

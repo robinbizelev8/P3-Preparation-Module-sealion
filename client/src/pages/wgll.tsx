@@ -1,4 +1,4 @@
-import { useParams, useLocation } from "wouter";
+import { useParams, useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -258,19 +258,16 @@ export default function WGLL() {
 
         {/* Action Buttons */}
         <div className="flex items-center justify-center space-x-4">
-          <Button 
-            variant="outline" 
-            size="lg"
-            onClick={() => setLocation(`/review/${sessionId}`)}
-          >
-            Back to Review
-          </Button>
-          <Button 
-            size="lg"
-            onClick={() => setLocation('/')}
-          >
-            Start New Session
-          </Button>
+          <Link to={`/review/${sessionId}`}>
+            <Button variant="outline" size="lg">
+              Back to Review
+            </Button>
+          </Link>
+          <Link to="/">
+            <Button size="lg">
+              Start New Session
+            </Button>
+          </Link>
         </div>
       </main>
     </div>
