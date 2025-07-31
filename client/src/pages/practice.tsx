@@ -12,6 +12,40 @@ import EvaluationCriteria from "@/components/EvaluationCriteria";
 import WGLLTeaser from "@/components/WGLLTeaser";
 import { useSession } from "@/contexts/SessionContext";
 import { Skeleton } from "@/components/ui/skeleton";
+import type { InterviewType } from "@shared/schema";
+
+const getStageTitle = (interviewType: InterviewType) => {
+  const stageTitles = {
+    'phone-screening': 'Phone/Initial Screening Practice',
+    'functional-team': 'Functional/Team Interview Practice', 
+    'hiring-manager': 'Hiring Manager Interview Practice',
+    'technical-specialist': 'Technical/Specialist Interview Practice',
+    'executive-final': 'Executive/Final Round Practice'
+  };
+  return stageTitles[interviewType] || 'Interview Practice';
+};
+
+const getStageCategory = (interviewType: InterviewType) => {
+  const categories = {
+    'phone-screening': 'HR Screening',
+    'functional-team': 'Team Assessment',
+    'hiring-manager': 'Leadership Review',
+    'technical-specialist': 'Technical Skills',
+    'executive-final': 'Executive Decision'
+  };
+  return categories[interviewType] || 'Interview';
+};
+
+const getStageDescription = (interviewType: InterviewType) => {
+  const descriptions = {
+    'phone-screening': 'Basic qualifications, culture fit, and salary expectations. Focus on clear communication and enthusiasm.',
+    'functional-team': 'Team dynamics, collaboration, and role-specific skills. Demonstrate your ability to work effectively with others.',
+    'hiring-manager': 'Leadership assessment, strategic thinking, and team fit. Show your potential for growth and leadership.',
+    'technical-specialist': 'Deep technical skills, problem-solving, and expertise. Focus on specific examples and quantifiable results.',
+    'executive-final': 'Vision alignment, cultural impact, and final decision factors. Demonstrate strategic thinking and long-term value.'
+  };
+  return descriptions[interviewType] || 'General interview preparation and response practice.';
+};
 
 export default function Practice() {
   const { sessionId } = useParams();
@@ -96,9 +130,10 @@ export default function Practice() {
         />
         
         <StageHeader 
-          title="Technical Round Practice"
-          subtitle={`${session.position} • ${session.company} • Technology`}
-          description="This stage emphasizes problem-solving, technical knowledge, and project experience. Focus on specific examples and quantifiable results."
+          title={getStageTitle(session.interviewType)}
+          subtitle={`${session.position} • ${session.company} • ${getStageCategory(session.interviewType)}`}
+          description={getStageDescription(session.interviewType)}
+          interviewType={session.interviewType}
         />
         
         <QuestionInterface 
