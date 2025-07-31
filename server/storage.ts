@@ -10,6 +10,7 @@ export interface IStorage {
   updateSession(id: string, updates: Partial<Session>): Promise<Session>;
   
   // Question management
+  getAllQuestions(): Promise<Question[]>;
   getQuestionsByType(type: InterviewType): Promise<Question[]>;
   getQuestion(id: string): Promise<Question | undefined>;
   createQuestion(question: InsertQuestion): Promise<Question>;
@@ -1012,6 +1013,11 @@ export class DatabaseStorage implements IStorage {
     
     if (!session) throw new Error('Session not found');
     return session;
+  }
+
+  async getAllQuestions(): Promise<Question[]> {
+    await this.ensureSeeded();
+    return await db.select().from(questions);
   }
 
   async getQuestionsByType(type: InterviewType): Promise<Question[]> {

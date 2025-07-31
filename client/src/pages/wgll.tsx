@@ -16,7 +16,12 @@ export default function WGLL() {
   });
 
   const { data: questions } = useQuery({
-    queryKey: ["/api/questions"],
+    queryKey: ["/api/questions", session?.interviewStage],
+    queryFn: () => {
+      if (!session?.interviewStage) return Promise.resolve([]);
+      return fetch(`/api/questions?type=${session.interviewStage}`).then(res => res.json());
+    },
+    enabled: !!session?.interviewStage,
   });
 
   const { data: responses } = useQuery({
@@ -32,8 +37,8 @@ export default function WGLL() {
     );
   }
 
-  // Filter questions by session interview type
-  const sessionQuestions = questions.filter(q => q.interviewStage === session.interviewStage);
+  // Use all questions for the session's interview stage
+  const sessionQuestions = questions || [];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-blue to-secondary-purple">
