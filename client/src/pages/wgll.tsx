@@ -503,6 +503,142 @@ function getSuccessFactors(question: any, session: any): string[] {
     ];
   }
 
+  // Stage 2 (Functional/Team Interview) specific success factors
+  if (questionText.includes('collaborate with cross-functional teams') || (questionText.includes('cross-functional') && questionText.includes('deliver'))) {
+    return [
+      "Establish clear communication protocols and shared documentation from project start",
+      "Proactively identify and address potential conflicts between different team priorities",
+      "Build trust through consistent delivery on commitments and transparent progress updates",
+      "Translate complex technical concepts into business terms that drive informed decision-making"
+    ];
+  }
+
+  if (questionText.includes('disagreed with a team decision') || questionText.includes('disagree')) {
+    return [
+      "Present disagreement constructively with data-driven analysis and alternative solutions",
+      "Ensure full understanding of original decision rationale before proposing changes",
+      "Focus on achieving best project outcomes rather than being right or winning arguments",
+      "Demonstrate collaboration by incorporating team feedback into proposed alternatives"
+    ];
+  }
+
+  if (questionText.includes('give difficult feedback') || questionText.includes('difficult feedback')) {
+    return [
+      "Focus on specific behaviors and their business impact rather than personal characteristics",
+      "Create safe, private environments for honest conversations about performance concerns",
+      "Listen actively to understand underlying causes behind performance issues",
+      "Develop collaborative improvement plans with clear expectations and support systems"
+    ];
+  }
+
+  if (questionText.includes('deliver bad news') || questionText.includes('bad news')) {
+    return [
+      "Communicate transparently about business reasons while acknowledging team emotional impact",
+      "Provide clear action plans for moving forward rather than just delivering disappointing news",
+      "Recognize and validate team contributions even when projects are deprioritized",
+      "Pivot quickly to exciting future opportunities that leverage team skills and interests"
+    ];
+  }
+
+  if (questionText.includes('onboard new team members') || questionText.includes('help them integrate')) {
+    return [
+      "Create structured 30-60-90 day plans balancing technical ramp-up with cultural integration",
+      "Pair new members with experienced teammates for knowledge transfer and relationship building",
+      "Provide gradually increasing responsibility with clear success metrics and regular feedback",
+      "Balance supportive structure with autonomy to build confidence and independent contribution"
+    ];
+  }
+
+  if (questionText.includes('coordinate multiple stakeholders') || questionText.includes('competing priorities')) {
+    return [
+      "Conduct individual stakeholder interviews to understand constraints and success criteria",
+      "Create visual roadmaps showing how each team's contributions connect to overall outcomes",
+      "Facilitate data-driven discussions about trade-offs when priorities conflict",
+      "Maintain regular cross-functional communication to prevent misalignment and surprises"
+    ];
+  }
+
+  if (questionText.includes('successful team project') || questionText.includes('your specific role')) {
+    return [
+      "Clearly articulate your individual technical contributions alongside collaborative leadership",
+      "Provide specific metrics demonstrating both project success and personal impact",
+      "Show how technical decisions enabled broader team success and business outcomes",
+      "Demonstrate knowledge transfer and documentation practices that benefit the entire team"
+    ];
+  }
+
+  if (questionText.includes('difficult team member') || questionText.includes('work with a difficult')) {
+    return [
+      "Address behavioral issues directly while recognizing and leveraging individual strengths",
+      "Understand underlying causes behind difficult behavior before implementing solutions",
+      "Create structured opportunities for difficult team members to contribute positively",
+      "Modify team processes to channel diverse working styles into productive outcomes"
+    ];
+  }
+
+  if (questionText.includes('effective communication') && questionText.includes('remote')) {
+    return [
+      "Establish core overlap hours while using asynchronous tools for continuous progress",
+      "Create comprehensive documentation practices so context is never lost across time zones",
+      "Implement structured communication rituals that maintain personal connections and team cohesion",
+      "Rotate meeting times fairly and use collaborative tools to maintain creative energy"
+    ];
+  }
+
+  if (questionText.includes('advocate for your team') || questionText.includes('senior management')) {
+    return [
+      "Translate technical concerns into business impact with quantified cost and productivity metrics",
+      "Present multiple options with clear trade-offs rather than just identifying problems",
+      "Bring supporting data from customer success and operational metrics to strengthen arguments",
+      "Provide actionable recommendations that balance technical needs with business constraints"
+    ];
+  }
+
+  if (questionText.includes('building trust') || questionText.includes('new team')) {
+    return [
+      "Listen more than you speak initially to understand team dynamics and individual working styles",
+      "Follow through consistently on all commitments regardless of size to establish reliability",
+      "Share knowledge openly through mentoring and code reviews without being condescending",
+      "Give credit publicly to others' contributions while presenting disagreements with data and reasoning"
+    ];
+  }
+
+  if (questionText.includes('mentoring') || questionText.includes('teammates who are struggling')) {
+    return [
+      "Focus on developing problem-solving skills rather than just providing immediate solutions",
+      "Create regular learning opportunities through code reviews and collaborative problem-solving",
+      "Build confidence gradually through smaller group discussions before larger team meetings",
+      "Connect mentees with diverse team members to expand learning networks beyond single mentor"
+    ];
+  }
+
+  if (questionText.includes('step outside your comfort zone') || questionText.includes('help your team')) {
+    return [
+      "Volunteer for challenges outside your expertise when team needs require it",
+      "Invest personal time in learning new domains to contribute effectively to team success",
+      "Collaborate with domain experts while taking ownership of unfamiliar technical areas",
+      "Document learning process and create monitoring systems to prevent similar issues"
+    ];
+  }
+
+  if (questionText.includes('agile') || questionText.includes('fast-paced environments')) {
+    return [
+      "Balance speed with sustainability by including technical debt and infrastructure work",
+      "Implement automated testing and deployment practices that enable rapid iteration without sacrificing quality",
+      "Facilitate trade-off discussions when stakeholders request mid-sprint scope changes",
+      "Lead retrospectives focused on process improvement rather than just problem identification"
+    ];
+  }
+
+  if (questionText.includes('different working styles') || questionText.includes('team members have different')) {
+    return [
+      "Adapt team processes to accommodate different styles while maintaining overall cohesion",
+      "Create multiple communication channels to support both structured and organic collaboration preferences",
+      "Pair complementary working styles to leverage diversity as a strength for better solutions",
+      "Ensure all team members have appropriate channels to contribute ideas regardless of communication style"
+    ];
+  }
+
   // Default success factors for unmatched questions
   return [
     "Use specific examples with quantifiable outcomes and clear business impact",
