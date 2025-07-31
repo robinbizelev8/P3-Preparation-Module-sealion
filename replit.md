@@ -118,12 +118,16 @@ The application follows a modern full-stack architecture with strong typing, com
   - Replaced technical/behavioral/management/executive with the complete interview process stages
   - Each stage now has focused, relevant questions that match real interview progression
 - **Enhanced Question Bank**: Significantly expanded question sets for comprehensive preparation training
-  - Stage 1 (Phone/Initial Screening): 12 questions focusing on basic qualifications and culture fit
-  - Stage 2 (Functional/Team Interview): 12 questions covering team collaboration and functional skills
-  - Stage 3 (Hiring Manager Interview): 12 questions for leadership assessment and strategic thinking
-  - Stage 4 (Technical/Specialist Interview): 12 questions for deep technical expertise and problem-solving
-  - Stage 5 (Executive/Final Round): 12 questions for executive alignment and long-term vision
-  - Total: 60 high-quality questions providing 15-30 minute practice sessions per stage
+  - Stage 1 (Phone/Initial Screening): 15 questions focusing on basic qualifications and culture fit
+  - Stage 2 (Functional/Team Interview): 15 questions covering team collaboration and functional skills
+  - Stage 3 (Hiring Manager Interview): 15 questions for leadership assessment and strategic thinking
+  - Stage 4 (Technical/Specialist Interview): 15 questions for deep technical expertise and problem-solving
+  - Stage 5 (Executive/Final Round): 15 questions for executive alignment and long-term vision
+  - Total: 75 high-quality questions providing robust 20-40 minute practice sessions per stage
+- **Database Seeding Fix**: Resolved issue where expanded questions weren't loading properly
+  - Fixed seeding logic that was only checking for ANY questions instead of the full expanded set
+  - Cleared old 4-question database and reseeded with complete 15-question sets per stage
+  - Database now properly loads all 75 questions for comprehensive interview preparation
 - **AI-Powered Question Personalization**: Enhanced question generation using Sea Lion API
   - Questions now dynamically incorporate job description context and requirements
   - AI analyzes uploaded JD content to customize questions with role-specific skills and technologies
