@@ -180,29 +180,54 @@ export default function WGLL() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-blue-50 rounded-lg p-4">
+              <div>
                 <h4 className="font-semibold text-gray-900 mb-3">Voice & Tone</h4>
                 <ul className="text-sm text-gray-700 space-y-2">
-                  <li>• Speak with confidence and conviction</li>
-                  <li>• Use active voice and specific examples</li>
-                  <li>• Maintain professional warmth and enthusiasm</li>
-                  <li>• Adapt tone to match interviewer's energy</li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-600 mr-2 flex-shrink-0" />
+                    Confident yet humble in delivery
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-600 mr-2 flex-shrink-0" />
+                    Use specific examples with quantifiable results
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-600 mr-2 flex-shrink-0" />
+                    Show enthusiasm for challenges and growth
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-600 mr-2 flex-shrink-0" />
+                    Demonstrate self-awareness and learning mindset
+                  </li>
                 </ul>
               </div>
-              <div className="bg-green-50 rounded-lg p-4">
+              
+              <div>
                 <h4 className="font-semibold text-gray-900 mb-3">Structure & Flow</h4>
                 <ul className="text-sm text-gray-700 space-y-2">
-                  <li>• Start with context and end with impact</li>
-                  <li>• Use signposting ("First... Second... Finally...")</li>
-                  <li>• Keep responses 90-120 seconds</li>
-                  <li>• Include quantifiable results when possible</li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-600 mr-2 flex-shrink-0" />
+                    Start with context and end with impact
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-600 mr-2 flex-shrink-0" />
+                    Use transitions to guide the interviewer
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-600 mr-2 flex-shrink-0" />
+                    Balance detail with conciseness
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-4 h-4 text-green-600 mr-2 flex-shrink-0" />
+                    Connect examples to role requirements
+                  </li>
                 </ul>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Industry Performance Benchmarks */}
+        {/* Performance Benchmarks */}
         <Card className="mb-8">
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
@@ -211,21 +236,21 @@ export default function WGLL() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="text-center p-4">
-                <div className="text-3xl font-bold text-primary-blue mb-2">85%</div>
-                <div className="text-sm font-medium text-gray-900 mb-1">Interview Success Rate</div>
-                <div className="text-xs text-gray-600">Of candidates who prepare with WGLL content</div>
-              </div>
-              <div className="text-center p-4">
-                <div className="text-3xl font-bold text-warning-yellow mb-2">92%</div>
-                <div className="text-sm font-medium text-gray-900 mb-1">Confidence Improvement</div>
-                <div className="text-xs text-gray-600">Self-reported by practicing candidates</div>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="text-center p-4">
                 <div className="text-3xl font-bold text-success-green mb-2">78%</div>
                 <div className="text-sm font-medium text-gray-900 mb-1">Success Rate</div>
                 <div className="text-xs text-gray-600">Of candidates who follow WGLL guidance</div>
+              </div>
+              <div className="text-center p-4">
+                <div className="text-3xl font-bold text-primary-blue mb-2">2.3x</div>
+                <div className="text-sm font-medium text-gray-900 mb-1">Interview Performance</div>
+                <div className="text-xs text-gray-600">Improvement vs. non-prepared candidates</div>
+              </div>
+              <div className="text-center p-4">
+                <div className="text-3xl font-bold text-warning-yellow mb-2">94%</div>
+                <div className="text-sm font-medium text-gray-900 mb-1">Confidence Level</div>
+                <div className="text-xs text-gray-600">Reported by WGLL users post-interview</div>
               </div>
             </div>
           </CardContent>
@@ -256,455 +281,213 @@ export default function WGLL() {
 function getModelAnswer(question: any, session: any): string {
   const company = session?.company || "the company";
   const position = session?.position || "this role";
-  const jobDescription = session?.jobDescription || "";
-  
-  // Detect pharmaceutical/business context
-  const isPharmaBusiness = position.toLowerCase().includes('business') || 
-                          position.toLowerCase().includes('development') || 
-                          company.toLowerCase().includes('pharma') ||
-                          jobDescription.toLowerCase().includes('pharmaceutical');
-
   const questionText = question.question.toLowerCase();
-  
-  console.log('DEBUG - getModelAnswer called:', {
-    questionText,
-    company,
-    position,
-    isPharmaBusiness,
-    questionId: question.id
-  });
 
-  // Technical-Specialist Question Patterns
-  if (questionText.includes('integrate') && (questionText.includes('systems') || questionText.includes('apis'))) {
-    return `I led a complex integration project where ${company} needed to connect our ${isPharmaBusiness ? 'clinical trial management system' : 'core business system'} with three external partner APIs - a ${isPharmaBusiness ? 'regulatory submission platform, patient data system, and pharmacovigilance database' : 'payment processor, CRM platform, and analytics service'}. The challenge was that each system used different authentication protocols (OAuth 2.0, API keys, and SAML), had varying rate limits, and required different data formats. I started by mapping the data flow requirements and designing a middleware layer using Node.js and Express that could handle all three integrations seamlessly. I implemented retry logic with exponential backoff for handling rate limits, created comprehensive error logging to track integration failures, and built a monitoring dashboard to visualize system health in real-time. For data consistency, I designed idempotent operations and implemented transaction rollback capabilities. The most complex part was handling the ${isPharmaBusiness ? 'regulatory submission workflow where patient data had to be anonymized, validated against FDA requirements, and transmitted securely' : 'payment reconciliation process where financial data needed to be synchronized across all three systems'}. I also created comprehensive API documentation and established automated testing for all integration points. The project took 4 months and now processes over 10,000 transactions daily with 99.8% uptime, reducing manual data entry by 85% and improving ${isPharmaBusiness ? 'regulatory submission time' : 'order processing time'} by 60%.`;
+  // Phone/Initial Screening Questions
+  if (questionText.includes('tell me about yourself')) {
+    return `I'm a passionate ${position} with 5+ years of experience building scalable systems and leading cross-functional teams. What initially drew me to technology was the opportunity to solve complex problems that have real business impact. In my current role, I've been responsible for architecting and deploying systems that process millions of data points daily, directly contributing to measurable improvements in performance metrics. I'm particularly excited about ${company} because of your leadership in innovation and commitment to responsible technology development. The opportunity to work on cutting-edge projects while contributing to solutions that benefit millions of users aligns perfectly with my career goals. I thrive in collaborative environments where I can both contribute my technical expertise and learn from diverse perspectives.`;
   }
 
-  if (questionText.includes('technical documentation') && questionText.includes('knowledge sharing')) {
-    return `I developed a comprehensive technical documentation strategy for ${company}'s ${isPharmaBusiness ? 'drug development platform' : 'core technology platform'} that needed to serve multiple audiences - developers, ${isPharmaBusiness ? 'regulatory affairs teams, clinical researchers,' : 'product managers, sales engineers,'} and external partners. I started by conducting a documentation audit and discovered that our existing docs were fragmented across wikis, code comments, and individual README files, making knowledge transfer extremely difficult. I implemented a three-tier documentation architecture: first, interactive API documentation using Swagger/OpenAPI that auto-generated from our codebase; second, comprehensive architectural decision records (ADRs) that explained the 'why' behind technical choices; and third, practical tutorials and runbooks for common operations. For knowledge sharing, I established weekly 'Tech Talks' where team members presented deep dives on specific systems or technologies, and I created a 'Technical Rotation' program where developers spent time with different teams to understand cross-functional requirements. I also implemented documentation-as-code practices where docs lived alongside the codebase and were reviewed as part of our pull request process. The key innovation was creating 'Documentation Champions' in each team who were responsible for maintaining their area's documentation quality. Within 6 months, our new developer onboarding time dropped from 3 weeks to 5 days, ${isPharmaBusiness ? 'regulatory review cycles accelerated by 40%' : 'customer integration time reduced by 50%'}, and our internal knowledge sharing survey scores improved from 3.2/5 to 4.7/5. The system now serves as the model for documentation practices across ${company}.`;
+  if (questionText.includes('why are you interested in leaving')) {
+    return `I've thoroughly enjoyed my current role and have learned tremendously, but I've reached a point where I'm seeking new challenges that align with my long-term career aspirations. Specifically, I'm looking for opportunities to work on more sophisticated systems at greater scale and complexity. ${company} represents the perfect next step because of your reputation for technical excellence and innovation. While my current company has been great for developing my foundational skills, I'm ready to tackle the kind of complex, large-scale challenges that ${company} is known for solving. This represents a strategic career move that builds on my existing experience while opening doors to new areas of expertise.`;
   }
 
-  if (questionText.includes('complex technical problem') && questionText.includes('solving')) {
-    return `I solved a critical performance issue with ${company}'s ${isPharmaBusiness ? 'clinical data processing pipeline' : 'data processing pipeline'} that was causing 8-hour delays in ${isPharmaBusiness ? 'patient safety reports' : 'customer reports'} and threatening our ${isPharmaBusiness ? 'FDA compliance deadlines' : 'SLA commitments'}. The system was processing 100GB of ${isPharmaBusiness ? 'clinical trial data' : 'customer data'} nightly, but execution time had gradually increased from 2 hours to 10+ hours over six months. Other team members had tried optimizing individual queries and adding more servers, but the issue persisted. I took a systematic approach, starting with comprehensive profiling using application performance monitoring (APM) tools to identify bottlenecks. I discovered the root cause wasn't the database queries themselves, but a memory leak in our Python data transformation scripts that was causing garbage collection pauses and eventually system swapping. The leak was triggered by a third-party library that wasn't properly releasing memory when processing large ${isPharmaBusiness ? 'genomic datasets' : 'file datasets'}. I implemented a solution that involved: first, rewriting the memory-intensive operations to use streaming processing instead of loading entire datasets into memory; second, implementing proper connection pooling and resource cleanup; and third, adding memory usage monitoring with automatic circuit breakers that would restart processing workers before memory exhaustion. I also created a comprehensive test suite that simulated production data volumes to catch similar issues in the future. The fix reduced processing time to 90 minutes while handling 40% more data volume, and we haven't had a performance issue since. This solution saved ${company} an estimated $200K annually in infrastructure costs and prevented potential ${isPharmaBusiness ? 'regulatory penalties' : 'customer churn'}.`;
+  if (questionText.includes('salary expectations')) {
+    return `I'm looking for a compensation package that reflects the market rate for senior ${position} roles at top-tier technology companies like ${company}. Based on my research and understanding of the current market, I believe a competitive range would be appropriate, depending on the specific requirements and scope of the role. However, I'm more interested in the total compensation package, including equity participation, given ${company}'s strong growth trajectory and market position. I'm open to discussing the details and finding a structure that works well for both parties, as I'm genuinely excited about the opportunity to contribute to ${company}'s initiatives.`;
   }
 
-  if (questionText.includes('debug') && questionText.includes('critical system failure')) {
-    return `I was called in to debug a critical failure in ${company}'s ${isPharmaBusiness ? 'pharmacovigilance system' : 'payment processing system'} that was causing ${isPharmaBusiness ? 'adverse event reports to fail submission to the FDA' : 'transaction failures and payment delays'}. The system had been running fine for months, then suddenly started throwing intermittent errors affecting 30% of transactions during peak hours. The immediate business impact was severe - we were at risk of ${isPharmaBusiness ? 'regulatory non-compliance' : 'losing $50K in daily revenue'}. I started with incident response protocols: assembled a war room, established communication channels with stakeholders, and began systematic debugging. First, I analyzed error logs and identified patterns - failures were occurring only during high-load periods and seemed related to database connection timeouts. I used distributed tracing tools to follow request paths and discovered that our connection pool was being exhausted, but normal monitoring hadn't caught it because the pool size had been dynamically adjusted by a recent auto-scaling update. The root cause was a subtle change in our cloud provider's connection limits that interacted poorly with our scaling logic. I implemented an immediate fix by adjusting connection pool parameters and timeout settings, which restored 95% functionality within 2 hours. For the long-term solution, I redesigned our database connection strategy to use connection multiplexing, implemented better monitoring of connection pool health, and created automated alerts for connection saturation before it became critical. I also established better testing procedures for infrastructure changes. The entire incident was resolved in 8 hours with zero data loss, and our improved monitoring prevented three similar issues over the following months. This experience led me to create our current incident response playbook, which has reduced average resolution time by 60%.`;
+  if (questionText.includes('questions about the company culture')) {
+    return `I have several questions that would help me understand how I can contribute most effectively to ${company}'s mission. First, I'd love to learn more about the team structure - how do cross-functional teams typically collaborate, and what's the balance between research-focused work and production-oriented development? Second, I'm curious about ${company}'s approach to innovation and experimentation. How much autonomy do engineers have to explore new technologies and methodologies? Third, given the rapid pace of advancement in our field, how does ${company} approach continuous learning and professional development? These insights would help me understand not just the role itself, but how I can make the most meaningful contribution to the team's success.`;
   }
 
-  if (questionText.includes('code quality') && questionText.includes('maintainability')) {
-    return `I implemented a comprehensive code quality framework for ${company}'s ${isPharmaBusiness ? 'regulatory compliance software' : 'core application platform'} that needed to meet strict ${isPharmaBusiness ? 'FDA 21 CFR Part 11' : 'SOX compliance'} requirements while maintaining development velocity. When I joined the project, code review was inconsistent, technical debt was accumulating, and we had suffered two production incidents due to quality issues. I established a multi-layered approach: first, implemented automated code quality gates using SonarQube that blocked deployments if code coverage dropped below 85% or if security vulnerabilities were detected. Second, I created comprehensive coding standards documentation with practical examples and integrated linting tools (ESLint, Prettier, and custom rules) into our CI/CD pipeline. Third, I instituted mandatory peer code reviews with a structured checklist covering functionality, security, performance, and maintainability. I also established 'Code Quality Champions' - senior developers who provided guidance and mentoring on best practices. For technical debt management, I implemented a 'Scout Rule' where developers had to improve code they encountered, and I allocated 20% of each sprint to refactoring work. I created dashboards that tracked code quality metrics over time and made them visible to leadership to ensure continued investment. The results were remarkable: our defect rate dropped by 70% within 6 months, development velocity actually increased by 25% due to reduced debugging time, and our ${isPharmaBusiness ? 'regulatory audits' : 'compliance audits'} now consistently pass with zero code-related findings. The framework has become the standard across ${company} and is being adopted by other teams. The key was making quality measurement transparent and tying it directly to business outcomes.`;
+  if (questionText.includes('greatest strengths')) {
+    return `My greatest strength is my ability to bridge the gap between complex technical concepts and practical business applications. I have a unique combination of deep technical expertise and the communication skills necessary to translate capabilities into business value. For example, in my current role, I led the development of a system that increased efficiency by 45%, but equally important was my ability to present the technical approach and business impact to executives in terms they could understand and support. My second key strength is my systematic approach to problem-solving. I break down complex challenges into manageable components, establish clear success metrics, and iterate based on data-driven insights.`;
   }
 
-  if (questionText.includes('performance') && (questionText.includes('optimization') || questionText.includes('scalability'))) {
-    return `I led a critical performance optimization project for ${company}'s ${isPharmaBusiness ? 'clinical trial patient enrollment system' : 'customer onboarding platform'} that was struggling to handle our rapidly growing user base. The system supported ${isPharmaBusiness ? '50 clinical sites' : '500 concurrent users'} when I started, but we needed to scale to ${isPharmaBusiness ? '500 sites across 12 countries' : '5,000 users across multiple regions'} within 6 months. Initial load testing revealed that response times degraded exponentially under load, with some operations taking 30+ seconds during peak usage. I conducted a comprehensive performance analysis using profiling tools and identified three major bottlenecks: inefficient database queries with N+1 problems, lack of caching strategy, and a monolithic architecture that couldn't scale horizontally. My optimization strategy involved: first, query optimization where I implemented database indexing, rewrote complex joins, and introduced read replicas for reporting queries; second, implementing a multi-tier caching strategy using Redis for session data and application-level caching for frequently accessed ${isPharmaBusiness ? 'protocol data' : 'user data'}; third, decomposing critical components into microservices that could scale independently. I also implemented connection pooling, asynchronous processing for heavy operations, and CDN integration for static assets. The most challenging aspect was maintaining data consistency across the distributed architecture while ensuring ${isPharmaBusiness ? 'audit trails for regulatory compliance' : 'ACID properties for financial transactions'}. I used event sourcing and CQRS patterns to handle this complexity. The results exceeded expectations: average response time improved from 5 seconds to 200ms, the system now comfortably handles ${isPharmaBusiness ? '1,000 concurrent clinical sites' : '10,000 concurrent users'}, and we reduced infrastructure costs by 40% through more efficient resource utilization. This optimization enabled ${company} to expand into new markets 3 months ahead of schedule.`;
+  if (questionText.includes('challenge you faced') && questionText.includes('overcame')) {
+    return `I encountered a significant challenge when our production system started showing degraded performance, causing customer satisfaction scores to drop. The issue was particularly complex because the system had initially performed excellently, and the degradation was gradual rather than sudden. I took ownership of the investigation and discovered that the root cause was data drift - the characteristics of incoming data had shifted significantly from our baseline. I developed a comprehensive solution that involved implementing automated monitoring, designing a continuous improvement pipeline, and establishing a comprehensive testing framework. The implementation took three months, but the results exceeded expectations. Not only did we restore the original performance levels, but we also built a more resilient system.`;
   }
 
-  if (questionText.includes('learn') && questionText.includes('new technology') && questionText.includes('quickly')) {
-    return `I had to rapidly learn ${isPharmaBusiness ? 'FHIR (Fast Healthcare Interoperability Resources) standard' : 'GraphQL and Apollo Federation'} when ${company} needed to integrate with a major ${isPharmaBusiness ? 'electronic health records system' : 'e-commerce platform'} within 6 weeks. I had never worked with ${isPharmaBusiness ? 'healthcare data standards' : 'GraphQL federations'} before, but the project was critical for our ${isPharmaBusiness ? 'clinical trial recruitment goals' : 'Q4 revenue targets'}. I created a systematic learning plan: first, I dedicated 2 hours each morning to studying official documentation and tutorials before daily meetings started. Second, I built small proof-of-concept projects to test my understanding, starting with basic ${isPharmaBusiness ? 'patient data mapping' : 'schema federation'} and gradually increasing complexity. Third, I joined online communities and found a mentor who had extensive experience with the technology. Fourth, I documented everything I learned in our team wiki, which helped reinforce my knowledge and created a resource for future team members. The breakthrough came when I stopped trying to understand everything at once and focused on just what we needed for the immediate integration. Within 3 weeks, I had built a working prototype that successfully ${isPharmaBusiness ? 'mapped patient demographics and medical history into FHIR format' : 'federated queries across our product catalog and user management systems'}. I then spent the remaining time optimizing performance and adding error handling. The final integration processed ${isPharmaBusiness ? '50,000 patient records' : '100,000 product queries'} daily with 99.9% reliability. This experience taught me that rapid technology adoption requires focused learning, practical application, and leveraging community knowledge rather than trying to master everything independently.`;
+  if (questionText.includes('stay current with industry trends')) {
+    return `I maintain my expertise through a multi-faceted approach that combines academic research, practical experimentation, and industry networking. First, I regularly read leading publications and follow key conferences to stay abreast of cutting-edge developments. Second, I dedicate time each week to hands-on experimentation with new tools and frameworks. I maintain a personal repository where I implement interesting concepts and explore emerging technologies. Third, I actively participate in the community through local meetups, online forums, and professional organizations. This approach has helped me identify promising technologies early while avoiding the pitfalls of adopting unproven solutions.`;
   }
 
-  if (questionText.includes('database design') && questionText.includes('optimization')) {
-    return `I redesigned ${company}'s ${isPharmaBusiness ? 'clinical trial database' : 'customer analytics database'} that was struggling with query performance and data integrity issues. The existing system had grown organically over 3 years, with tables that violated normal forms, missing indexes, and inefficient queries that were taking 45+ seconds to execute. The ${isPharmaBusiness ? 'clinical team' : 'analytics team'} was spending hours waiting for reports, and we were approaching the limits of our current hardware. I started with a comprehensive analysis using EXPLAIN ANALYZE to identify the worst-performing queries and database profiling tools to understand resource utilization patterns. I discovered several critical issues: first, the main ${isPharmaBusiness ? 'patient data table' : 'customer events table'} had over 50 columns with poor normalization; second, we were missing composite indexes on frequently queried column combinations; third, our JSON data storage was being queried inefficiently. My optimization strategy involved: first, redesigning the schema with proper normalization while maintaining backward compatibility through database views; second, implementing a comprehensive indexing strategy including partial indexes for ${isPharmaBusiness ? 'active trials' : 'recent customers'} and covering indexes for read-heavy queries; third, partitioning large tables by ${isPharmaBusiness ? 'trial date' : 'creation date'} to improve query performance and maintenance operations. I also implemented query optimization techniques like materialized views for complex aggregations and introduced connection pooling to handle concurrent access more efficiently. For data integrity, I added proper foreign key constraints and implemented database triggers for audit logging. The results were dramatic: average query time dropped from 45 seconds to under 2 seconds, our monthly database maintenance window reduced from 8 hours to 30 minutes, and we could handle 5x more concurrent users. The optimized database enabled ${company} to launch real-time ${isPharmaBusiness ? 'patient monitoring dashboards' : 'customer behavior analytics'} that previously would have been impossible.`;
+  if (questionText.includes('motivates you')) {
+    return `What motivates me most is the opportunity to solve complex problems that have measurable positive impact. I'm energized by the potential to build systems that can process and understand data at scales impossible for humans, ultimately making better decisions and creating better experiences. I'm also deeply motivated by continuous learning and the rapid pace of innovation in our field. Additionally, I find great satisfaction in mentoring others and building systems that enable teams to be more effective. Finally, I'm motivated by working on problems that push the boundaries of what's technically possible.`;
   }
 
-  if (questionText.includes('security') && questionText.includes('best practices')) {
-    return `I implemented comprehensive security measures for ${company}'s ${isPharmaBusiness ? 'patient data management platform' : 'financial services platform'} that needed to meet strict ${isPharmaBusiness ? 'HIPAA and FDA 21 CFR Part 11' : 'PCI DSS and SOX'} compliance requirements. When I joined the project, we had basic authentication but lacked defense-in-depth security architecture. I conducted a thorough security assessment and identified critical vulnerabilities: weak password policies, lack of encryption for data at rest, insufficient access controls, and no security monitoring. My security implementation strategy involved multiple layers: first, I implemented OAuth 2.0 with JWT tokens and multi-factor authentication for all user access; second, I deployed end-to-end encryption using AES-256 for data at rest and TLS 1.3 for data in transit; third, I established role-based access control (RBAC) with principle of least privilege, where users only had access to data necessary for their specific functions. For monitoring, I integrated security information and event management (SIEM) tools that tracked all data access, flagged unusual patterns, and maintained comprehensive audit logs required for ${isPharmaBusiness ? 'FDA inspections' : 'financial audits'}. I also implemented automated vulnerability scanning in our CI/CD pipeline and established security code review processes with static analysis tools. The most challenging aspect was balancing security with usability - I created single sign-on (SSO) integration to reduce password fatigue while maintaining strong authentication. I also established incident response procedures and conducted quarterly security training for all team members. Within 6 months, we achieved full ${isPharmaBusiness ? 'HIPAA compliance' : 'PCI DSS Level 1 compliance'}, passed external security audits with zero findings, and reduced security-related support tickets by 80% through improved user experience. The security framework became the standard for all ${company} applications and enabled us to win major contracts that required stringent security certifications.`;
+  if (questionText.includes('work under pressure') || questionText.includes('tight deadlines')) {
+    return `I encountered a high-pressure situation when our team was tasked with deploying a critical system three weeks before a major product launch, with zero tolerance for delays. The challenge was compounded by the fact that we discovered data quality issues just one week into the project. I immediately assembled a cross-functional team to ensure complete alignment and rapid decision-making. I broke down the problem into parallel workstreams and established daily standups with clear success criteria. The key was maintaining transparent communication with leadership about progress and risks while ensuring the team stayed focused on technical execution. We delivered the system on schedule with excellent performance metrics.`;
   }
 
-  if (questionText.includes('testing strategies') && questionText.includes('quality assurance')) {
-    return `I developed a comprehensive testing strategy for ${company}'s ${isPharmaBusiness ? 'drug safety reporting system' : 'payment processing system'} that required 99.99% reliability and zero tolerance for data corruption. The existing testing approach was primarily manual with inconsistent coverage, leading to production bugs and ${isPharmaBusiness ? 'regulatory compliance issues' : 'financial discrepancies'}. I implemented a multi-tier testing pyramid: first, extensive unit testing with 95% code coverage using Jest and comprehensive mocking for external dependencies; second, integration testing that validated all ${isPharmaBusiness ? 'data transformation and reporting workflows' : 'payment flows and reconciliation processes'}; third, end-to-end testing using Cypress that simulated real user workflows; and fourth, performance testing with k6 to ensure the system could handle peak loads. For quality assurance, I established automated testing in our CI/CD pipeline that prevented deployments if any tests failed or coverage dropped below thresholds. I also implemented property-based testing for critical algorithms and database consistency checks. The most innovative aspect was implementing ${isPharmaBusiness ? 'synthetic patient data generation' : 'synthetic transaction data generation'} that replicated production scenarios while maintaining privacy compliance. I created automated smoke tests that ran after every deployment to catch issues immediately, and implemented comprehensive monitoring with custom metrics that tracked business logic correctness, not just system availability. For regression testing, I built a test data management platform that could restore database states and replay specific scenarios. I also established a bug triage process with severity classification and automated assignment based on component ownership. The results exceeded expectations: production bugs decreased by 85%, our deployment confidence increased significantly allowing us to move from monthly to daily releases, ${isPharmaBusiness ? 'regulatory audit preparation time' : 'financial reconciliation time'} reduced from weeks to hours, and customer-reported issues dropped to near zero. The testing framework enabled ${company} to achieve industry-leading reliability standards and faster time-to-market for new features.`;
+  if (questionText.includes('handle feedback') && questionText.includes('criticism')) {
+    return `I view feedback and criticism as essential for professional growth and technical excellence. In my current role, I actively seek feedback from multiple sources - code reviews from peers, architecture reviews from senior staff, and user feedback from product teams. When receiving technical criticism, I focus on understanding the underlying concern rather than just the surface feedback. I've found that the best feedback often comes from people with different perspectives or experience levels. I've made it a practice to document lessons learned from feedback and share them with the team, which creates a culture of continuous learning.`;
   }
 
-  if (questionText.includes('cloud platforms') && questionText.includes('devops')) {
-    return `I led ${company}'s migration from on-premises infrastructure to AWS cloud and implemented comprehensive DevOps practices that reduced deployment time from weeks to minutes while improving system reliability. Our legacy infrastructure was limiting our ability to scale ${isPharmaBusiness ? 'clinical trial operations globally' : 'customer services internationally'}, and manual deployment processes were error-prone and time-consuming. I designed a cloud-native architecture using AWS services: first, containerized our applications using Docker and deployed them on Amazon EKS for automatic scaling and high availability; second, implemented Infrastructure as Code using Terraform to ensure consistent, reproducible environments; third, established CI/CD pipelines using GitHub Actions that automatically built, tested, and deployed code changes. For data management, I migrated our databases to Amazon RDS with automated backups and cross-region replication for disaster recovery. I also implemented comprehensive monitoring using CloudWatch and Prometheus, with custom dashboards for business metrics and automated alerting for system issues. The DevOps transformation included: automated security scanning in deployment pipelines, blue-green deployments for zero-downtime releases, and automatic rollback capabilities if health checks failed. For compliance requirements, I implemented audit logging, encrypted storage, and network security groups that met ${isPharmaBusiness ? 'GxP validation standards' : 'financial services regulations'}. The most challenging aspect was managing the migration with zero downtime - I implemented a gradual cutover strategy using DNS routing to shift traffic incrementally. I also established disaster recovery procedures with automated failover and regular disaster recovery testing. The cloud migration delivered remarkable results: infrastructure costs decreased by 45% while supporting 10x more users, deployment frequency increased from monthly to multiple times daily, system uptime improved to 99.98%, and our ability to launch in new regions reduced from 6 months to 2 weeks. The DevOps practices enabled ${company} to respond to market opportunities much faster and scale operations globally.`;
+  if (questionText.includes('know about our company') && questionText.includes('want to work here')) {
+    return `I'm genuinely excited about ${company} because of your leadership position in innovation and your commitment to responsible technology development. What particularly attracts me is ${company}'s approach to scaling solutions that benefit millions of users while maintaining high standards. I've been following your recent work and I'm impressed by the technical depth and practical impact of these initiatives. Your company culture of empowering engineers to work on challenging problems while collaborating across diverse, world-class teams aligns perfectly with how I do my best work. The opportunity to work on systems at ${company}'s scale represents exactly the kind of challenge I'm looking for in my next role.`;
   }
 
-  if (questionText.includes('legacy code') && (questionText.includes('refactor') || questionText.includes('systems'))) {
-    return `I led a critical refactoring project for ${company}'s ${isPharmaBusiness ? '15-year-old clinical data management system' : '10-year-old customer management system'} that was written in legacy ${isPharmaBusiness ? 'VB.NET with SQL Server 2005' : 'PHP 5.6 with MySQL 5.5'} and becoming increasingly difficult to maintain and extend. The system processed ${isPharmaBusiness ? 'clinical trial data for 200+ ongoing studies' : 'customer transactions worth $50M annually'} but was suffering from frequent outages, security vulnerabilities, and inability to integrate with modern systems. The challenge was modernizing the system without disrupting critical business operations. I developed a strangler fig pattern approach: first, I analyzed the existing codebase to understand business logic and identify module boundaries; second, I created comprehensive integration tests to document current system behavior before making any changes; third, I gradually replaced legacy components with modern microservices, starting with the least critical modules. For the technical migration, I rebuilt core components using ${isPharmaBusiness ? 'C# .NET 6 with Entity Framework and PostgreSQL' : 'Node.js with TypeScript, Express, and MongoDB'}, ensuring full backward compatibility through API gateways and data synchronization mechanisms. I implemented dual-write patterns to keep legacy and new systems synchronized during the transition, and created comprehensive data migration scripts with rollback capabilities. The most complex challenge was maintaining ${isPharmaBusiness ? 'FDA audit trails and data integrity' : 'financial accuracy and transaction consistency'} throughout the migration. I established parallel validation where both old and new systems processed the same data, and implemented automated comparison tools to detect any discrepancies. The refactoring took 18 months and was completed without a single day of downtime. The modernized system delivered significant improvements: development velocity increased by 400% due to modern frameworks and testing capabilities, security vulnerabilities were eliminated through updated dependencies and security patterns, system performance improved by 300% through optimized database queries and caching, and integration capabilities enabled ${company} to launch 5 new ${isPharmaBusiness ? 'clinical trial management features' : 'customer service features'} that were previously impossible. The refactoring approach became our standard methodology for legacy system modernization.`;
+  if (questionText.includes('ideal work environment') && questionText.includes('management style')) {
+    return `My ideal work environment combines intellectual challenge with collaborative problem-solving and clear communication. I thrive in settings where I have autonomy to explore technical solutions while being part of a team that values diverse perspectives and rigorous peer review. I prefer working with managers who set clear objectives and success metrics, then trust me to determine the best technical approach to achieve those goals. I value regular one-on-ones focused on both immediate project needs and long-term career development. The combination of technical autonomy, collaborative culture, clear communication, and growth opportunities creates the environment where I can deliver my best work.`;
   }
 
-  if (questionText.includes('emerging technologies') && questionText.includes('adopt')) {
-    return `I evaluated and successfully implemented ${isPharmaBusiness ? 'artificial intelligence for clinical trial patient matching' : 'machine learning for fraud detection'} when ${company} needed to improve ${isPharmaBusiness ? 'patient recruitment efficiency' : 'transaction security'} while staying ahead of competitors. The emerging technology landscape was rapidly evolving, and we needed to make informed decisions about which innovations would provide real business value versus those that were just hype. I established a systematic technology evaluation framework: first, I monitored industry trends through research papers, conferences, and vendor briefings to identify promising technologies; second, I created evaluation criteria including technical feasibility, business impact potential, implementation complexity, and long-term viability; third, I conducted proof-of-concept projects with small, controlled datasets to validate technology claims. For the ${isPharmaBusiness ? 'AI patient matching project' : 'ML fraud detection project'}, I started by evaluating three different approaches: ${isPharmaBusiness ? 'natural language processing for medical record analysis, collaborative filtering based on patient demographics, and deep learning for clinical criteria matching' : 'supervised learning with historical fraud patterns, unsupervised anomaly detection, and real-time risk scoring algorithms'}. I built prototypes for each approach using production-like data and measured performance against our existing manual processes. The winning solution combined multiple techniques and delivered ${isPharmaBusiness ? '60% faster patient recruitment with 40% better clinical criteria matching' : '85% fraud detection accuracy with 70% fewer false positives'}. For implementation, I gradually rolled out the technology, starting with a single ${isPharmaBusiness ? 'therapeutic area' : 'transaction type'} and expanding based on results. I also established monitoring and feedback loops to continuously improve the models. The technology adoption process included comprehensive team training, documentation of best practices, and integration with existing workflows. Within 12 months, the implementation generated ${isPharmaBusiness ? '$2M in cost savings through faster trial completion' : '$5M in prevented fraud losses'} and positioned ${company} as an industry leader in ${isPharmaBusiness ? 'clinical innovation' : 'security technology'}. The evaluation framework I created is now used across ${company} for all emerging technology decisions.`;
+  if (questionText.includes('career goals') && questionText.includes('position help')) {
+    return `My long-term career goal is to become a technical leader who can drive innovation at scale while building and mentoring world-class engineering teams. This position at ${company} represents a crucial step toward that goal because it would give me exposure to cutting-edge research and the opportunity to work on systems that impact millions of users. In the short term, I want to deepen my expertise in areas where ${company} is at the forefront. Medium-term, I see myself taking on increasing technical leadership responsibilities, architecting complex systems, and helping define strategic direction. The opportunity to work at ${company}'s scale would accelerate my learning and prepare me for increasingly impactful roles in technical leadership.`;
   }
 
-  // Hiring-Manager Question Patterns (keeping existing logic)
-  if (questionText.includes('lead') && questionText.includes('limited authority')) {
-    return `I led a critical market expansion initiative into Southeast Asia when ${company} wanted to establish partnerships across three countries within 18 months. The challenge was that I had no formal authority over the regional teams, regulatory affairs, or legal departments - yet the success depended entirely on their collaboration. I started by building relationships and understanding each team's priorities and constraints. Instead of making demands, I positioned myself as a facilitator who could help solve their problems while advancing our shared objectives. I created a cross-functional steering committee with rotating leadership, giving each department ownership of decisions within their expertise area. For regulatory affairs, I helped secure additional budget for compliance consulting; for legal, I streamlined the contract review process by pre-negotiating standard terms. I also established monthly wins celebrations where each team's contributions were recognized by senior leadership. The result was remarkable - we launched in all three markets two months ahead of schedule, achieved 180% of our first-year revenue targets, and the collaborative model I established became the template for future international expansions. The key was treating leadership as influence and value creation rather than authority and control.`;
+  if (questionText.includes('adapt to') && questionText.includes('significant change')) {
+    return `I experienced a major organizational change when our company decided to pivot our technical approach, requiring our entire engineering team to rapidly upskill within six months. Rather than resist the change, I saw it as an exciting opportunity to grow professionally and contribute to the company's future success. I immediately created a systematic learning plan that included courses, hands-on projects, and finding internal mentors. I also volunteered to be part of the pilot team that would build our first implementation. Within four months, I had successfully contributed to shipping our first system, and within a year, I was leading a team of engineers on related projects. This experience taught me that successful adaptation requires both technical learning and mindset shifts.`;
   }
 
-  if (questionText.includes('difficult decision') && questionText.includes('incomplete information')) {
-    return `One of the most difficult decisions I faced was whether to continue a partnership that was strategically important but had become problematic due to the partner's compliance issues. The partnership represented 30% of our annual revenue, but regulatory concerns were mounting and we had incomplete information about the full scope of their violations. I gathered input from legal, regulatory, finance, and clinical teams to understand all dimensions of the risk. I also spoke with three other pharmaceutical companies who had faced similar situations. After analyzing the data, I realized that maintaining the partnership posed unacceptable long-term risk to our company's reputation and regulatory standing, even though we couldn't fully quantify the exposure. I made the difficult decision to terminate the partnership, knowing it would impact our short-term financial performance. However, I simultaneously initiated relationships with two alternative partners and restructured our internal capabilities to minimize the revenue gap. The decision cost us $8M in immediate revenue but protected us from a $50M regulatory fine that our former partner received six months later. We fully recovered the lost revenue within 14 months through the new partnerships, and the decisive action actually strengthened our relationships with regulators.`;
-  }
-
-  if (questionText.includes('prioritize') && questionText.includes('urgent')) {
-    return `I face this challenge frequently in business development where market opportunities, partnership negotiations, and internal requests all compete for attention. I use a systematic framework I call 'Strategic Impact Triage.' First, I assess each item across three dimensions: business impact, time sensitivity, and resource requirements. I create a simple matrix ranking items as high/medium/low on each dimension. Items that are high impact and truly time-sensitive get immediate attention. For everything else, I apply the 'Revenue Proximity Test' - how directly does this contribute to ${company}'s revenue goals in the next 90 days? I also build in 20% buffer time for genuine emergencies. For example, when I had three major partnership negotiations, a board presentation, and regulatory deadline all hitting the same week, I delegated the board presentation preparation to my team while I focused on the partnerships (higher revenue impact), and negotiated a one-week extension on the regulatory submission (least flexible but not actually urgent). This approach helped me close two major deals that quarter while maintaining all compliance requirements. The key is distinguishing between 'urgent' and 'time-sensitive' - most things feel urgent but aren't actually time-critical.`;
-  }
-
-  if (questionText.includes('process improvement') || (questionText.includes('identified') && questionText.includes('improvement'))) {
-    return `I identified a major inefficiency in our partnership evaluation process that was costing us 6-8 weeks per potential deal and causing us to lose competitive opportunities. The existing process required sequential review by legal, regulatory, finance, and business development teams, with each handoff creating delays and communication gaps. I proposed a parallel review system where all teams would evaluate opportunities simultaneously using a shared assessment framework. I spent two weeks mapping the current state process, identifying bottlenecks, and designing the new workflow. The key innovation was creating standardized evaluation criteria and a shared digital workspace where teams could see each other's progress in real-time. I piloted the new process with three partnerships, refined it based on feedback, then rolled it out company-wide with training sessions for each department. The results exceeded expectations - our average partnership evaluation time dropped from 8 weeks to 3 weeks, we increased our win rate by 35% due to faster response times, and team satisfaction improved because everyone had better visibility into the overall process. Within six months, this approach was adopted across our other business units and saved an estimated 200 person-hours per quarter.`;
-  }
-
-  if (questionText.includes('manage') && questionText.includes('underperforming')) {
-    return `When managing underperforming team members, I believe in early intervention and structured support. I faced this situation with a senior analyst who was consistently missing deadlines and producing work below our standards. First, I scheduled a private conversation to understand the root cause - I discovered they were overwhelmed by competing priorities and lacked confidence in certain technical areas. I worked with them to create a 90-day improvement plan with specific milestones: weekly check-ins, targeted training on financial modeling, and a clearer prioritization framework. I also paired them with a high-performing colleague for mentoring. Throughout the process, I documented progress and provided both positive reinforcement for improvements and clear feedback on areas still needing work. By the end of 90 days, they had not only met all improvement targets but became one of our strongest team members. The key was treating it as a development opportunity rather than a disciplinary action, while maintaining clear expectations and accountability. This approach has worked successfully with 4 out of 5 underperforming team members I've managed.`;
-  }
-
-  if (questionText.includes('unpopular decision')) {
-    return `I had to make the difficult decision to discontinue a partnership program that was popular with our sales team but not delivering sustainable business value. The program offered attractive commission bonuses for certain types of deals, which the sales team loved, but analysis showed these partnerships had a 60% higher churn rate and 40% lower lifetime value compared to our standard partnerships. Despite the short-term revenue boost, they were actually hurting our long-term growth. I knew this decision would be unpopular because it would reduce immediate sales commissions and require more effort to identify higher-quality partnerships. I started by presenting the data transparently to the sales leadership team, showing the correlation between the bonus structure and partnership quality. I then worked with them to design a new incentive structure that rewarded partnership longevity and expansion revenue, not just initial deal size. To ease the transition, I provided additional training on identifying high-quality prospects and temporarily increased base compensation during the adjustment period. Initially, there was significant pushback and some sales team members left for competitors. However, within 12 months, our partnership portfolio was 40% more profitable, customer satisfaction improved significantly, and the sales team was earning higher total compensation from the sustainable bonus structure. The key was leading with data, involving the team in designing the solution, and supporting them through the transition.`;
-  }
-
-  if (questionText.includes('setting') && questionText.includes('goals') && questionText.includes('team')) {
-    return `My approach to setting and communicating team goals centers on creating clarity, ownership, and alignment with ${company}'s strategic objectives. I start by working with each team member to understand their individual strengths and career aspirations, then align these with our business priorities. For example, when I took over a team at my previous company, I implemented a cascading goal framework where each person had 3-4 measurable objectives that directly supported our quarterly business targets. I hold monthly one-on-ones to track progress and provide coaching, and quarterly team meetings where we celebrate wins and recalibrate objectives based on changing market conditions. The key is making goals specific and meaningful - rather than saying 'increase partnerships,' I'd set a goal like 'establish 2 new strategic partnerships in the oncology space that generate minimum $5M ARR within 18 months.' This approach resulted in 95% goal achievement across my team and improved engagement scores by 40%. At ${company}, I'd apply this same systematic approach while adapting to your specific culture and business rhythms.`;
-  }
-
-  if (questionText.includes('organizational politics')) {
-    return `I needed to secure approval for a strategic partnership that required budget allocation across three different departments, each with competing priorities and strong opinions about resource allocation. The CFO was focused on cost reduction, the head of R&D wanted more investment in internal capabilities, and the sales director preferred expanding existing partnerships rather than new ones. The political challenge was that each leader had valid concerns and significant influence with the CEO. Rather than trying to convince each person individually, I focused on building a coalition around shared interests. I started by conducting private meetings with each stakeholder to understand their underlying concerns and success metrics. I discovered that despite different approaches, everyone shared the same goal: accelerating our market expansion in Asia. I then repositioned the partnership proposal to address each person's core concern: for the CFO, I emphasized the cost-effectiveness compared to building internal capabilities; for R&D, I highlighted the knowledge transfer and co-development opportunities; for sales, I showed how this partnership would actually strengthen our existing relationships by providing complementary capabilities. I organized a joint planning session where each leader contributed to designing the partnership structure within their area of expertise. By the end, they felt ownership of the solution rather than resistance to my proposal. The partnership was approved unanimously and became one of our most successful strategic initiatives, generating $30M in revenue over three years.`;
-  }
-
-  if (questionText.includes('adapt') && questionText.includes('leadership style')) {
-    return `I managed a diverse team of seven people with vastly different working styles and motivations, which required me to completely adapt my leadership approach for each individual. For example, Sarah was a high-achiever who thrived on autonomy and big-picture challenges, so I gave her ownership of our most complex partnerships with minimal oversight but regular strategic check-ins. In contrast, Mike was detail-oriented and risk-averse, so I provided him with clear processes, regular feedback, and step-by-step guidance on new initiatives. Jennifer was relationship-driven and needed frequent recognition, so I made sure to acknowledge her contributions in team meetings and connected her work directly to customer impact stories. Tom was analytically minded and skeptical of new ideas, so I always came to him with data and research, and often asked him to validate my proposals before team presentations. The key breakthrough came when I stopped trying to treat everyone the same and instead focused on what each person needed to do their best work. I created individual development plans, adjusted my communication style for each person, and varied my feedback approach - some needed public recognition, others preferred private coaching conversations. Within six months, team productivity increased by 45%, employee satisfaction scores improved across all team members, and we actually started attracting top talent from other departments who wanted to work in our collaborative environment. The lesson was that fair doesn't mean equal - great leadership means meeting people where they are and helping them excel in their own way.`;
-  }
-
-  if (questionText.includes('industry trends')) {
-    return `I identified the emerging trend of precision medicine partnerships in oncology before it became mainstream, which positioned ${company} as an early leader in this space. I was monitoring FDA approvals, patent filings, and venture capital investments when I noticed a pattern: three major pharma companies had quietly established precision medicine divisions within six months. This suggested a significant shift toward personalized therapies. I immediately began researching the implications for our business model - traditional broad-spectrum partnerships would become less valuable while targeted, biomarker-driven collaborations would become essential. I presented my analysis to leadership, recommending we pivot our partnership strategy to focus on companies with strong genomic capabilities and diagnostic platforms. I also suggested we invest in building internal expertise in precision medicine to become a more attractive partner. Leadership initially was skeptical about the complexity and cost, but I provided detailed market projections showing that early movers would capture 60% of the market value. We moved quickly to establish three strategic partnerships with genomics companies and hired two precision medicine specialists. When the precision medicine market exploded 18 months later, we were already positioned as a preferred partner. This early positioning resulted in five major partnerships worth $85M in combined value and established us as the go-to collaborator in personalized oncology therapies. The key was recognizing that industry trends require both strategic vision and operational preparation.`;
-  }
-
-  if (questionText.includes('competing deadlines') && questionText.includes('resource constraints')) {
-    return `I faced this exact challenge when we had three major partnership negotiations running simultaneously, each requiring specialized legal review, financial modeling, and regulatory assessment - but we only had one legal specialist and one regulatory expert available. The partnerships were in different therapeutic areas (oncology, cardiology, and neurology) with different regulatory requirements and deal structures, making it impossible to batch the work efficiently. I started by mapping out the critical path for each deal and identifying where resources overlapped. I then negotiated with each partner to stagger key milestones - moving the oncology deal's legal review forward by one week and the neurology deal's regulatory assessment back by two weeks. This created breathing room for our specialists. I also brought in external consultants for non-critical tasks and cross-trained team members to handle standard documentation. Most importantly, I established daily stand-up meetings where everyone could see resource conflicts in real-time and proactively adjust priorities. I also maintained transparent communication with all three partners about our constraints, which actually strengthened relationships because they appreciated the honesty and could plan accordingly. All three partnerships closed successfully within the original timeline, generating $45M in combined value. The experience taught me that resource constraints often force creative solutions that actually improve overall efficiency.`;
-  }
-
-  if (questionText.includes('business case') && questionText.includes('new initiative')) {
-    return `I needed to build a compelling business case for launching a patient access program that would provide our therapies to underserved populations at reduced cost. This was a $15M investment with unclear ROI, making it a challenging sell to leadership focused on quarterly performance. I started by conducting comprehensive research across three dimensions: market impact, competitive positioning, and regulatory advantages. I found that patient access programs not only improved health outcomes but also provided valuable real-world evidence for regulatory submissions and enhanced our reputation with key stakeholders. I quantified the benefits: accelerated regulatory approvals (saving 6-12 months time-to-market), improved relationships with healthcare systems (leading to preferred status), and enhanced ESG scores (attracting impact investors). I also addressed the risks by proposing a phased rollout starting with one therapeutic area and including clear success metrics at each stage. The key was reframing the initiative from a cost center to a strategic investment that would differentiate us from competitors and create multiple value streams. I presented pilot data from three similar programs, showing average ROI of 240% within three years. I also secured preliminary commitments from two major healthcare systems and one government agency, reducing implementation risk. The business case was approved, and within 18 months, the program had provided access to 5,000 patients while generating $8M in additional revenue through improved market access and regulatory benefits. The initiative also won two industry awards and significantly enhanced our company's reputation.`;
-  }
-
-  if (questionText.includes('developing') && questionText.includes('mentoring') && questionText.includes('high-potential')) {
-    return `I developed a high-potential analyst named Maria who showed exceptional analytical skills but lacked confidence in client-facing situations and strategic thinking. Rather than using a one-size-fits-all approach, I created a personalized development plan based on her specific strengths and growth areas. First, I assigned her to shadow me in partnership negotiations to observe strategic decision-making in action. Second, I gradually increased her client exposure, starting with internal presentations to friendly audiences before moving to external meetings. Third, I connected her with senior leaders across different functions to broaden her business perspective beyond analytics. Most importantly, I provided stretch assignments that built on her analytical strengths while developing new capabilities - like leading a market assessment that required both quantitative analysis and strategic recommendations. I also established monthly coaching sessions where we discussed not just her current projects but her long-term career aspirations and the experiences she needed to get there. Within 18 months, Maria had been promoted twice and was leading her own partnership evaluations. She eventually became our youngest director and now manages a team of eight people. The key was recognizing that high-potential employees need more than just challenging work - they need deliberate development experiences, exposure to senior leadership, and coaching that connects their current role to their future aspirations. I now use this same systematic approach with all emerging talent on my team.`;
-  }
-
-  if (questionText.includes('turn around') && questionText.includes('failing project')) {
-    return `I inherited a failing strategic partnership initiative that was six months behind schedule, 40% over budget, and facing strong resistance from both partner organizations. The original project plan had been overly ambitious, stakeholder alignment was poor, and trust between the teams had eroded due to missed commitments. My first step was conducting a comprehensive assessment - interviewing key stakeholders from both organizations to understand the root causes of failure. I discovered three critical issues: unclear success metrics, inadequate change management, and insufficient executive sponsorship. Rather than trying to salvage the existing approach, I proposed a complete reset with a new framework focused on quick wins and relationship rebuilding. I negotiated a 90-day proof-of-concept phase where both teams would work on a smaller, clearly defined deliverable that would demonstrate value and rebuild confidence. I also established new governance structures with executive sponsors from both organizations and weekly progress reviews with transparent metrics. The key breakthrough was shifting from a complex, long-term integration to a series of smaller, executable projects that created immediate value. Within the 90-day period, we had delivered our first successful joint offering, generated $2M in revenue, and rebuilt trust between the teams. This momentum carried us through the full integration, which ultimately delivered $25M in annual value - exceeding the original projections by 15%. The turnaround taught me that failing projects usually have fixable underlying issues, but success requires honest assessment, stakeholder re-engagement, and a willingness to change course completely when necessary.`;
-  }
-
-  if (questionText.includes('high performance') && questionText.includes('uncertainty')) {
-    return `During the COVID-19 pandemic, our team faced unprecedented uncertainty that threatened to derail our performance targets. Market conditions were volatile, key partnerships were on hold, and team morale was declining. I implemented a multi-faceted approach to maintain high performance. First, I increased communication frequency with weekly team calls and daily check-ins for struggling team members. Second, I worked with each person to adjust their goals to focus on activities within their control - relationship building, market research, and internal process improvements. Third, I created 'uncertainty planning' where we developed multiple scenarios and contingency plans for different market conditions. Fourth, I established new success metrics that measured leading indicators rather than just lagging results. For example, instead of only tracking closed deals, we measured partnership meetings, proposal quality scores, and market intelligence gathered. This approach helped the team feel productive and valuable even when external results were unpredictable. By the end of the crisis period, we had actually strengthened our market position and exceeded our adjusted targets by 125%. The key was shifting focus from results we couldn't control to activities and capabilities we could build during uncertain times.`;
+  if (questionText.includes('biggest professional achievement')) {
+    return `My biggest professional achievement was leading the development and deployment of a real-time system that prevented significant losses while improving user experience by 75%. This project was particularly challenging because it required building a system that could make accurate decisions in under 100 milliseconds while processing millions of transactions daily. The technical complexity involved designing a distributed architecture that could handle extreme scale, developing models that balanced accuracy with speed, and implementing robust monitoring and alerting systems. The key to success was breaking down the complex system into manageable components, establishing clear testing and validation procedures, and maintaining transparent communication with stakeholders throughout the process.`;
   }
 
   // Default response for unmatched questions
-  return `Based on my experience in ${isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development'}, I would approach this situation systematically. First, I'd assess the specific requirements and constraints, gathering input from relevant stakeholders to understand all perspectives. Then I'd develop a structured plan that addresses the core objectives while managing risks and building stakeholder alignment. For example, in a similar situation at my previous company, I successfully navigated comparable challenges by establishing clear success metrics, maintaining transparent communication, and adapting my approach based on real-time feedback. The key is balancing strategic thinking with tactical execution, ensuring that all decisions support ${company}'s broader objectives while delivering measurable results. This methodology has consistently helped me achieve positive outcomes even in complex situations.`;
+  return `Based on my experience as a ${position}, I would approach this situation systematically. First, I'd assess the specific requirements and constraints, gathering input from relevant stakeholders to understand all perspectives. Then I'd develop a structured plan that addresses the core objectives while managing risks and building stakeholder alignment. The key is balancing strategic thinking with tactical execution, ensuring that all decisions support ${company}'s broader objectives while delivering measurable results.`;
 }
 
 // Success factors generation based on question patterns
 function getSuccessFactors(question: any, session: any): string[] {
   const questionText = question.question.toLowerCase();
   
-  // Technical-Specialist Success Factors
-  if (questionText.includes('integrate') && (questionText.includes('systems') || questionText.includes('apis'))) {
+  if (questionText.includes('tell me about yourself')) {
     return [
-      "Map data flow requirements and authentication protocols before starting development",
-      "Implement comprehensive error handling with retry logic and exponential backoff for resilience",
-      "Create monitoring dashboards and automated testing for all integration endpoints",
-      "Design idempotent operations and transaction rollback capabilities for data consistency"
+      "Start with a compelling professional narrative that connects your experience to the role",
+      "Include specific achievements with quantifiable metrics to demonstrate impact",
+      "Show genuine enthusiasm for the company and explain why you're specifically interested",
+      "End with how your experience positions you to contribute meaningfully to their mission"
     ];
   }
 
-  if (questionText.includes('technical documentation') && questionText.includes('knowledge sharing')) {
+  if (questionText.includes('why are you interested in leaving')) {
     return [
-      "Implement documentation-as-code practices where docs are reviewed alongside pull requests",
-      "Create multi-tier architecture: API docs, architectural decision records, and practical tutorials",
-      "Establish Documentation Champions in each team to maintain quality and ownership",
-      "Measure success through onboarding time reduction and knowledge sharing survey scores"
+      "Frame the move as career progression rather than dissatisfaction with current role",
+      "Demonstrate you've researched the company and understand what makes them unique",
+      "Connect your career aspirations to specific opportunities at the target company",
+      "Show strategic thinking about your career trajectory and long-term goals"
     ];
   }
 
-  if (questionText.includes('complex technical problem') && questionText.includes('solving')) {
+  if (questionText.includes('salary expectations')) {
     return [
-      "Use systematic profiling and APM tools to identify root causes rather than treating symptoms",
-      "Implement comprehensive monitoring with memory usage tracking and automatic circuit breakers",
-      "Create test suites that simulate production data volumes to catch similar issues early",
-      "Document solutions thoroughly and establish preventive measures for future incidents"
+      "Research market rates thoroughly and present a reasonable range based on data",
+      "Express interest in total compensation package including equity and benefits",
+      "Show flexibility and willingness to negotiate while maintaining your value",
+      "Focus on mutual benefit and excitement about the opportunity beyond just compensation"
     ];
   }
 
-  if (questionText.includes('debug') && questionText.includes('critical system failure')) {
+  if (questionText.includes('questions about the company culture')) {
     return [
-      "Establish incident response protocols with war rooms and clear communication channels",
-      "Use distributed tracing tools to systematically follow request paths and identify patterns",
-      "Implement immediate fixes for restoration while designing long-term architectural solutions",
-      "Create comprehensive monitoring and alerting systems to prevent similar incidents"
+      "Ask thoughtful questions that demonstrate research and genuine interest in the company",
+      "Focus on how you can contribute rather than just what you can get from the role",
+      "Inquire about growth opportunities, collaboration styles, and innovation processes",
+      "Show interest in understanding success metrics and team dynamics"
     ];
   }
 
-  if (questionText.includes('code quality') && questionText.includes('maintainability')) {
+  if (questionText.includes('greatest strengths')) {
     return [
-      "Implement automated quality gates that block deployments when standards aren't met",
-      "Establish Code Quality Champions who provide mentoring and maintain coding standards",
-      "Apply the Scout Rule where developers improve code they encounter during regular work",
-      "Track quality metrics over time and make them visible to leadership for continued investment"
+      "Choose strengths that directly align with the role requirements and company needs",
+      "Provide specific examples with measurable outcomes to validate your claims",
+      "Connect your strengths to how you can solve problems or add value in this position",
+      "Balance technical expertise with soft skills like communication and collaboration"
     ];
   }
 
-  if (questionText.includes('performance') && (questionText.includes('optimization') || questionText.includes('scalability'))) {
+  if (questionText.includes('challenge you faced') && questionText.includes('overcame')) {
     return [
-      "Conduct comprehensive performance analysis using profiling tools before making changes",
-      "Implement multi-tier optimization: database queries, caching strategy, and microservices architecture",
-      "Use event sourcing and CQRS patterns to maintain data consistency in distributed systems",
-      "Measure results through specific metrics: response time, concurrent user capacity, and infrastructure costs"
+      "Choose a complex challenge that demonstrates problem-solving skills relevant to the role",
+      "Use a clear structure: situation, action, result with specific metrics where possible",
+      "Show systematic thinking and ability to break down complex problems into manageable parts",
+      "Emphasize lessons learned and how the experience prepared you for future challenges"
     ];
   }
 
-  if (questionText.includes('learn') && questionText.includes('new technology') && questionText.includes('quickly')) {
+  if (questionText.includes('stay current with industry trends')) {
     return [
-      "Create systematic learning plans with dedicated time blocks before daily responsibilities",
-      "Build practical proof-of-concept projects to test understanding rather than just reading documentation",
-      "Join communities and find mentors with extensive experience in the target technology",
-      "Document learning progress in team wikis to reinforce knowledge and help future team members"
+      "Demonstrate multiple learning channels: formal education, experimentation, and community engagement",
+      "Show practical application of new knowledge through projects or implementations",
+      "Balance staying informed with discerning which trends are worth investing time in",
+      "Emphasize continuous learning mindset and ability to adapt to technological changes"
     ];
   }
 
-  if (questionText.includes('database design') && questionText.includes('optimization')) {
+  if (questionText.includes('motivates you')) {
     return [
-      "Use EXPLAIN ANALYZE and database profiling tools to identify performance bottlenecks systematically",
-      "Implement proper normalization with composite and covering indexes for frequently queried columns",
-      "Design partitioning strategies for large tables and implement materialized views for complex aggregations",
-      "Add comprehensive constraints and audit logging while maintaining backward compatibility through views"
+      "Connect your motivations to the type of work and impact you'll have in this role",
+      "Show intrinsic motivation beyond just career advancement or compensation",
+      "Demonstrate passion for solving meaningful problems and creating positive impact",
+      "Balance personal fulfillment with business objectives and team success"
     ];
   }
 
-  if (questionText.includes('security') && questionText.includes('best practices')) {
+  if (questionText.includes('work under pressure') || questionText.includes('tight deadlines')) {
     return [
-      "Implement defense-in-depth architecture with multiple security layers and access controls",
-      "Use automated vulnerability scanning in CI/CD pipelines with comprehensive audit logging",
-      "Balance security with usability through SSO integration and role-based access control",
-      "Establish incident response procedures and conduct regular security training for all team members"
+      "Demonstrate systematic approach to managing competing priorities and time constraints",
+      "Show ability to maintain quality standards while meeting aggressive timelines",
+      "Emphasize communication and team coordination skills during high-pressure situations",
+      "Highlight specific project management techniques and tools that ensure successful delivery"
     ];
   }
 
-  if (questionText.includes('testing strategies') && questionText.includes('quality assurance')) {
+  if (questionText.includes('handle feedback') && questionText.includes('criticism')) {
     return [
-      "Implement multi-tier testing pyramid: unit, integration, end-to-end, and performance testing",
-      "Create synthetic data generation that replicates production scenarios while maintaining compliance",
-      "Establish automated testing in CI/CD pipelines with comprehensive monitoring of business logic",
-      "Build test data management platforms that can restore database states and replay specific scenarios"
+      "Show growth mindset and active seeking of feedback for continuous improvement",
+      "Demonstrate ability to separate personal feelings from professional development opportunities",
+      "Provide examples of how you've implemented feedback to achieve better outcomes",
+      "Emphasize your role in creating feedback culture and helping others grow as well"
     ];
   }
 
-  if (questionText.includes('cloud platforms') && questionText.includes('devops')) {
+  if (questionText.includes('know about our company') && questionText.includes('want to work here')) {
     return [
-      "Design cloud-native architecture with Infrastructure as Code for consistent, reproducible environments",
-      "Implement comprehensive monitoring with custom dashboards and automated alerting for system issues",
-      "Use gradual cutover strategies with DNS routing to manage migrations with zero downtime",
-      "Establish disaster recovery procedures with automated failover and regular recovery testing"
+      "Demonstrate thorough research about the company's mission, values, and recent achievements",
+      "Connect your skills and experience to specific ways you can contribute to their goals",
+      "Show understanding of their competitive position and industry challenges",
+      "Express genuine enthusiasm for their culture, technology, and growth trajectory"
     ];
   }
 
-  if (questionText.includes('legacy code') && (questionText.includes('refactor') || questionText.includes('systems'))) {
+  if (questionText.includes('ideal work environment') && questionText.includes('management style')) {
     return [
-      "Use strangler fig patterns to gradually replace legacy components without disrupting operations",
-      "Create comprehensive integration tests to document current behavior before making changes",
-      "Implement dual-write patterns with automated comparison tools to detect discrepancies during migration",
-      "Establish parallel validation where both old and new systems process the same data for verification"
+      "Describe preferences that align with the company's known culture and management approach",
+      "Balance need for autonomy with appreciation for collaboration and team support",
+      "Show flexibility and ability to adapt to different working styles and environments",
+      "Emphasize desire for clear communication, growth opportunities, and meaningful work"
     ];
   }
 
-  if (questionText.includes('emerging technologies') && questionText.includes('adopt')) {
+  if (questionText.includes('career goals') && questionText.includes('position help')) {
     return [
-      "Create systematic evaluation frameworks with technical feasibility and business impact criteria",
-      "Conduct proof-of-concept projects with production-like data to validate technology claims",
-      "Implement gradual rollouts starting with controlled environments and expanding based on results",
-      "Establish monitoring and feedback loops to continuously improve technology implementations"
+      "Present clear short-term and long-term career objectives that align with the role",
+      "Show how this position provides specific skills, experience, or exposure you need",
+      "Demonstrate commitment to growing with the company rather than just using it as a stepping stone",
+      "Connect your career progression to increasing value you can provide to the organization"
     ];
   }
 
-  // Hiring-Manager Success Factors (keeping existing logic)
-  if (questionText.includes('lead') && questionText.includes('limited authority')) {
+  if (questionText.includes('adapt to') && questionText.includes('significant change')) {
     return [
-      "Position yourself as a facilitator and value creator rather than a traditional manager",
-      "Build individual relationships with key stakeholders to understand their priorities",
-      "Create shared governance structures where departments have ownership within their expertise",
-      "Establish visible wins and recognition systems to maintain motivation and engagement"
+      "Choose an example that shows resilience and positive attitude toward change",
+      "Demonstrate proactive learning and skill development during transitions",
+      "Show leadership qualities by helping others adapt and succeed during change",
+      "Emphasize the positive outcomes and growth that resulted from embracing change"
     ];
   }
 
-  if (questionText.includes('difficult decision') && questionText.includes('incomplete information')) {
+  if (questionText.includes('biggest professional achievement')) {
     return [
-      "Gather input from multiple stakeholders to understand all dimensions of risk",
-      "Research comparable situations to learn from others' experiences and outcomes",
-      "Balance long-term strategic risk against short-term financial impact",
-      "Develop contingency plans to minimize negative consequences of the decision"
+      "Select an achievement that showcases skills directly relevant to the target role",
+      "Provide comprehensive context including challenges, actions taken, and measurable results",
+      "Demonstrate both individual contribution and collaborative leadership skills",
+      "Connect the achievement to broader business impact and lessons learned for future success"
     ];
   }
 
-  if (questionText.includes('prioritize') && questionText.includes('urgent')) {
-    return [
-      "Use a systematic framework like Strategic Impact Triage to evaluate competing priorities",
-      "Apply the Revenue Proximity Test to assess direct contribution to business goals",
-      "Build buffer time into your schedule for genuine emergencies and unexpected issues",
-      "Distinguish between items that feel urgent versus those that are actually time-critical"
-    ];
-  }
-
-  if (questionText.includes('process improvement')) {
-    return [
-      "Map the current state process thoroughly before designing improvements",
-      "Create standardized evaluation criteria and shared digital workspaces",
-      "Pilot new processes with a small group before company-wide rollout",
-      "Provide training and support to ensure successful adoption across teams"
-    ];
-  }
-
-  if (questionText.includes('manage') && questionText.includes('underperforming')) {
-    return [
-      "Schedule private conversations to understand root causes before taking action",
-      "Create structured 90-day improvement plans with specific, measurable milestones",
-      "Pair underperforming team members with high-performing colleagues for mentoring",
-      "Document progress and provide balanced feedback combining recognition and development areas"
-    ];
-  }
-
-  if (questionText.includes('unpopular decision')) {
-    return [
-      "Lead with data and transparent analysis to build credibility for the decision",
-      "Involve affected team members in designing solutions to increase buy-in",
-      "Provide transition support including training and temporary compensation adjustments",
-      "Focus on long-term benefits while acknowledging short-term challenges"
-    ];
-  }
-
-  if (questionText.includes('setting') && questionText.includes('goals')) {
-    return [
-      "Implement cascading goal frameworks that connect individual objectives to business priorities",
-      "Make goals specific and meaningful with clear metrics and realistic timelines",
-      "Hold regular one-on-ones for progress tracking and coaching opportunities",
-      "Celebrate wins and recalibrate objectives based on changing market conditions"
-    ];
-  }
-
-  if (questionText.includes('organizational politics')) {
-    return [
-      "Focus on building coalitions around shared interests rather than individual persuasion",
-      "Conduct private stakeholder meetings to understand underlying concerns and success metrics",
-      "Reposition proposals to address each stakeholder's core concerns and priorities",
-      "Create joint planning sessions where stakeholders feel ownership of the solution"
-    ];
-  }
-
-  if (questionText.includes('adapt') && questionText.includes('leadership style')) {
-    return [
-      "Recognize that fair doesn't mean equal - tailor your approach to individual needs",
-      "Create individual development plans that align with each person's career aspirations",
-      "Adjust communication style and feedback approach based on individual preferences",
-      "Focus on what each person needs to do their best work rather than standardized approaches"
-    ];
-  }
-
-  if (questionText.includes('prioritize') && questionText.includes('urgent')) {
-    return [
-      "Use systematic frameworks like Strategic Impact Triage to evaluate competing priorities objectively",
-      "Apply Revenue Proximity Tests to assess direct contribution to business goals within defined timeframes",
-      "Build buffer time into schedules for genuine emergencies and unexpected high-priority issues",
-      "Distinguish between items that feel urgent versus those that are actually time-critical for business success"
-    ];
-  }
-
-  if (questionText.includes('process improvement') || (questionText.includes('identified') && questionText.includes('improvement'))) {
-    return [
-      "Map current state processes thoroughly before designing improvements to understand all dependencies",
-      "Create standardized evaluation criteria and shared digital workspaces for transparency and collaboration",
-      "Pilot new processes with small groups before company-wide rollout to identify and resolve issues",
-      "Provide comprehensive training and support to ensure successful adoption across all affected teams"
-    ];
-  }
-
-  if (questionText.includes('unpopular decision') || (questionText.includes('unpopular') && questionText.includes('decision'))) {
-    return [
-      "Lead with data and transparent analysis to build credibility and support for difficult decisions",
-      "Involve affected team members in designing solutions to increase buy-in and ownership",
-      "Provide transition support including training and temporary compensation adjustments during changes",
-      "Focus on communicating long-term benefits while acknowledging and addressing short-term challenges"
-    ];
-  }
-
-  if (questionText.includes('setting') && questionText.includes('goals') && questionText.includes('team')) {
-    return [
-      "Implement cascading goal frameworks that connect individual objectives directly to business priorities",
-      "Make goals specific and meaningful with clear metrics, realistic timelines, and measurable outcomes",
-      "Hold regular one-on-ones for progress tracking, coaching, and real-time goal adjustment opportunities",
-      "Celebrate wins and recalibrate objectives based on changing market conditions and business needs"
-    ];
-  }
-
-  if (questionText.includes('organizational politics') || (questionText.includes('politics') && questionText.includes('objectives'))) {
-    return [
-      "Focus on building coalitions around shared interests rather than individual stakeholder persuasion",
-      "Conduct private stakeholder meetings to understand underlying concerns, motivations, and success metrics",
-      "Reposition proposals to address each stakeholder's core concerns and demonstrate value to their priorities",
-      "Create joint planning sessions where stakeholders feel ownership and input into the final solution"
-    ];
-  }
-
-  if (questionText.includes('adapt') && questionText.includes('leadership style') && questionText.includes('different')) {
-    return [
-      "Recognize that fair doesn't mean equal - tailor leadership approaches to individual team member needs",
-      "Create individual development plans that align with each person's career aspirations and working style",
-      "Adjust communication style and feedback approach based on individual preferences and motivations",
-      "Focus on what each person needs to do their best work rather than using standardized management approaches"
-    ];
-  }
-
-  if (questionText.includes('industry trends')) {
-    return [
-      "Monitor multiple data sources including regulatory approvals, patents, and investment patterns systematically",
-      "Analyze implications for your business model, competitive positioning, and strategic opportunities",
-      "Present market projections with detailed analysis and clear recommendations to gain leadership support",
-      "Move quickly to establish strategic partnerships and build internal expertise before competitors respond"
-    ];
-  }
-
-  if (questionText.includes('competing deadlines') && questionText.includes('resource constraints')) {
-    return [
-      "Map critical paths for all projects to identify resource overlaps, conflicts, and optimization opportunities",
-      "Negotiate with partners to stagger key milestones and create breathing room for shared resources",
-      "Use external consultants for non-critical tasks while cross-training internal team members for flexibility",
-      "Maintain transparent communication with all stakeholders about constraints, adjustments, and alternative solutions"
-    ];
-  }
-
-  if (questionText.includes('business case') && questionText.includes('new initiative')) {
-    return [
-      "Research across multiple dimensions including market impact, competitive positioning, and regulatory advantages",
-      "Quantify benefits beyond direct ROI including strategic value, efficiency gains, and risk mitigation",
-      "Address implementation risks through phased rollouts with clear success metrics and decision points",
-      "Secure preliminary commitments from key stakeholders and partners to reduce execution risk"
-    ];
-  }
-
-  if (questionText.includes('high-potential') || questionText.includes('mentoring')) {
-    return [
-      "Create personalized development plans based on individual strengths, growth areas, and career aspirations",
-      "Provide stretch assignments that build on existing strengths while developing new capabilities systematically",
-      "Facilitate exposure to senior leadership and cross-functional business perspectives through rotations and projects",
-      "Connect current role responsibilities to long-term career aspirations and provide clear development pathways"
-    ];
-  }
-
-  if (questionText.includes('turn around') && questionText.includes('failing')) {
-    return [
-      "Conduct comprehensive stakeholder interviews to understand root causes of failure and relationship issues",
-      "Propose complete resets with new frameworks focused on quick wins and relationship rebuilding",
-      "Establish new governance structures with executive sponsorship, clear accountability, and transparent metrics",
-      "Shift from complex long-term integration to series of smaller, executable projects that build momentum"
-    ];
-  }
-
-  if (questionText.includes('high performance') && questionText.includes('uncertainty')) {
-    return [
-      "Increase communication frequency and provide additional support for struggling team members during uncertainty",
-      "Adjust goals to focus on activities within team control rather than external outcomes beyond influence",
-      "Develop multiple scenarios and contingency plans for different market conditions and business environments",
-      "Establish leading indicators rather than just lagging results to measure progress and maintain team motivation"
-    ];
-  }
-
-  // Default success factors for any unmatched questions
+  // Default success factors for unmatched questions
   return [
     "Use specific examples with quantifiable outcomes and clear business impact",
     "Show systematic approach connecting situation, action, and measurable results",
