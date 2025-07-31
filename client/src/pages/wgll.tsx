@@ -387,7 +387,126 @@ function getModelAnswer(question: any, session: any): string {
 // Success factors generation based on question patterns
 function getSuccessFactors(question: any, session: any): string[] {
   const questionText = question.question.toLowerCase();
+  
+  // Technical-Specialist Success Factors
+  if (questionText.includes('integrate') && (questionText.includes('systems') || questionText.includes('apis'))) {
+    return [
+      "Map data flow requirements and authentication protocols before starting development",
+      "Implement comprehensive error handling with retry logic and exponential backoff for resilience",
+      "Create monitoring dashboards and automated testing for all integration endpoints",
+      "Design idempotent operations and transaction rollback capabilities for data consistency"
+    ];
+  }
 
+  if (questionText.includes('technical documentation') && questionText.includes('knowledge sharing')) {
+    return [
+      "Implement documentation-as-code practices where docs are reviewed alongside pull requests",
+      "Create multi-tier architecture: API docs, architectural decision records, and practical tutorials",
+      "Establish Documentation Champions in each team to maintain quality and ownership",
+      "Measure success through onboarding time reduction and knowledge sharing survey scores"
+    ];
+  }
+
+  if (questionText.includes('complex technical problem') && questionText.includes('solving')) {
+    return [
+      "Use systematic profiling and APM tools to identify root causes rather than treating symptoms",
+      "Implement comprehensive monitoring with memory usage tracking and automatic circuit breakers",
+      "Create test suites that simulate production data volumes to catch similar issues early",
+      "Document solutions thoroughly and establish preventive measures for future incidents"
+    ];
+  }
+
+  if (questionText.includes('debug') && questionText.includes('critical system failure')) {
+    return [
+      "Establish incident response protocols with war rooms and clear communication channels",
+      "Use distributed tracing tools to systematically follow request paths and identify patterns",
+      "Implement immediate fixes for restoration while designing long-term architectural solutions",
+      "Create comprehensive monitoring and alerting systems to prevent similar incidents"
+    ];
+  }
+
+  if (questionText.includes('code quality') && questionText.includes('maintainability')) {
+    return [
+      "Implement automated quality gates that block deployments when standards aren't met",
+      "Establish Code Quality Champions who provide mentoring and maintain coding standards",
+      "Apply the Scout Rule where developers improve code they encounter during regular work",
+      "Track quality metrics over time and make them visible to leadership for continued investment"
+    ];
+  }
+
+  if (questionText.includes('performance') && (questionText.includes('optimization') || questionText.includes('scalability'))) {
+    return [
+      "Conduct comprehensive performance analysis using profiling tools before making changes",
+      "Implement multi-tier optimization: database queries, caching strategy, and microservices architecture",
+      "Use event sourcing and CQRS patterns to maintain data consistency in distributed systems",
+      "Measure results through specific metrics: response time, concurrent user capacity, and infrastructure costs"
+    ];
+  }
+
+  if (questionText.includes('learn') && questionText.includes('new technology') && questionText.includes('quickly')) {
+    return [
+      "Create systematic learning plans with dedicated time blocks before daily responsibilities",
+      "Build practical proof-of-concept projects to test understanding rather than just reading documentation",
+      "Join communities and find mentors with extensive experience in the target technology",
+      "Document learning progress in team wikis to reinforce knowledge and help future team members"
+    ];
+  }
+
+  if (questionText.includes('database design') && questionText.includes('optimization')) {
+    return [
+      "Use EXPLAIN ANALYZE and database profiling tools to identify performance bottlenecks systematically",
+      "Implement proper normalization with composite and covering indexes for frequently queried columns",
+      "Design partitioning strategies for large tables and implement materialized views for complex aggregations",
+      "Add comprehensive constraints and audit logging while maintaining backward compatibility through views"
+    ];
+  }
+
+  if (questionText.includes('security') && questionText.includes('best practices')) {
+    return [
+      "Implement defense-in-depth architecture with multiple security layers and access controls",
+      "Use automated vulnerability scanning in CI/CD pipelines with comprehensive audit logging",
+      "Balance security with usability through SSO integration and role-based access control",
+      "Establish incident response procedures and conduct regular security training for all team members"
+    ];
+  }
+
+  if (questionText.includes('testing strategies') && questionText.includes('quality assurance')) {
+    return [
+      "Implement multi-tier testing pyramid: unit, integration, end-to-end, and performance testing",
+      "Create synthetic data generation that replicates production scenarios while maintaining compliance",
+      "Establish automated testing in CI/CD pipelines with comprehensive monitoring of business logic",
+      "Build test data management platforms that can restore database states and replay specific scenarios"
+    ];
+  }
+
+  if (questionText.includes('cloud platforms') && questionText.includes('devops')) {
+    return [
+      "Design cloud-native architecture with Infrastructure as Code for consistent, reproducible environments",
+      "Implement comprehensive monitoring with custom dashboards and automated alerting for system issues",
+      "Use gradual cutover strategies with DNS routing to manage migrations with zero downtime",
+      "Establish disaster recovery procedures with automated failover and regular recovery testing"
+    ];
+  }
+
+  if (questionText.includes('legacy code') && (questionText.includes('refactor') || questionText.includes('systems'))) {
+    return [
+      "Use strangler fig patterns to gradually replace legacy components without disrupting operations",
+      "Create comprehensive integration tests to document current behavior before making changes",
+      "Implement dual-write patterns with automated comparison tools to detect discrepancies during migration",
+      "Establish parallel validation where both old and new systems process the same data for verification"
+    ];
+  }
+
+  if (questionText.includes('emerging technologies') && questionText.includes('adopt')) {
+    return [
+      "Create systematic evaluation frameworks with technical feasibility and business impact criteria",
+      "Conduct proof-of-concept projects with production-like data to validate technology claims",
+      "Implement gradual rollouts starting with controlled environments and expanding based on results",
+      "Establish monitoring and feedback loops to continuously improve technology implementations"
+    ];
+  }
+
+  // Hiring-Manager Success Factors (keeping existing logic)
   if (questionText.includes('lead') && questionText.includes('limited authority')) {
     return [
       "Position yourself as a facilitator and value creator rather than a traditional manager",
@@ -469,57 +588,111 @@ function getSuccessFactors(question: any, session: any): string[] {
     ];
   }
 
+  if (questionText.includes('prioritize') && questionText.includes('urgent')) {
+    return [
+      "Use systematic frameworks like Strategic Impact Triage to evaluate competing priorities objectively",
+      "Apply Revenue Proximity Tests to assess direct contribution to business goals within defined timeframes",
+      "Build buffer time into schedules for genuine emergencies and unexpected high-priority issues",
+      "Distinguish between items that feel urgent versus those that are actually time-critical for business success"
+    ];
+  }
+
+  if (questionText.includes('process improvement') || (questionText.includes('identified') && questionText.includes('improvement'))) {
+    return [
+      "Map current state processes thoroughly before designing improvements to understand all dependencies",
+      "Create standardized evaluation criteria and shared digital workspaces for transparency and collaboration",
+      "Pilot new processes with small groups before company-wide rollout to identify and resolve issues",
+      "Provide comprehensive training and support to ensure successful adoption across all affected teams"
+    ];
+  }
+
+  if (questionText.includes('unpopular decision') || (questionText.includes('unpopular') && questionText.includes('decision'))) {
+    return [
+      "Lead with data and transparent analysis to build credibility and support for difficult decisions",
+      "Involve affected team members in designing solutions to increase buy-in and ownership",
+      "Provide transition support including training and temporary compensation adjustments during changes",
+      "Focus on communicating long-term benefits while acknowledging and addressing short-term challenges"
+    ];
+  }
+
+  if (questionText.includes('setting') && questionText.includes('goals') && questionText.includes('team')) {
+    return [
+      "Implement cascading goal frameworks that connect individual objectives directly to business priorities",
+      "Make goals specific and meaningful with clear metrics, realistic timelines, and measurable outcomes",
+      "Hold regular one-on-ones for progress tracking, coaching, and real-time goal adjustment opportunities",
+      "Celebrate wins and recalibrate objectives based on changing market conditions and business needs"
+    ];
+  }
+
+  if (questionText.includes('organizational politics') || (questionText.includes('politics') && questionText.includes('objectives'))) {
+    return [
+      "Focus on building coalitions around shared interests rather than individual stakeholder persuasion",
+      "Conduct private stakeholder meetings to understand underlying concerns, motivations, and success metrics",
+      "Reposition proposals to address each stakeholder's core concerns and demonstrate value to their priorities",
+      "Create joint planning sessions where stakeholders feel ownership and input into the final solution"
+    ];
+  }
+
+  if (questionText.includes('adapt') && questionText.includes('leadership style') && questionText.includes('different')) {
+    return [
+      "Recognize that fair doesn't mean equal - tailor leadership approaches to individual team member needs",
+      "Create individual development plans that align with each person's career aspirations and working style",
+      "Adjust communication style and feedback approach based on individual preferences and motivations",
+      "Focus on what each person needs to do their best work rather than using standardized management approaches"
+    ];
+  }
+
   if (questionText.includes('industry trends')) {
     return [
-      "Monitor multiple data sources including FDA approvals, patents, and investment patterns",
-      "Analyze implications for your business model and competitive positioning",
-      "Present market projections with detailed analysis to gain leadership support",
-      "Move quickly to establish strategic partnerships and build internal expertise"
+      "Monitor multiple data sources including regulatory approvals, patents, and investment patterns systematically",
+      "Analyze implications for your business model, competitive positioning, and strategic opportunities",
+      "Present market projections with detailed analysis and clear recommendations to gain leadership support",
+      "Move quickly to establish strategic partnerships and build internal expertise before competitors respond"
     ];
   }
 
-  if (questionText.includes('competing deadlines')) {
+  if (questionText.includes('competing deadlines') && questionText.includes('resource constraints')) {
     return [
-      "Map critical paths for all projects to identify resource overlaps and conflicts",
-      "Negotiate with partners to stagger key milestones and create breathing room",
-      "Use external consultants for non-critical tasks while cross-training internal team members",
-      "Maintain transparent communication with all stakeholders about constraints and adjustments"
+      "Map critical paths for all projects to identify resource overlaps, conflicts, and optimization opportunities",
+      "Negotiate with partners to stagger key milestones and create breathing room for shared resources",
+      "Use external consultants for non-critical tasks while cross-training internal team members for flexibility",
+      "Maintain transparent communication with all stakeholders about constraints, adjustments, and alternative solutions"
     ];
   }
 
-  if (questionText.includes('business case')) {
+  if (questionText.includes('business case') && questionText.includes('new initiative')) {
     return [
-      "Research across multiple dimensions including market impact and competitive positioning",
-      "Quantify benefits beyond direct ROI including strategic and regulatory advantages",
-      "Address risks through phased rollouts with clear success metrics at each stage",
-      "Secure preliminary commitments from key stakeholders to reduce implementation risk"
+      "Research across multiple dimensions including market impact, competitive positioning, and regulatory advantages",
+      "Quantify benefits beyond direct ROI including strategic value, efficiency gains, and risk mitigation",
+      "Address implementation risks through phased rollouts with clear success metrics and decision points",
+      "Secure preliminary commitments from key stakeholders and partners to reduce execution risk"
     ];
   }
 
   if (questionText.includes('high-potential') || questionText.includes('mentoring')) {
     return [
-      "Create personalized development plans based on individual strengths and growth areas",
-      "Provide stretch assignments that build on existing strengths while developing new capabilities",
-      "Facilitate exposure to senior leadership and cross-functional business perspectives",
-      "Connect current role responsibilities to long-term career aspirations and development needs"
+      "Create personalized development plans based on individual strengths, growth areas, and career aspirations",
+      "Provide stretch assignments that build on existing strengths while developing new capabilities systematically",
+      "Facilitate exposure to senior leadership and cross-functional business perspectives through rotations and projects",
+      "Connect current role responsibilities to long-term career aspirations and provide clear development pathways"
     ];
   }
 
   if (questionText.includes('turn around') && questionText.includes('failing')) {
     return [
-      "Conduct comprehensive stakeholder interviews to understand root causes of failure",
+      "Conduct comprehensive stakeholder interviews to understand root causes of failure and relationship issues",
       "Propose complete resets with new frameworks focused on quick wins and relationship rebuilding",
-      "Establish new governance structures with executive sponsorship and transparent metrics",
-      "Shift from complex long-term integration to series of smaller, executable projects"
+      "Establish new governance structures with executive sponsorship, clear accountability, and transparent metrics",
+      "Shift from complex long-term integration to series of smaller, executable projects that build momentum"
     ];
   }
 
-  if (questionText.includes('uncertainty') && questionText.includes('performance')) {
+  if (questionText.includes('high performance') && questionText.includes('uncertainty')) {
     return [
-      "Increase communication frequency and provide additional support for struggling team members",
-      "Adjust goals to focus on activities within team control rather than external outcomes",
-      "Develop multiple scenarios and contingency plans for different market conditions",
-      "Establish leading indicators rather than just lagging results to measure success"
+      "Increase communication frequency and provide additional support for struggling team members during uncertainty",
+      "Adjust goals to focus on activities within team control rather than external outcomes beyond influence",
+      "Develop multiple scenarios and contingency plans for different market conditions and business environments",
+      "Establish leading indicators rather than just lagging results to measure progress and maintain team motivation"
     ];
   }
 
