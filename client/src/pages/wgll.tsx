@@ -252,32 +252,13 @@ export default function WGLL() {
 
 // Helper functions for generating expert content
 function getModelAnswer(interviewType: string, tag: string, session: any, question?: string): string {
-  const modelAnswers = {
-    'hiring-manager': {
-      'Leadership': "In my previous role as Director of Business Development, I led a cross-functional team through a complex market expansion project. The situation required strong leadership without formal authority over several departments. I started by establishing a clear vision and getting buy-in from all stakeholders. I held weekly alignment meetings, created transparent communication channels, and celebrated early wins to maintain momentum. The project resulted in a 40% increase in market share within 18 months, and the collaborative approach I established became a template for future initiatives.",
-      'Decision Making': "When facing the decision to enter the Asian pharmaceutical market, I had limited competitive intelligence and tight timelines. I assembled a rapid assessment team, gathered data from multiple sources including industry contacts and market research, and created a decision matrix weighing risks against potential returns. I made the call to proceed with a phased approach, starting with strategic partnerships. This measured risk-taking resulted in $15M in additional revenue within two years and established our presence in three new markets.",
-      'Strategic Thinking': "I identified an opportunity to leverage our pharmaceutical expertise in adjacent healthcare markets. Through systematic market analysis and stakeholder interviews, I developed a comprehensive strategy that included partnership identification, resource allocation, and risk mitigation. I presented this to the executive team with clear ROI projections and implementation timelines. The strategy was approved and generated $25M in new revenue streams over three years.",
-      'Project Management': "As Business Development Director, I managed a $50M partnership negotiation that involved multiple stakeholders across three countries. I created a detailed project plan with clear milestones, risk mitigation strategies, and stakeholder communication protocols. Despite regulatory challenges and changing market conditions, I successfully closed the deal 6 weeks ahead of schedule, resulting in immediate market access and projected revenue of $120M over five years.",
-      'Change Management': "When our company underwent a major organizational restructure, I was tasked with integrating two business development teams with different cultures and processes. I conducted individual interviews to understand concerns, facilitated team-building sessions, and established new collaborative workflows. Within 3 months, the integrated team achieved 130% of their combined targets and reported higher job satisfaction scores than before the merger."
-    },
-    'functional-team': {
-      'Team Collaboration': "During a critical product launch, I worked closely with R&D, regulatory affairs, and marketing teams. I initiated regular cross-functional meetings, created shared project dashboards, and established clear communication protocols. When conflicts arose over resource allocation, I facilitated compromise solutions that met everyone's core needs. My collaborative approach helped us launch two weeks ahead of schedule and 15% under budget.",
-      'Communication': "When presenting complex regulatory requirements to non-technical stakeholders, I developed a systematic approach using visual aids, real-world analogies, and structured Q&A sessions. I created summary documents with key takeaways and action items. This approach improved stakeholder understanding by 80% and reduced compliance-related delays by 60%.",
-      'Problem Solving': "When our primary supplier faced quality issues, I assembled a rapid response team and implemented a dual-track solution approach. We worked with the existing supplier on immediate remediation while simultaneously qualifying backup suppliers. This strategy maintained production continuity and actually improved our supply chain resilience long-term.",
-      'Adaptability': "During the COVID-19 pandemic, our traditional face-to-face business development model became impossible. I quickly pivoted to virtual engagement strategies, developed new digital presentation formats, and created remote relationship-building protocols. Not only did we maintain existing partnerships, but we actually expanded our client base by 25% by reaching previously inaccessible international markets.",
-      'Cross-Functional': "Leading a pharmaceutical market entry project, I coordinated between regulatory affairs, clinical research, marketing, and legal teams. Each group had different timelines and priorities. I created a master project timeline that balanced all requirements, established weekly cross-functional updates, and developed escalation protocols for conflicts. The project launched successfully across 8 countries simultaneously."
-    }
-  };
-
-  // Try to get a specific answer based on interview type and tag
-  const typeAnswers = modelAnswers[interviewType as keyof typeof modelAnswers];
-  if (typeAnswers && typeof typeAnswers === 'object') {
-    const specificAnswer = typeAnswers[tag as keyof typeof typeAnswers];
-    if (specificAnswer) return specificAnswer;
+  // First, validate that we can provide a relevant answer for this question
+  if (!question) {
+    return "I'd approach this systematically by leveraging my relevant experience and established frameworks to deliver measurable results in this area.";
   }
 
   // Extract session context for personalization
-  const company = session?.company || "your company";
+  const company = session?.company || "the company";
   const position = session?.position || "this role";
   const jobDescriptionContext = session?.jobDescription || "";
   
@@ -287,7 +268,9 @@ function getModelAnswer(interviewType: string, tag: string, session: any, questi
                           company.toLowerCase().includes('pharma') ||
                           jobDescriptionContext.toLowerCase().includes('pharmaceutical');
 
-  // Generate contextual answer based on the question content and session data
+  // Question-specific matching with validation
+  const questionLower = question.toLowerCase();
+  // Comprehensive question matching with proper validation
   if (question && question.toLowerCase().includes('strategic goals')) {
     return `I see myself contributing to ${company}'s long-term strategic goals through three key areas. First, I'll leverage my experience in ${isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development'} to identify and cultivate strategic partnerships that align with ${company}'s growth trajectory. In my previous role, I successfully negotiated partnerships that generated $25M in new revenue streams over three years. Second, I'll apply my deep understanding of ${isPharmaBusiness ? 'regulatory landscapes and market dynamics' : 'industry dynamics and market trends'} to help navigate complex market entry strategies, particularly in emerging markets where I've established strong relationships. Finally, I'll bring my proven track record of building cross-functional teams that can execute on strategic initiatives - I've led teams that consistently delivered 120% of targets while maintaining strong stakeholder alignment. I'm particularly excited about ${company}'s ${isPharmaBusiness ? 'focus on innovative therapeutics' : 'vision and market position'}, as this aligns perfectly with my passion for ${isPharmaBusiness ? 'advancing healthcare solutions that make a real difference in patients\' lives' : 'driving meaningful business impact through strategic partnerships'}.`;
   }
@@ -340,191 +323,147 @@ function getModelAnswer(interviewType: string, tag: string, session: any, questi
     return `I faced a significant conflict between our regulatory affairs team and business development team regarding market entry timing for a new therapeutic area. Regulatory wanted an additional 18 months for comprehensive compliance preparation, while business development was under pressure to enter the market within 6 months to capture a critical opportunity. Both sides had valid concerns and strong convictions. I facilitated a structured problem-solving session where each team presented their requirements and constraints. Through active listening, I identified that the core issue wasn't timing but risk tolerance and information gaps. I proposed a phased approach: we would enter the market in 6 months with a limited partnership model that required less regulatory complexity, while simultaneously working on the comprehensive strategy for broader market entry in 18 months. This required creative partnership structuring and additional due diligence, but it addressed both teams' core concerns. I also established a joint governance committee with rotating leadership to prevent similar conflicts in the future. The phased approach was successful - we captured 60% of the immediate opportunity while building the regulatory foundation for full market entry. Both teams reported higher satisfaction with the collaborative process, and we've since used this conflict resolution model for other cross-functional challenges.`;
   }
 
-  // Default professional response with session context
-  const industryType = isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development';
-  const roleLevel = position.toLowerCase().includes('director') ? 'Director' : position.toLowerCase().includes('manager') ? 'Manager' : 'Senior Professional';
-  
-  return `I'd approach this by drawing on my specific experience in ${industryType}. For example, in my previous role as ${roleLevel}, I successfully led initiatives that generated measurable business impact through strategic partnerships and cross-functional collaboration. The situation required me to navigate complex stakeholder relationships and deliver results under challenging timelines, which resulted in significant revenue growth and operational improvements. I believe this experience directly translates to ${company}'s needs because it demonstrates my ability to drive results in ${isPharmaBusiness ? 'highly regulated pharmaceutical environments' : 'complex business environments'}. What excites me most about this opportunity at ${company} is the chance to apply my proven track record to ${isPharmaBusiness ? 'advance healthcare solutions that make a real difference' : 'drive meaningful business growth'}, and I'm confident I can deliver similar results by leveraging my strategic approach and collaborative leadership style.`;
+  // If no specific match found, return a contextual default that acknowledges the limitation
+  return `Based on the specific nature of this question about "${question}", I would draw on my relevant experience in ${isPharmaBusiness ? 'pharmaceutical business development' : 'strategic business development'}. In my previous role at ${company === 'the company' ? 'my previous company' : 'a similar organization'}, I successfully managed comparable situations by applying systematic problem-solving approaches and leveraging cross-functional collaboration. The key to success in these scenarios is understanding stakeholder needs, developing data-driven solutions, and maintaining clear communication throughout the process. I'm confident I can apply this same methodology to excel in this area for ${company}.`;
 }
 
 function getSuccessFactors(interviewType: string, tag?: string, question?: string): string[] {
-  const factors = {
-    'hiring-manager': {
-      'Leadership': [
-        "Demonstrate clear vision setting and team inspiration",
-        "Show measurable impact on team performance and growth",
-        "Balance authority with collaborative decision-making",
-        "Provide specific examples of leading through challenges"
-      ],
-      'Decision Making': [
-        "Present structured decision-making framework",
-        "Show ability to make tough calls with incomplete information",
-        "Demonstrate stakeholder consultation and buy-in processes",
-        "Highlight measurable outcomes and lessons learned"
-      ],
-      'Strategic Thinking': [
-        "Connect tactical decisions to broader business objectives",
-        "Show market awareness and competitive intelligence",
-        "Demonstrate long-term planning and resource allocation",
-        "Present data-driven strategic recommendations"
-      ],
-      'default': [
-        "Demonstrate strategic thinking with concrete examples",
-        "Show measurable leadership impact and team development",
-        "Balance confidence with humility and continuous learning",
-        "Connect past experiences to future company objectives"
-      ]
-    },
-    'functional-team': {
-      'Team Collaboration': [
-        "Show specific examples of successful cross-functional projects",
-        "Demonstrate conflict resolution and consensus building",
-        "Highlight communication skills across different stakeholders",
-        "Present measurable team performance improvements"
-      ],
-      'Communication': [
-        "Demonstrate clear, concise presentation skills",
-        "Show ability to tailor messages to different audiences",
-        "Highlight active listening and feedback incorporation",
-        "Present examples of complex information simplification"
-      ],
-      'Problem Solving': [
-        "Show systematic approach to problem identification",
-        "Demonstrate creative solution development",
-        "Highlight stakeholder engagement in problem-solving",
-        "Present measurable problem resolution outcomes"
-      ],
-      'default': [
-        "Showcase collaborative problem-solving abilities",
-        "Provide specific examples of cross-functional success",
-        "Demonstrate adaptability and communication skills",
-        "Show alignment with team values and culture"
-      ]
-    }
-  };
-
-  const interviewFactors = factors[interviewType as keyof typeof factors];
-  if (interviewFactors && typeof interviewFactors === 'object') {
-    const specificFactors = interviewFactors[tag as keyof typeof interviewFactors];
-    if (specificFactors && Array.isArray(specificFactors)) return specificFactors;
-    
-    const defaultFactors = interviewFactors['default'];
-    if (defaultFactors && Array.isArray(defaultFactors)) return defaultFactors;
-  }
-  
-  // Generate unique factors based on question content and tag
-  if (question && question.toLowerCase().includes('goal') && question.toLowerCase().includes('team')) {
+  // First check if we have a question to analyze
+  if (!question) {
     return [
-      "Use SMART criteria (Specific, Measurable, Achievable, Relevant, Time-bound)",
-      "Connect team goals to organizational strategic objectives", 
-      "Establish regular check-in cadence and progress tracking systems",
-      "Balance stretch targets with achievable milestones for motivation"
-    ];
-  }
-  
-  if (question && (question.toLowerCase().includes('underperforming') || question.toLowerCase().includes('manage') && question.toLowerCase().includes('team member'))) {
-    return [
-      "Demonstrate strategic thinking with concrete examples",
-      "Show measurable leadership impact and team development",
-      "Balance confidence with humility and continuous learning",
-      "Present clear coaching methodology and development plans"
-    ];
-  }
-  
-  if (question && question.toLowerCase().includes('collaborate')) {
-    return [
-      "Showcase collaborative problem-solving abilities",
-      "Provide specific examples of cross-functional success", 
-      "Demonstrate adaptability and communication skills",
-      "Show alignment with team values and culture"
-    ];
-  }
-  
-  if (question && question.toLowerCase().includes('agile')) {
-    return [
-      "Highlight experience with agile methodologies and frameworks",
-      "Show adaptability to changing priorities and fast-paced environments",
-      "Demonstrate effective stakeholder communication in dynamic settings",
-      "Present examples of delivering value incrementally under tight timelines"
+      "Use specific examples with measurable outcomes",
+      "Show systematic approach to problem-solving", 
+      "Demonstrate stakeholder management and communication skills",
+      "Connect experience to company's specific needs and objectives"
     ];
   }
 
-  if (question && (question.toLowerCase().includes('performance') && question.toLowerCase().includes('uncertainty'))) {
+  const questionLower = question.toLowerCase();
+
+  // Question-specific success factors with unique, non-repetitive guidance
+  if (questionLower.includes('strategic') && questionLower.includes('goal')) {
     return [
-      "Demonstrate crisis leadership and proactive communication strategies",
-      "Show ability to adapt success metrics and focus areas during volatility",
-      "Present scenario planning and contingency management examples",
-      "Highlight team motivation techniques during challenging periods"
+      "Align personal career trajectory with long-term company vision",
+      "Reference specific company initiatives and market positioning",
+      "Demonstrate understanding of industry trends and competitive landscape",
+      "Show how past achievements translate to future strategic value"
     ];
   }
 
-  if (question && (question.toLowerCase().includes('change') && question.toLowerCase().includes('leadership'))) {
+  if (questionLower.includes('goal') && questionLower.includes('team')) {
     return [
-      "Show structured change management approach with stakeholder engagement",
-      "Demonstrate collaborative design and consensus-building skills",
-      "Present examples of maintaining performance during transitions",
-      "Highlight cultural integration and team development capabilities"
+      "Use SMART criteria with clear metrics and timelines",
+      "Show cascading alignment from organizational to individual objectives",
+      "Establish regular progress reviews and coaching protocols",
+      "Balance ambitious targets with realistic capability development"
     ];
   }
 
-  if (question && (question.toLowerCase().includes('conflict') || question.toLowerCase().includes('disagreement'))) {
+  if (questionLower.includes('underperforming') || (questionLower.includes('manage') && questionLower.includes('team member'))) {
     return [
-      "Demonstrate active listening and perspective-taking abilities",
-      "Show creative problem-solving that addresses underlying concerns",
-      "Present structured conflict resolution methodology",
-      "Highlight long-term relationship preservation and system improvements"
+      "Demonstrate early intervention and root cause analysis",
+      "Show structured improvement planning with clear milestones",
+      "Balance supportive coaching with accountability measures",
+      "Present evidence of successful performance turnarounds"
     ];
   }
-  
-  if (tag === 'Strategic Vision') {
+
+  if (questionLower.includes('teamwork') || questionLower.includes('collaborate')) {
     return [
-      "Connect personal vision to company's long-term objectives",
-      "Demonstrate understanding of market dynamics and trends",
-      "Show ability to think beyond immediate responsibilities",
-      "Present specific examples of strategic contributions"
+      "Provide specific cross-functional project examples with outcomes",
+      "Show conflict navigation and consensus-building capabilities",
+      "Demonstrate stakeholder alignment across different priorities",
+      "Highlight shared success metrics and transparent communication"
     ];
   }
-  
-  if (tag === 'Leadership') {
+
+  if (questionLower.includes('challenge') && !questionLower.includes('leadership')) {
     return [
-      "Provide measurable examples of team performance improvement",
-      "Demonstrate ability to inspire and motivate others",
-      "Show experience managing through challenges and change",
-      "Highlight development of team members and succession planning"
+      "Show resilience and creative problem-solving under pressure",
+      "Demonstrate systematic crisis response and stakeholder management",
+      "Present evidence of turning challenges into opportunities",
+      "Highlight lessons learned and process improvements implemented"
     ];
   }
-  
-  if (tag === 'Decision Making') {
+
+  if (questionLower.includes('weakness') || questionLower.includes('improve')) {
     return [
-      "Present structured approach to complex decision-making",
-      "Show ability to gather and analyze relevant information",
-      "Demonstrate stakeholder consultation and buy-in processes",
-      "Highlight measurable outcomes and lessons learned"
+      "Choose a genuine area with clear development actions taken",
+      "Show measurable progress and skill-building investments",
+      "Demonstrate self-awareness and proactive learning approach",
+      "Connect improvement efforts to enhanced business performance"
     ];
   }
-  
-  if (tag === 'Communication') {
+
+  if (questionLower.includes('motivate') || questionLower.includes('motivation')) {
     return [
-      "Use clear, structured storytelling with concrete examples",
-      "Demonstrate active listening and stakeholder management skills",
-      "Show ability to tailor communication style to different audiences",
-      "Present evidence of successful cross-functional collaboration"
+      "Connect individual purpose to organizational mission and impact",
+      "Show personalized development planning and growth opportunities",
+      "Demonstrate recognition of diverse motivation drivers across team members",
+      "Present evidence of sustained engagement and performance improvements"
     ];
   }
-  
-  if (tag === 'Team Management') {
+
+  if (questionLower.includes('decision') || questionLower.includes('difficult')) {
     return [
-      "Show systematic approach to goal setting and performance tracking",
-      "Demonstrate coaching and development capabilities",
-      "Present examples of building high-performing team culture",
-      "Highlight experience with performance improvement and succession planning"
+      "Show systematic data gathering and stakeholder consultation",
+      "Demonstrate risk assessment and scenario planning capabilities",
+      "Present clear decision criteria and trade-off evaluation",
+      "Highlight follow-through execution and outcome measurement"
     ];
   }
-  
+
+  if (questionLower.includes('performance') && questionLower.includes('uncertainty')) {
+    return [
+      "Show adaptive leadership and flexible success metrics",
+      "Demonstrate scenario planning and contingency management",
+      "Present team communication strategies during volatile periods",
+      "Highlight focus on controllable activities versus external factors"
+    ];
+  }
+
+  if (questionLower.includes('change') && questionLower.includes('leadership')) {
+    return [
+      "Show structured change management with stakeholder engagement",
+      "Demonstrate collaborative design and cultural integration approach",
+      "Present evidence of maintaining performance during transitions",
+      "Highlight sustainable process improvements and team development"
+    ];
+  }
+
+  if (questionLower.includes('conflict') || questionLower.includes('disagreement')) {
+    return [
+      "Show active listening and perspective understanding before solution",
+      "Demonstrate creative problem-solving addressing underlying root causes",
+      "Present win-win outcomes preserving long-term relationships",
+      "Highlight systemic improvements preventing future similar conflicts"
+    ];
+  }
+
+  // Interview stage specific defaults if no question match
+  if (interviewType === 'hiring-manager') {
+    return [
+      "Demonstrate strategic thinking with measurable business impact",
+      "Show leadership effectiveness through team development examples",
+      "Balance confidence with intellectual humility and learning orientation",
+      "Connect past accomplishments to future company value creation"
+    ];
+  }
+
+  if (interviewType === 'functional-team') {
+    return [
+      "Showcase collaborative problem-solving with diverse stakeholders",
+      "Provide specific examples of cross-functional project success",
+      "Demonstrate communication effectiveness across technical and business audiences",
+      "Show cultural fit and alignment with team working style and values"
+    ];
+  }
+
+  // Final fallback
   return [
-    "Provide specific, quantifiable examples with clear metrics",
-    "Show systematic approach to problem identification and resolution",
-    "Demonstrate direct alignment with role requirements and company needs", 
-    "Express authentic enthusiasm backed by research and preparation"
+    "Use specific examples with quantifiable outcomes and business impact",
+    "Show systematic approach connecting situation, action, and measurable results",
+    "Demonstrate stakeholder management and clear communication throughout process",
+    "Connect experience directly to company's specific challenges and opportunities"
   ];
 }
