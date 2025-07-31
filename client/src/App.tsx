@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Practice from "@/pages/practice";
 import Review from "@/pages/review";
 import Complete from "@/pages/complete";
+import WGLL from "@/pages/wgll";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/practice/:sessionId" component={Practice} />
       <Route path="/review/:sessionId" component={Review} />
+      <Route path="/wgll/:sessionId" component={WGLL} />
       <Route path="/complete/:sessionId" component={Complete} />
       <Route component={NotFound} />
     </Switch>

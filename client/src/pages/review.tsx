@@ -1,4 +1,4 @@
-import { useParams } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/Header";
 import ProgressTracker from "@/components/ProgressTracker";
@@ -9,6 +9,7 @@ import { CheckCircle, TrendingUp, MessageSquare, BarChart } from "lucide-react";
 
 export default function Review() {
   const { sessionId } = useParams();
+  const [, setLocation] = useLocation();
 
   const { data: session } = useQuery({
     queryKey: ['/api/sessions', sessionId],
@@ -21,7 +22,7 @@ export default function Review() {
   });
 
   const { data: questions } = useQuery({
-    queryKey: ['/api/questions'],
+    queryKey: ['/api/questions', session?.interviewType],
     queryFn: async () => {
       if (!session?.interviewType) return [];
       const response = await fetch(`/api/questions?type=${session.interviewType}`);
@@ -44,9 +45,9 @@ export default function Review() {
   }
 
   // Calculate overall performance metrics
-  const totalResponses = responses.length;
-  const averageScore = responses.reduce((sum: number, r: any) => sum + (r.feedback?.score || 0), 0) / totalResponses;
-  const completionRate = (totalResponses / questions.length) * 100;
+  const totalResponses = responses?.length || 0;
+  const averageScore = totalResponses > 0 ? (responses?.reduce((sum: number, r: any) => sum + (r.feedback?.score || 0), 0) || 0) / totalResponses : 0;
+  const completionRate = questions?.length ? (totalResponses / questions.length) * 100 : 0;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -125,7 +126,11 @@ export default function Review() {
                 <p className="text-sm text-gray-600">Compare your responses with industry benchmarks</p>
               </div>
             </div>
-            <Button className="w-full" size="lg">
+            <Button 
+              className="w-full" 
+              size="lg"
+              onClick={() => setLocation(`/wgll/${sessionId}`)}
+            >
               Access WGLL Content
             </Button>
           </CardContent>
@@ -138,7 +143,7 @@ export default function Review() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {responses.map((response: any, index: number) => {
+              {responses?.map((response: any, index: number) => {
                 const question = questions.find((q: any) => q.id === response.questionId);
                 if (!question) return null;
 
