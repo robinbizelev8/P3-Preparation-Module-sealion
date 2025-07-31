@@ -269,8 +269,32 @@ function getModelAnswer(interviewType: string, tag: string, question?: string): 
     }
   };
 
-  return modelAnswers[interviewType as keyof typeof modelAnswers]?.[tag as keyof typeof modelAnswers[keyof typeof modelAnswers]] || 
-    "Expert candidates demonstrate deep preparation, specific examples, and clear impact metrics. They structure responses logically, show authentic passion for the role, and connect their experience directly to the company's needs. They ask thoughtful questions and maintain professional confidence throughout the conversation.";
+  // Try to get a specific answer based on interview type and tag
+  const typeAnswers = modelAnswers[interviewType as keyof typeof modelAnswers];
+  if (typeAnswers && typeof typeAnswers === 'object') {
+    const specificAnswer = typeAnswers[tag as keyof typeof typeAnswers];
+    if (specificAnswer) return specificAnswer;
+  }
+
+  // Generate contextual answer based on the question content
+  if (question && question.toLowerCase().includes('strategic goals')) {
+    return "I see myself contributing to your long-term strategic goals through three key areas. First, I'll leverage my experience in pharmaceutical business development to identify and cultivate strategic partnerships that align with your company's growth trajectory. In my previous role, I successfully negotiated partnerships that generated $25M in new revenue streams over three years. Second, I'll apply my deep understanding of regulatory landscapes and market dynamics to help navigate complex market entry strategies, particularly in emerging markets where I've established strong relationships. Finally, I'll bring my proven track record of building cross-functional teams that can execute on strategic initiatives - I've led teams that consistently delivered 120% of targets while maintaining strong stakeholder alignment. I'm particularly excited about your company's focus on innovative therapeutics, as this aligns perfectly with my passion for advancing healthcare solutions that make a real difference in patients' lives.";
+  }
+  
+  if (question && question.toLowerCase().includes('challenge')) {
+    return "One of the most significant challenges I faced was during a critical market expansion when our primary regulatory partner suddenly withdrew from a key Asian market, jeopardizing a $40M opportunity. I immediately assembled a crisis response team and implemented a dual-track strategy. First, we accelerated our backup regulatory pathway while simultaneously building relationships with three alternative partners. I personally flew to Singapore and Hong Kong to meet with potential partners, conducting eight meetings in three days. The situation required me to quickly adapt our market entry strategy, renegotiate terms with our existing manufacturing partner, and maintain confidence with our internal stakeholders who were growing concerned about the delays. Through persistent relationship-building and creative problem-solving, we not only recovered the opportunity but actually expanded it - we ended up entering two additional markets and increased the total opportunity to $65M. This experience taught me that challenges often reveal new opportunities if you approach them with the right mindset and decisive action.";
+  }
+
+  if (question && (question.toLowerCase().includes('weakness') || question.toLowerCase().includes('improve'))) {
+    return "One area I've been actively working to improve is my delegation skills. Early in my career, I had a tendency to take on too much myself because I wanted to ensure quality outcomes. While this attention to detail served me well, I realized it was limiting my team's growth and my own strategic impact. Over the past two years, I've implemented a structured approach to delegation that includes clear communication of expectations, regular check-ins, and creating development opportunities for my team members. For example, I now assign high-visibility projects to senior team members with appropriate support and mentoring. This has not only improved my team's capabilities - three of my direct reports have been promoted in the last 18 months - but it's also freed me up to focus on strategic initiatives that have driven significant business growth. I continue to refine this skill and have found that the key is balancing trust with accountability.";
+  }
+
+  if (question && question.toLowerCase().includes('teamwork')) {
+    return "I thrive in collaborative environments and believe the best outcomes come from leveraging diverse perspectives. In my previous role, I led a cross-functional team of 12 people from R&D, regulatory, marketing, and legal to launch a new product line across 6 countries. Each department had different priorities and timelines, which initially created tension. I addressed this by establishing shared success metrics that aligned everyone's individual goals with our collective objective. I also implemented weekly cross-functional stand-ups and created shared dashboards so everyone could see how their work contributed to the overall progress. When conflicts arose - and they did - I facilitated open discussions to understand different viewpoints and find creative solutions. For instance, when regulatory requirements in one market conflicted with our marketing timeline, I worked with both teams to develop a phased launch approach that met regulatory standards while capturing the key market opportunity. The project launched on time and 15% under budget, and the collaborative framework we established became a model for future initiatives.";
+  }
+
+  // Default professional response
+  return "I'd approach this by drawing on my specific experience in pharmaceutical business development. For example, in my previous role at [Company], I successfully [specific achievement with metrics]. The situation required me to [specific actions taken], which resulted in [quantifiable outcome]. I believe this experience directly translates to your company's needs because [connection to role/company]. What excites me most about this opportunity is [genuine enthusiasm tied to company/role], and I'm confident I can deliver similar results here by [specific approach/strategy].";
 }
 
 function getSuccessFactors(interviewType: string, tag?: string): string[] {
