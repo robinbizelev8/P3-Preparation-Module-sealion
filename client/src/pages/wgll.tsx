@@ -363,8 +363,8 @@ function getPhoneScreeningAnswer(questionText: string, company: string, position
     return `My biggest professional achievement was leading the development and deployment of a real-time system that prevented significant losses while improving user experience by 75%. This project was particularly challenging because it required building a system that could make accurate decisions in under 100 milliseconds while processing millions of transactions daily. The technical complexity involved designing a distributed architecture that could handle extreme scale, developing models that balanced accuracy with speed, and implementing robust monitoring and alerting systems. The key to success was breaking down the complex system into manageable components, establishing clear testing and validation procedures, and maintaining transparent communication with stakeholders throughout the process.`;
   }
 
-  // Default response for unmatched questions
-  return `Based on my experience as a ${position}, I would approach this situation systematically. First, I'd assess the specific requirements and constraints, gathering input from relevant stakeholders to understand all perspectives. Then I'd develop a structured plan that addresses the core objectives while managing risks and building stakeholder alignment. The key is balancing strategic thinking with tactical execution, ensuring that all decisions support ${company}'s broader objectives while delivering measurable results.`;
+  // Default response for phone screening questions
+  return `Based on my experience in ${position} roles, I would approach this systematically by first understanding the specific requirements and constraints. I'd leverage my background in building scalable systems and cross-functional collaboration to develop a solution that addresses the core objectives while managing risks. My methodology emphasizes clear communication, data-driven decision making, and iterative improvement to ensure alignment with ${company}'s goals and deliver measurable results.`;
 }
 
 // Success factors generation based on question patterns
