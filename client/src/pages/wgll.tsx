@@ -117,15 +117,13 @@ export default function WGLL() {
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
-              {Array.isArray(responses) && responses.slice(0, 3).map((response: any, index: number) => {
-                const question = questions?.find((q: any) => q.id === response.questionId);
-                if (!question) return null;
+              {Array.isArray(questions) && questions.slice(0, 5).map((question: any, index: number) => {
 
                 return (
-                  <div key={response.id} className="border rounded-lg p-6 bg-gradient-to-r from-blue-50 to-indigo-50">
+                  <div key={question.id} className="border rounded-lg p-6 bg-gradient-to-r from-blue-50 to-indigo-50">
                     <div className="mb-4">
                       <h4 className="font-semibold text-gray-900 mb-2">
-                        Example Question: {question.question}
+                        Question {index + 1}: {question.question}
                       </h4>
                       <div className="flex flex-wrap gap-2 mb-3">
                         {question.tags?.map((tag: string) => (
@@ -133,6 +131,9 @@ export default function WGLL() {
                             {tag}
                           </Badge>
                         ))}
+                        <Badge variant="outline" className="text-xs">
+                          {question.difficulty}
+                        </Badge>
                       </div>
                     </div>
                     
@@ -142,7 +143,7 @@ export default function WGLL() {
                         Expert Model Answer
                       </h5>
                       <p className="text-gray-700 leading-relaxed">
-                        {getModelAnswer(question.type, question.tags?.[0] || 'General')}
+                        {getModelAnswer(session?.interviewType || question.type, question.tags?.[0] || 'General', question.question)}
                       </p>
                     </div>
 
@@ -152,7 +153,7 @@ export default function WGLL() {
                         Key Success Factors
                       </h5>
                       <ul className="text-sm text-gray-700 space-y-1">
-                        {getSuccessFactors(question.type).map((factor, i) => (
+                        {getSuccessFactors(session?.interviewType || question.type, question.tags?.[0]).map((factor, i) => (
                           <li key={i} className="flex items-start">
                             <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
                             {factor}
@@ -250,17 +251,21 @@ export default function WGLL() {
 }
 
 // Helper functions for generating expert content
-function getModelAnswer(interviewType: string, tag: string): string {
+function getModelAnswer(interviewType: string, tag: string, question?: string): string {
   const modelAnswers = {
     'hiring-manager': {
       'Leadership': "In my previous role as Director of Business Development, I led a cross-functional team through a complex market expansion project. The situation required strong leadership without formal authority over several departments. I started by establishing a clear vision and getting buy-in from all stakeholders. I held weekly alignment meetings, created transparent communication channels, and celebrated early wins to maintain momentum. The project resulted in a 40% increase in market share within 18 months, and the collaborative approach I established became a template for future initiatives.",
       'Decision Making': "When facing the decision to enter the Asian pharmaceutical market, I had limited competitive intelligence and tight timelines. I assembled a rapid assessment team, gathered data from multiple sources including industry contacts and market research, and created a decision matrix weighing risks against potential returns. I made the call to proceed with a phased approach, starting with strategic partnerships. This measured risk-taking resulted in $15M in additional revenue within two years and established our presence in three new markets.",
-      'Strategic Thinking': "I identified an opportunity to leverage our pharmaceutical expertise in adjacent healthcare markets. Through systematic market analysis and stakeholder interviews, I developed a comprehensive strategy that included partnership identification, resource allocation, and risk mitigation. I presented this to the executive team with clear ROI projections and implementation timelines. The strategy was approved and generated $25M in new revenue streams over three years."
+      'Strategic Thinking': "I identified an opportunity to leverage our pharmaceutical expertise in adjacent healthcare markets. Through systematic market analysis and stakeholder interviews, I developed a comprehensive strategy that included partnership identification, resource allocation, and risk mitigation. I presented this to the executive team with clear ROI projections and implementation timelines. The strategy was approved and generated $25M in new revenue streams over three years.",
+      'Project Management': "As Business Development Director, I managed a $50M partnership negotiation that involved multiple stakeholders across three countries. I created a detailed project plan with clear milestones, risk mitigation strategies, and stakeholder communication protocols. Despite regulatory challenges and changing market conditions, I successfully closed the deal 6 weeks ahead of schedule, resulting in immediate market access and projected revenue of $120M over five years.",
+      'Change Management': "When our company underwent a major organizational restructure, I was tasked with integrating two business development teams with different cultures and processes. I conducted individual interviews to understand concerns, facilitated team-building sessions, and established new collaborative workflows. Within 3 months, the integrated team achieved 130% of their combined targets and reported higher job satisfaction scores than before the merger."
     },
     'functional-team': {
       'Team Collaboration': "During a critical product launch, I worked closely with R&D, regulatory affairs, and marketing teams. I initiated regular cross-functional meetings, created shared project dashboards, and established clear communication protocols. When conflicts arose over resource allocation, I facilitated compromise solutions that met everyone's core needs. My collaborative approach helped us launch two weeks ahead of schedule and 15% under budget.",
       'Communication': "When presenting complex regulatory requirements to non-technical stakeholders, I developed a systematic approach using visual aids, real-world analogies, and structured Q&A sessions. I created summary documents with key takeaways and action items. This approach improved stakeholder understanding by 80% and reduced compliance-related delays by 60%.",
-      'Problem Solving': "When our primary supplier faced quality issues, I assembled a rapid response team and implemented a dual-track solution approach. We worked with the existing supplier on immediate remediation while simultaneously qualifying backup suppliers. This strategy maintained production continuity and actually improved our supply chain resilience long-term."
+      'Problem Solving': "When our primary supplier faced quality issues, I assembled a rapid response team and implemented a dual-track solution approach. We worked with the existing supplier on immediate remediation while simultaneously qualifying backup suppliers. This strategy maintained production continuity and actually improved our supply chain resilience long-term.",
+      'Adaptability': "During the COVID-19 pandemic, our traditional face-to-face business development model became impossible. I quickly pivoted to virtual engagement strategies, developed new digital presentation formats, and created remote relationship-building protocols. Not only did we maintain existing partnerships, but we actually expanded our client base by 25% by reaching previously inaccessible international markets.",
+      'Cross-Functional': "Leading a pharmaceutical market entry project, I coordinated between regulatory affairs, clinical research, marketing, and legal teams. Each group had different timelines and priorities. I created a master project timeline that balanced all requirements, established weekly cross-functional updates, and developed escalation protocols for conflicts. The project launched successfully across 8 countries simultaneously."
     }
   };
 
@@ -268,32 +273,76 @@ function getModelAnswer(interviewType: string, tag: string): string {
     "Expert candidates demonstrate deep preparation, specific examples, and clear impact metrics. They structure responses logically, show authentic passion for the role, and connect their experience directly to the company's needs. They ask thoughtful questions and maintain professional confidence throughout the conversation.";
 }
 
-function getSuccessFactors(interviewType: string): string[] {
+function getSuccessFactors(interviewType: string, tag?: string): string[] {
   const factors = {
-    'hiring-manager': [
-      "Demonstrate strategic thinking with concrete examples",
-      "Show measurable leadership impact and team development",
-      "Balance confidence with humility and continuous learning",
-      "Connect past experiences to future company objectives"
-    ],
-    'functional-team': [
-      "Showcase collaborative problem-solving abilities",
-      "Provide specific examples of cross-functional success",
-      "Demonstrate adaptability and communication skills",
-      "Show alignment with team values and culture"
-    ],
-    'technical-specialist': [
-      "Display deep technical expertise with practical applications",
-      "Show systematic problem-solving methodology",
-      "Balance technical depth with business impact",
-      "Demonstrate continuous learning and technology awareness"
-    ]
+    'hiring-manager': {
+      'Leadership': [
+        "Demonstrate clear vision setting and team inspiration",
+        "Show measurable impact on team performance and growth",
+        "Balance authority with collaborative decision-making",
+        "Provide specific examples of leading through challenges"
+      ],
+      'Decision Making': [
+        "Present structured decision-making framework",
+        "Show ability to make tough calls with incomplete information",
+        "Demonstrate stakeholder consultation and buy-in processes",
+        "Highlight measurable outcomes and lessons learned"
+      ],
+      'Strategic Thinking': [
+        "Connect tactical decisions to broader business objectives",
+        "Show market awareness and competitive intelligence",
+        "Demonstrate long-term planning and resource allocation",
+        "Present data-driven strategic recommendations"
+      ],
+      'default': [
+        "Demonstrate strategic thinking with concrete examples",
+        "Show measurable leadership impact and team development",
+        "Balance confidence with humility and continuous learning",
+        "Connect past experiences to future company objectives"
+      ]
+    },
+    'functional-team': {
+      'Team Collaboration': [
+        "Show specific examples of successful cross-functional projects",
+        "Demonstrate conflict resolution and consensus building",
+        "Highlight communication skills across different stakeholders",
+        "Present measurable team performance improvements"
+      ],
+      'Communication': [
+        "Demonstrate clear, concise presentation skills",
+        "Show ability to tailor messages to different audiences",
+        "Highlight active listening and feedback incorporation",
+        "Present examples of complex information simplification"
+      ],
+      'Problem Solving': [
+        "Show systematic approach to problem identification",
+        "Demonstrate creative solution development",
+        "Highlight stakeholder engagement in problem-solving",
+        "Present measurable problem resolution outcomes"
+      ],
+      'default': [
+        "Showcase collaborative problem-solving abilities",
+        "Provide specific examples of cross-functional success",
+        "Demonstrate adaptability and communication skills",
+        "Show alignment with team values and culture"
+      ]
+    }
   };
 
-  return factors[interviewType as keyof typeof factors] || [
+  const interviewFactors = factors[interviewType as keyof typeof factors];
+  if (interviewFactors && typeof interviewFactors === 'object') {
+    return interviewFactors[tag as keyof typeof interviewFactors] || interviewFactors['default'] || [
+      "Provide specific, quantifiable examples",
+      "Show clear problem-solving methodology", 
+      "Demonstrate alignment with role requirements",
+      "Express genuine enthusiasm for the opportunity"
+    ];
+  }
+  
+  return [
     "Provide specific, quantifiable examples",
     "Show clear problem-solving methodology",
-    "Demonstrate alignment with role requirements",
+    "Demonstrate alignment with role requirements", 
     "Express genuine enthusiasm for the opportunity"
   ];
 }
