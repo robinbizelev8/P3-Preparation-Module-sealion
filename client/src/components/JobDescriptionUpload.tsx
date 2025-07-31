@@ -165,13 +165,13 @@ export default function JobDescriptionUpload({
 
   return (
     <Card className="w-full">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <FileText className="w-5 h-5" />
-          Job Description Upload
+      <CardHeader className="pb-3">
+        <CardTitle className="flex items-center gap-2 text-base">
+          <FileText className="w-4 h-4" />
+          Upload Job Description (Optional)
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-3">
         {/* Upload Area */}
         <div
           className={`
@@ -262,7 +262,7 @@ export default function JobDescriptionUpload({
         )}
 
         {selectedJobDescriptionId && (
-          <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+          <div className="p-2 bg-green-50 border border-green-200 rounded-lg">
             <p className="text-sm text-green-800">
               ✓ Job description selected. AI feedback will be tailored to this role.
             </p>

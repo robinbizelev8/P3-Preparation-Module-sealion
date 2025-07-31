@@ -176,6 +176,28 @@ export default function Home() {
               })}
             </div>
 
+            {/* Job Description Upload - Positioned before Start Button */}
+            <div className="space-y-4">
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h3 className="text-sm font-semibold text-blue-900 mb-2">
+                  📄 Supercharge Your Practice with Your Job Description
+                </h3>
+                <p className="text-sm text-blue-800 mb-3">
+                  Upload your job description to get <strong>personalized AI feedback</strong> tailored specifically to your target role. 
+                  Our AI will analyze the required skills and responsibilities to provide more relevant interview questions and targeted improvement suggestions.
+                </p>
+                <div className="text-xs text-blue-700">
+                  <span className="font-medium">Benefits:</span> Role-specific questions • Tailored feedback • Skills-focused coaching • Higher success rate
+                </div>
+              </div>
+              
+              <JobDescriptionUpload
+                userId="user-1"
+                selectedJobDescriptionId={selectedJobDescription?.id}
+                onJobDescriptionSelect={setSelectedJobDescription}
+              />
+            </div>
+
             <Button
               className="w-full py-3 text-lg"
               onClick={handleStartSession}
@@ -185,13 +207,6 @@ export default function Home() {
             </Button>
           </CardContent>
         </Card>
-
-        {/* Job Description Upload */}
-        <JobDescriptionUpload
-          userId="user-1"
-          selectedJobDescriptionId={selectedJobDescription?.id}
-          onJobDescriptionSelect={setSelectedJobDescription}
-        />
 
         {/* Features Preview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
