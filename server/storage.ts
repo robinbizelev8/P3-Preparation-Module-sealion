@@ -595,8 +595,247 @@ export class DatabaseStorage implements IStorage {
       }
     ];
 
-    // Stage 4: Subject-Matter Expertise Interview
+    // Stage 4: Subject-Matter Expertise Interview - Industry-Specific Technical Questions
     const subjectMatterExpertiseQuestions: InsertQuestion[] = [
+      // SOFTWARE ENGINEERING & TECHNOLOGY
+      {
+        type: 'subject-matter-expertise',
+        category: 'software-engineering',
+        industry: 'technology',
+        question: 'Describe your approach to designing a scalable system that needs to handle millions of concurrent users.',
+        tags: ['System Design', 'Scalability', 'Architecture'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A specific high-traffic system you designed or worked on',
+          task: 'The scalability requirements and constraints you faced',
+          action: 'Your architecture decisions, technologies chosen, and implementation approach',
+          result: 'System performance metrics and successful handling of scale'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'software-engineering',
+        industry: 'technology',
+        question: 'Walk me through how you would debug a production issue where users are experiencing intermittent 500 errors.',
+        tags: ['Debugging', 'Production Systems', 'Incident Response'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A real production incident with intermittent errors you handled',
+          task: 'Your role in investigating and resolving the issue quickly',
+          action: 'Your debugging methodology, tools used, and systematic approach',
+          result: 'Resolution time, root cause identified, and prevention measures implemented'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'software-engineering',
+        industry: 'technology',
+        question: 'Explain your approach to implementing CI/CD pipelines and ensuring code quality across multiple teams.',
+        tags: ['DevOps', 'CI/CD', 'Code Quality', 'Team Processes'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A multi-team environment where you implemented or improved CI/CD',
+          task: 'Your responsibility for standardising deployment processes and quality gates',
+          action: 'Tools selected, pipeline design, and quality checks implemented',
+          result: 'Improved deployment frequency, reduced bugs, and enhanced team productivity'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'software-engineering',
+        industry: 'technology',
+        question: 'Describe how you would approach migrating a monolithic application to microservices.',
+        tags: ['Microservices', 'Architecture', 'Migration Strategy'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A monolith you helped migrate or would approach migrating',
+          task: 'The business drivers and technical challenges of the migration',
+          action: 'Your step-by-step migration strategy and risk mitigation approach',
+          result: 'Successful service decomposition and improved system maintainability'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'software-engineering',
+        industry: 'technology',
+        question: 'Tell me about a time when you had to optimise database performance for a critical application.',
+        tags: ['Database Optimisation', 'Performance Tuning', 'SQL'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A performance bottleneck in a database you encountered',
+          task: 'The performance targets and business impact you needed to address',
+          action: 'Your analysis process, optimisation techniques, and implementation',
+          result: 'Specific performance improvements and business value delivered'
+        } as STARGuidance
+      },
+
+      // DATA SCIENCE & ANALYTICS
+      {
+        type: 'subject-matter-expertise',
+        category: 'data-science',
+        industry: 'technology',
+        question: 'Walk me through your process for building and validating a machine learning model for a business problem.',
+        tags: ['Machine Learning', 'Model Development', 'Validation'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A specific business problem you solved with machine learning',
+          task: 'Your responsibility for model development and deployment',
+          action: 'Your methodology, feature engineering, model selection, and validation approach',
+          result: 'Model performance, business impact, and production deployment success'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'data-science',
+        industry: 'technology',
+        question: 'Describe how you would design an A/B testing framework to measure the impact of product changes.',
+        tags: ['A/B Testing', 'Experimental Design', 'Statistical Analysis'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A product experiment you designed or would design',
+          task: 'Your role in ensuring statistically valid and actionable results',
+          action: 'Your experimental design, sample size calculation, and analysis plan',
+          result: 'Clear insights delivered and informed product decisions made'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'data-science',
+        industry: 'technology',
+        question: 'Tell me about a time when you had to handle missing or poor quality data in a critical analysis.',
+        tags: ['Data Quality', 'Data Cleaning', 'Problem Solving'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A project with significant data quality issues you faced',
+          task: 'Your responsibility to deliver insights despite data challenges',
+          action: 'Your approach to data cleaning, imputation, and validation',
+          result: 'Successful analysis completion and stakeholder confidence in results'
+        } as STARGuidance
+      },
+
+      // FINANCE & ACCOUNTING
+      {
+        type: 'subject-matter-expertise',
+        category: 'finance',
+        industry: 'finance',
+        question: 'Describe your approach to building financial models for investment decisions or business planning.',
+        tags: ['Financial Modelling', 'Investment Analysis', 'Business Planning'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A complex financial model you built for decision-making',
+          task: 'Your responsibility for accurate forecasting and risk assessment',
+          action: 'Your modelling methodology, assumptions, and sensitivity analysis',
+          result: 'Quality of investment decisions made and model accuracy over time'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'finance',
+        industry: 'finance',
+        question: 'Walk me through how you would assess and manage financial risk in a portfolio or business unit.',
+        tags: ['Risk Management', 'Portfolio Analysis', 'Financial Controls'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A situation where you identified and managed significant financial risk',
+          task: 'Your role in protecting the organisation from potential losses',
+          action: 'Your risk assessment methodology and mitigation strategies implemented',
+          result: 'Risk reduction achieved and prevented losses or improved returns'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'finance',
+        industry: 'finance',
+        question: 'Tell me about a time when you identified cost-saving opportunities or improved financial efficiency.',
+        tags: ['Cost Management', 'Financial Analysis', 'Process Improvement'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A cost structure or process you analysed for efficiency',
+          task: 'Your responsibility for identifying and quantifying savings opportunities',
+          action: 'Your analytical approach and implementation of cost-saving measures',
+          result: 'Specific savings achieved and sustained efficiency improvements'
+        } as STARGuidance
+      },
+
+      // MARKETING & DIGITAL
+      {
+        type: 'subject-matter-expertise',
+        category: 'marketing',
+        industry: 'technology',
+        question: 'Describe your approach to developing and executing a comprehensive digital marketing strategy.',
+        tags: ['Digital Marketing', 'Strategy', 'Campaign Management'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A digital marketing challenge or opportunity you addressed',
+          task: 'Your responsibility for driving measurable business results',
+          action: 'Your strategy development, channel selection, and campaign execution',
+          result: 'Specific performance metrics achieved and business impact delivered'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'marketing',
+        industry: 'retail',
+        question: 'Tell me about a time when you used customer data and analytics to improve marketing effectiveness.',
+        tags: ['Customer Analytics', 'Data-Driven Marketing', 'Segmentation'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A marketing challenge you solved using customer data and analytics',
+          task: 'Your role in turning data insights into actionable marketing improvements',
+          action: 'Your analysis methodology, segmentation approach, and campaign optimisation',
+          result: 'Improved conversion rates, customer engagement, or marketing ROI'
+        } as STARGuidance
+      },
+
+      // OPERATIONS & SUPPLY CHAIN
+      {
+        type: 'subject-matter-expertise',
+        category: 'operations',
+        industry: 'manufacturing',
+        question: 'Walk me through your approach to optimising supply chain operations and reducing costs.',
+        tags: ['Supply Chain', 'Operations Optimisation', 'Cost Reduction'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A supply chain inefficiency or cost challenge you addressed',
+          task: 'Your responsibility for improving operations while maintaining quality',
+          action: 'Your analysis methodology, process improvements, and vendor management',
+          result: 'Cost savings achieved, improved delivery times, or enhanced quality metrics'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        category: 'operations',
+        industry: 'healthcare',
+        question: 'Describe how you would design and implement quality control processes for critical operations.',
+        tags: ['Quality Control', 'Process Design', 'Compliance'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A quality challenge or regulatory requirement you needed to address',
+          task: 'Your role in ensuring consistent quality and regulatory compliance',
+          action: 'Your process design, monitoring systems, and continuous improvement approach',
+          result: 'Quality metrics achieved, compliance maintained, and process efficiency'
+        } as STARGuidance
+      },
+
+      // SALES & BUSINESS DEVELOPMENT
+      {
+        type: 'subject-matter-expertise',
+        category: 'sales',
+        industry: 'technology',
+        question: 'Tell me about your approach to managing complex B2B sales cycles with multiple stakeholders.',
+        tags: ['B2B Sales', 'Stakeholder Management', 'Sales Strategy'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A complex enterprise sale with multiple decision-makers you managed',
+          task: 'Your responsibility for navigating the complexity and closing the deal',
+          action: 'Your stakeholder mapping, value proposition development, and relationship management',
+          result: 'Successful deal closure, deal size, and replicable sales process developed'
+        } as STARGuidance
+      }
+    ];
+
+    // Replace the old generic questions with the new industry-specific ones
+    const legacySubjectMatterQuestions: InsertQuestion[] = [
       {
         type: 'subject-matter-expertise',
         question: 'Walk me through your approach to solving a complex technical problem from start to finish.',

@@ -38,6 +38,8 @@ export const questions = pgTable("questions", {
   tags: jsonb("tags").default([]), // Array of skill tags
   difficulty: text("difficulty").notNull(), // 'easy', 'medium', 'hard'
   starGuidance: jsonb("star_guidance").default({}), // STAR framework guidance
+  category: text("category"), // For subject-matter-expertise: 'software-engineering', 'data-science', 'finance', 'marketing', 'operations', 'sales', etc.
+  industry: text("industry"), // 'technology', 'finance', 'healthcare', 'retail', 'manufacturing', etc.
 });
 
 export const responses = pgTable("responses", {
@@ -73,6 +75,9 @@ export const insertSessionSchema = createInsertSchema(sessions).omit({
 
 export const insertQuestionSchema = createInsertSchema(questions).omit({
   id: true,
+}).extend({
+  category: z.string().nullable().optional(),
+  industry: z.string().nullable().optional(),
 });
 
 export const insertResponseSchema = createInsertSchema(responses).omit({
