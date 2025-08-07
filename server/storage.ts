@@ -36,7 +36,8 @@ export class DatabaseStorage implements IStorage {
   private seedingPromise: Promise<void>;
 
   constructor() {
-    this.seedingPromise = this.seedQuestions();
+    // Professional questions are now managed separately - no automatic seeding
+    this.seedingPromise = Promise.resolve();
   }
 
   private async ensureSeeded() {
