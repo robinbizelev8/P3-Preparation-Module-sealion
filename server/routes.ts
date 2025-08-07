@@ -7,7 +7,7 @@ import multer from "multer";
 import path from "path";
 import fs from "fs/promises";
 import express from "express";
-import { generateAIFeedback, generateContextualFeedback, generateJobDescriptionQuestions } from './sealion';
+import { generateInterviewFeedback, enhanceQuestionWithJobDescription } from './bedrock';
 import type { InterviewType, Question } from "@shared/schema";
 import mammoth from "mammoth";
 
@@ -67,12 +67,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
           if (session?.jobDescriptionId) {
             const jobDescription = await storage.getJobDescription(session.jobDescriptionId);
             if (jobDescription?.extractedText) {
-              // Generate JD-specific questions and merge with base questions
-              const enhancedQuestions = await generateJobDescriptionQuestions(
-                type as any,
-                jobDescription.extractedText,
-                session.position || '',
-                questions
+              // Enhance questions with job description context
+              const enhancedQuestions = await Promise.all(
+                questions.map(async (question) => {
+                  try {
+                    const enhancedText = await enhanceQuestionWithJobDescription(
+                      question.question,
+                      jobDescription.extractedText || '',
+                      session.position || '',
+                      session.company || ''
+                    );
+                    return { ...question, question: enhancedText };
+                  } catch (error) {
+                    console.log('Failed to enhance question:', error);
+                    return question; // Return original question if enhancement fails
+                  }
+                })
               );
               questions = enhancedQuestions;
             }
@@ -415,14 +425,36 @@ async function generateFeedback(
       jobDescription: jobDescriptionText
     };
 
-    if (jobDescriptionText) {
-      return await generateContextualFeedback({
-        ...feedbackRequest,
-        jobDescriptionText
-      });
-    } else {
-      return await generateAIFeedback(feedbackRequest);
-    }
+    // Use Bedrock for feedback generation
+    const feedbackJson = await generateInterviewFeedback(
+      questionText || 'Interview question',
+      responseText,
+      interviewStage,
+      position,
+      company,
+      jobDescriptionText
+    );
+    
+    // Parse the JSON response from Bedrock
+    const parsedFeedback = JSON.parse(feedbackJson);
+    
+    // Convert to our expected format
+    return {
+      overall: parsedFeedback.specificFeedback,
+      items: [
+        ...parsedFeedback.strengths.map((strength: string) => ({
+          type: 'positive' as const,
+          message: strength
+        })),
+        ...parsedFeedback.areasForImprovement.map((improvement: string) => ({
+          type: 'improvement' as const,
+          message: improvement
+        }))
+      ],
+      score: parsedFeedback.overallScore,
+      suggestions: [parsedFeedback.actionableAdvice],
+      evaluationScores: parsedFeedback.scoreBreakdown
+    };
     
   } catch (error) {
     console.error('Error generating feedback:', error);
@@ -444,7 +476,14 @@ function generateBasicFeedback(responseText: string) {
       result: false
     },
     score: 0,
-    suggestions: [] as string[]
+    suggestions: [] as string[],
+    evaluationScores: {
+      content: 3,
+      structure: 3,
+      relevance: 3,
+      impact: 3,
+      communication: 3
+    }
   };
 
   // Simple keyword analysis for STAR framework
