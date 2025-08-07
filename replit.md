@@ -33,7 +33,7 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
 
 ### Core Features
 - **Session Management**: Multi-stage interview sessions (setup → preparation → review → complete) with progress tracking and auto-save. Supports 5 distinct interview stages with specific questions and difficulty levels.
-- **Question System**: Comprehensive question bank organised by the 5 interview stages, providing 750+ high-quality questions. Stage 4 (Subject-Matter Expertise) features 50 industries with 15 questions each. Questions are personalised based on job descriptions using AI.
+- **Question System**: Comprehensive question bank organised by the 5 interview stages, providing 750+ high-quality questions. Stage 4 (Subject-Matter Expertise) features 50 industries with 15 professional questions each, totalling 750+ industry-specific technical questions. All questions are truly professional and industry-specific (no generic templates). Questions are personalised based on job descriptions using AI.
 - **Response Handling**: Supports dual input modes (text and voice recording) with auto-save. Uses STAR Method evaluation system with direct component scoring: Situation, Task, Action, Result, Overall Flow.
 - **Audio Recording**: Utilises Web Audio API for voice responses, including compression and storage.
 - **Data Flow**: Manages the flow from session creation and question retrieval to preparation, auto-saving, AI evaluation, and final review with performance analytics.
