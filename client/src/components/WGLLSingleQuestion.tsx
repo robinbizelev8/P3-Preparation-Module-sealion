@@ -139,14 +139,36 @@ export default function WGLLSingleQuestion({
                   components={{
                     h2: ({children}) => <h2 className="text-xl font-semibold text-gray-900 mt-6 mb-3">{children}</h2>,
                     h3: ({children}) => <h3 className="text-lg font-semibold text-gray-900 mt-4 mb-2">{children}</h3>,
-                    p: ({children}) => <p className="mb-4 leading-relaxed">{children}</p>,
-                    ul: ({children}) => <ul className="list-disc ml-6 mb-4 space-y-1">{children}</ul>,
-                    ol: ({children}) => <ol className="list-decimal ml-6 mb-4 space-y-1">{children}</ol>,
+                    p: ({children}) => <p className="mb-4 leading-relaxed text-base">{children}</p>,
+                    ul: ({children}) => <ul className="list-disc ml-6 mb-4 space-y-2">{children}</ul>,
+                    ol: ({children}) => <ol className="list-decimal ml-6 mb-4 space-y-2">{children}</ol>,
                     strong: ({children}) => <strong className="font-semibold text-gray-900">{children}</strong>,
-                    li: ({children}) => <li className="leading-relaxed">{children}</li>
+                    li: ({children}) => <li className="leading-relaxed text-base">{children}</li>,
+                    br: () => <br className="mb-2" />
                   }}
                 >
-                  {wgllData.modelAnswer}
+                  {(() => {
+                    // Smart text formatting for better readability
+                    let formattedText = wgllData.modelAnswer;
+                    
+                    // If it doesn't have proper markdown formatting, add intelligent breaks
+                    if (!formattedText.includes('##') && !formattedText.includes('\n\n')) {
+                      formattedText = formattedText
+                        .replace(/([.!?])\s+([A-Z][a-z])/g, '$1\n\n$2') // Break after sentences
+                        .replace(/:\s*([A-Z])/g, ':\n\n$1') // Break after colons
+                        .replace(/\.\s*([0-9]+\.)/g, '.\n\n$1') // Break before numbered lists
+                        .replace(/\s*Key\s/g, '\n\n**Key ') // Highlight key points
+                        .replace(/\s*Important\s/g, '\n\n**Important ') // Highlight important points
+                        .replace(/\s*Additionally,\s*/g, '\n\nAdditionally, ') // Break paragraphs
+                        .replace(/\s*Furthermore,\s*/g, '\n\nFurthermore, ') // Break paragraphs
+                        .replace(/\s*Moreover,\s*/g, '\n\nMoreover, ') // Break paragraphs
+                        .replace(/\s*However,\s*/g, '\n\nHowever, ') // Break paragraphs
+                        .replace(/\n\n+/g, '\n\n') // Clean up multiple breaks
+                        .replace(/\*\*/g, '**'); // Ensure bold formatting
+                    }
+                    
+                    return formattedText;
+                  })()}
                 </ReactMarkdown>
               </div>
             </CardContent>

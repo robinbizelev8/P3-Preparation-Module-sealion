@@ -615,12 +615,13 @@ Ensure the content is specific to ${industryDisplayName} and demonstrates genuin
   const aiResponse = responseBody.content[0].text;
   
   try {
-    // Clean the AI response before parsing
+    // Clean the AI response before parsing - be more careful with line breaks
     const cleanResponse = aiResponse
       .replace(/[\u0000-\u001F\u007F-\u009F]/g, "") // Remove control characters
-      .replace(/\n/g, "\\n")                       // Escape newlines
-      .replace(/\t/g, "\\t")                       // Escape tabs
-      .replace(/\r/g, "\\r");                      // Escape carriage returns
+      .replace(/\r\n/g, "\\n")                     // Convert Windows line endings
+      .replace(/\r/g, "\\n")                       // Convert Mac line endings  
+      .replace(/\n/g, "\\n")                       // Escape Unix line endings
+      .replace(/\t/g, "\\t");                      // Escape tabs
     
     const parsedResponse = JSON.parse(cleanResponse);
     return {
