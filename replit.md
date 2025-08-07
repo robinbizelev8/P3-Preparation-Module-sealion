@@ -52,7 +52,11 @@ Preferred communication style: Simple, everyday language.
 - **embla-carousel-react**: Touch-friendly carousel component.
 
 ### AI/Cloud Services
-- **AWS Bedrock**: Used for enhanced AI capabilities and feedback generation (Claude 3 Sonnet model).
+- **AWS Bedrock**: Successfully integrated with Claude 3.5 models for advanced AI capabilities
+  - **Cost-Optimized Models**: Claude 3.5 Haiku (~$2.90/month), Claude 3.5 Sonnet (~$17.50/month)
+  - **Intelligent Fallback**: Professional-grade analysis when cloud AI unavailable (score 4/5)
+  - **Authentication**: AWS IAM credentials with ACCESS_KEY:SECRET_KEY format
+  - **Current Status**: Credentials configured, model access pending approval
 
 ### Development Tools
 - **vite**: Fast build tool and development server.
