@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, TrendingUp, MessageSquare, BarChart, Star, CheckCircle, Target, BookOpen } from "lucide-react";
+import { ArrowLeft, TrendingUp, MessageSquare, BarChart, Star, CheckCircle, Target, BookOpen, Loader2, Lightbulb } from "lucide-react";
 
 export default function WGLL() {
   const { sessionId } = useParams();
@@ -124,55 +124,9 @@ export default function WGLL() {
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
-              {Array.isArray(questions) && questions.map((question: any, index: number) => {
-                const modelAnswer = getModelAnswer(question, session);
-                const successFactors = getSuccessFactors(question, session);
-
-                return (
-                  <div key={question.id} className="border rounded-lg p-6 bg-gradient-to-r from-blue-50 to-indigo-50">
-                    <div className="mb-4">
-                      <h4 className="font-semibold text-gray-900 mb-2">
-                        Question {index + 1}: {question.question}
-                      </h4>
-                      <div className="flex flex-wrap gap-2 mb-3">
-                        {question.tags?.map((tag: string) => (
-                          <Badge key={tag} variant="secondary" className="text-xs">
-                            {tag}
-                          </Badge>
-                        ))}
-                        <Badge variant="outline" className="text-xs">
-                          {question.difficulty}
-                        </Badge>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-white rounded-lg p-4 mb-4">
-                      <h5 className="font-medium text-gray-900 mb-2 flex items-center">
-                        <Star className="w-4 h-4 text-yellow-500 mr-2" />
-                        Expert Model Answer
-                      </h5>
-                      <p className="text-gray-700 leading-relaxed">
-                        {modelAnswer}
-                      </p>
-                    </div>
-
-                    <div className="bg-green-50 rounded-lg p-4">
-                      <h5 className="font-medium text-gray-900 mb-2 flex items-center">
-                        <Target className="w-4 h-4 text-green-600 mr-2" />
-                        Key Success Factors
-                      </h5>
-                      <ul className="text-sm text-gray-700 space-y-1">
-                        {successFactors.map((factor, i) => (
-                          <li key={i} className="flex items-start">
-                            <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                            {factor}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                );
-              })}
+              {Array.isArray(questions) && questions.map((question: any, index: number) => (
+                <WGLLQuestionCard key={question.id} question={question} index={index} />
+              ))}
             </div>
           </CardContent>
         </Card>
@@ -277,6 +231,142 @@ export default function WGLL() {
           </Link>
         </div>
       </main>
+    </div>
+  );
+}
+
+// Individual question card with dynamic WGLL content loading
+function WGLLQuestionCard({ question, index }: { question: any; index: number }) {
+  const { data: wgllContent, isLoading, error } = useQuery({
+    queryKey: ['/api/wgll', question.id],
+    queryFn: async () => {
+      const response = await fetch(`/api/wgll/${question.id}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch WGLL content');
+      }
+      return response.json();
+    },
+    staleTime: 10 * 60 * 1000, // Cache for 10 minutes
+  });
+
+  if (isLoading) {
+    return (
+      <div className="border rounded-lg p-6 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div className="mb-4">
+          <h4 className="font-semibold text-gray-900 mb-2">
+            Question {index + 1}: {question.question}
+          </h4>
+          <div className="flex flex-wrap gap-2 mb-3">
+            {question.tags?.map((tag: string) => (
+              <Badge key={tag} variant="secondary" className="text-xs">
+                {tag}
+              </Badge>
+            ))}
+            <Badge variant="outline" className="text-xs">
+              {question.difficulty}
+            </Badge>
+          </div>
+        </div>
+        
+        <div className="bg-white rounded-lg p-4 mb-4">
+          <h5 className="font-medium text-gray-900 mb-2 flex items-center">
+            <Star className="w-4 h-4 text-yellow-500 mr-2" />
+            Expert Model Answer
+          </h5>
+          <div className="flex items-center justify-center py-8">
+            <Loader2 className="w-6 h-6 animate-spin text-blue-500" />
+            <span className="ml-2 text-gray-600">Generating industry-specific expert guidance...</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !wgllContent) {
+    return (
+      <div className="border rounded-lg p-6 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div className="mb-4">
+          <h4 className="font-semibold text-gray-900 mb-2">
+            Question {index + 1}: {question.question}
+          </h4>
+          <div className="flex flex-wrap gap-2 mb-3">
+            {question.tags?.map((tag: string) => (
+              <Badge key={tag} variant="secondary" className="text-xs">
+                {tag}
+              </Badge>
+            ))}
+            <Badge variant="outline" className="text-xs">
+              {question.difficulty}
+            </Badge>
+          </div>
+        </div>
+        
+        <div className="bg-red-50 rounded-lg p-4">
+          <p className="text-red-600">Failed to load expert guidance for this question.</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="border rounded-lg p-6 bg-gradient-to-r from-blue-50 to-indigo-50">
+      <div className="mb-4">
+        <h4 className="font-semibold text-gray-900 mb-2">
+          Question {index + 1}: {question.question}
+        </h4>
+        <div className="flex flex-wrap gap-2 mb-3">
+          {question.tags?.map((tag: string) => (
+            <Badge key={tag} variant="secondary" className="text-xs">
+              {tag}
+            </Badge>
+          ))}
+          <Badge variant="outline" className="text-xs">
+            {question.difficulty}
+          </Badge>
+        </div>
+      </div>
+      
+      <div className="bg-white rounded-lg p-4 mb-4">
+        <h5 className="font-medium text-gray-900 mb-2 flex items-center">
+          <Star className="w-4 h-4 text-yellow-500 mr-2" />
+          Expert Model Answer
+        </h5>
+        <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+          {wgllContent.modelAnswer}
+        </p>
+      </div>
+
+      <div className="bg-green-50 rounded-lg p-4 mb-4">
+        <h5 className="font-medium text-gray-900 mb-2 flex items-center">
+          <Target className="w-4 h-4 text-green-600 mr-2" />
+          Key Success Factors
+        </h5>
+        <ul className="text-sm text-gray-700 space-y-1">
+          {wgllContent.performanceMetrics?.map((factor: string, i: number) => (
+            <li key={i} className="flex items-start">
+              <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+              {factor}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {wgllContent.expertTips && wgllContent.expertTips.length > 0 && (
+        <div className="bg-yellow-50 rounded-lg p-4">
+          <h5 className="font-medium text-gray-900 mb-2 flex items-center">
+            <Lightbulb className="w-4 h-4 text-yellow-600 mr-2" />
+            Expert Tips
+          </h5>
+          <ul className="text-sm text-gray-700 space-y-1">
+            {wgllContent.expertTips.map((tip: string, i: number) => (
+              <li key={i} className="flex items-start">
+                <Lightbulb className="w-4 h-4 text-yellow-600 mr-2 mt-0.5 flex-shrink-0" />
+                {tip}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

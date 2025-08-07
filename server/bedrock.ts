@@ -400,6 +400,159 @@ Instructions:
 
 Return only the enhanced question, no additional text or formatting.`;
 
-  const response = await generateWithBedrock(prompt);
-  return response.content.trim();
+  try {
+    const response = await generateWithBedrock(prompt);
+    return response.content.trim();
+  } catch (error) {
+    console.error('Question enhancement failed:', error);
+    return baseQuestion;
+  }
+}
+
+// Generate industry-specific expert model answers and key success factors
+export async function generateWGLLContent(question: string, industry: string, tags: string[]): Promise<{
+  modelAnswer: string;
+  keySuccessFactors: string[];
+  expertTips: string[];
+}> {
+  if (!bedrockClient) {
+    // Professional fallback when AI unavailable
+    return generateProfessionalFallbackWGLL(question, industry, tags);
+  }
+
+  try {
+    const industryDisplayName = industry.split('-').map(word => 
+      word.charAt(0).toUpperCase() + word.slice(1)
+    ).join(' ');
+
+    const tagsString = tags.join(', ');
+
+    const prompt = `You are an expert interview coach specializing in ${industryDisplayName} technical interviews. Generate a comprehensive expert model answer and guidance for this interview question.
+
+QUESTION: "${question}"
+INDUSTRY: ${industryDisplayName}
+TECHNICAL AREAS: ${tagsString}
+
+Please provide:
+
+1. EXPERT MODEL ANSWER: Write a detailed, professional response that demonstrates deep industry expertise. This should be a complete answer that showcases:
+   - Technical competency specific to ${industryDisplayName}
+   - Industry-specific terminology and concepts
+   - Practical experience and real-world application
+   - Quantifiable results and metrics where appropriate
+   - Professional communication style
+
+2. KEY SUCCESS FACTORS: List 5-7 specific factors that make an answer excellent for this ${industryDisplayName} question:
+   - Industry-specific technical knowledge points
+   - Communication techniques that resonate with ${industryDisplayName} hiring managers
+   - Specific examples or metrics that demonstrate expertise
+   - Common pitfalls to avoid in ${industryDisplayName} interviews
+
+3. EXPERT TIPS: Provide 3-5 insider tips specific to ${industryDisplayName} that would help candidates excel:
+   - Industry-specific best practices
+   - Technical terminology to use confidently
+   - Ways to demonstrate hands-on experience
+   - How to connect technical skills to business value
+
+Format your response as JSON:
+{
+  "modelAnswer": "...",
+  "keySuccessFactors": ["factor1", "factor2", ...],
+  "expertTips": ["tip1", "tip2", ...]
+}
+
+Ensure the content is specific to ${industryDisplayName} and demonstrates genuine industry expertise, not generic advice.`;
+
+    const command = new InvokeModelCommand({
+      modelId: 'anthropic.claude-3-5-haiku-20241022-v1:0',
+      contentType: 'application/json',
+      accept: 'application/json',
+      body: JSON.stringify({
+        anthropic_version: 'bedrock-2023-05-31',
+        max_tokens: 2000,
+        temperature: 0.7,
+        messages: [
+          {
+            role: 'user',
+            content: prompt
+          }
+        ]
+      })
+    });
+
+    const response = await bedrockClient.send(command);
+    const responseBody = JSON.parse(new TextDecoder().decode(response.body));
+    
+    if (!responseBody.content || !responseBody.content[0]?.text) {
+      throw new Error('Invalid response format from Bedrock');
+    }
+
+    const aiResponse = responseBody.content[0].text;
+    
+    try {
+      const parsedResponse = JSON.parse(aiResponse);
+      return {
+        modelAnswer: parsedResponse.modelAnswer || 'Expert model answer generation failed',
+        keySuccessFactors: parsedResponse.keySuccessFactors || [],
+        expertTips: parsedResponse.expertTips || []
+      };
+    } catch (parseError) {
+      console.error('Failed to parse WGLL JSON response:', parseError);
+      // Extract content manually if JSON parsing fails
+      return {
+        modelAnswer: aiResponse,
+        keySuccessFactors: [
+          `Demonstrate deep ${industryDisplayName} expertise`,
+          'Use specific industry terminology',
+          'Provide quantifiable examples',
+          'Show real-world application experience'
+        ],
+        expertTips: [
+          `Research current ${industryDisplayName} trends`,
+          'Practice technical communication',
+          'Prepare specific examples with metrics'
+        ]
+      };
+    }
+
+  } catch (error) {
+    console.error('Bedrock WGLL generation failed:', error);
+    return generateProfessionalFallbackWGLL(question, industry, tags);
+  }
+}
+
+// Professional fallback WGLL when AI isn't available
+function generateProfessionalFallbackWGLL(question: string, industry: string, tags: string[]): {
+  modelAnswer: string;
+  keySuccessFactors: string[];
+  expertTips: string[];
+} {
+  const industryDisplayName = industry.split('-').map(word => 
+    word.charAt(0).toUpperCase() + word.slice(1)
+  ).join(' ');
+
+  return {
+    modelAnswer: `As a ${industryDisplayName} professional with extensive experience, I approach this systematically. ${question.includes('implement') || question.includes('design') ? 
+      `I begin by thoroughly understanding the requirements and constraints, then design a solution that balances technical excellence with practical implementation considerations.` :
+      `I draw from my hands-on experience in ${industryDisplayName} to provide a comprehensive response that demonstrates both theoretical knowledge and practical application.`
+    } 
+    
+    In my experience, the key is to combine industry best practices with innovative approaches that deliver measurable business value. This involves careful consideration of scalability, maintainability, and alignment with organisational objectives. I ensure all solutions are thoroughly tested and documented, with clear metrics for success and ongoing optimisation strategies.`,
+    
+    keySuccessFactors: [
+      `Demonstrate deep ${industryDisplayName} technical knowledge`,
+      'Use industry-specific terminology confidently',
+      'Provide concrete examples with quantifiable results',
+      'Show understanding of current industry trends',
+      'Connect technical skills to business impact',
+      'Display systematic problem-solving approach'
+    ],
+    
+    expertTips: [
+      `Stay current with latest ${industryDisplayName} technologies and methodologies`,
+      'Practice articulating complex technical concepts clearly',
+      'Prepare specific examples that showcase your expertise',
+      'Research the company\'s technical challenges and opportunities'
+    ]
+  };
 }

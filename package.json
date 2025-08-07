@@ -11,6 +11,7 @@
     "db:push": "drizzle-kit push"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.37.0",
     "@aws-sdk/client-bedrock-runtime": "^3.857.0",
     "@aws-sdk/credential-providers": "^3.857.0",
     "@google/generative-ai": "^0.24.1",
