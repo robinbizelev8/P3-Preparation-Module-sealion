@@ -980,17 +980,26 @@ export class DatabaseStorage implements IStorage {
 
   private async seedQuestionsToDatabase(questionList: InsertQuestion[]) {
     try {
-      // Force re-seed to ensure new industry questions are added
-      console.log(`Attempting to seed ${questionList.length} questions...`);
+      // Check if we already have a full question set (more than just basic seeding)
+      const existingQuestions = await db.select().from(questions);
+      const subjectMatterCount = existingQuestions.filter(q => q.type === 'subject-matter-expertise').length;
       
-      // Clear existing questions and insert the full expanded set
-      await db.delete(questions);
-      await db.insert(questions).values(questionList);
-      console.log(`Successfully seeded ${questionList.length} questions to database`);
-      
-      // Verify seeding worked
-      const verifyQuestions = await db.select().from(questions);
-      console.log(`Database now contains ${verifyQuestions.length} total questions`);
+      // Only re-seed if we have less than 750 subject-matter-expertise questions
+      // This preserves the expanded industry question set
+      if (subjectMatterCount < 750) {
+        console.log(`Attempting to seed ${questionList.length} questions...`);
+        
+        // Only clear and re-insert if we don't have the full expanded set
+        await db.delete(questions);
+        await db.insert(questions).values(questionList);
+        console.log(`Successfully seeded ${questionList.length} questions to database`);
+        
+        // Verify seeding worked
+        const verifyQuestions = await db.select().from(questions);
+        console.log(`Database now contains ${verifyQuestions.length} total questions`);
+      } else {
+        console.log(`Database already contains ${existingQuestions.length} questions, skipping re-seed`);
+      }
       
     } catch (error) {
       console.log('Question seeding error:', error);
