@@ -595,23 +595,212 @@ export class DatabaseStorage implements IStorage {
       }
     ];
 
-    // Stage 4: Subject-Matter Expertise Interview - Industry-Specific Technical Questions
+    // Stage 4: Subject-Matter Expertise Interview - 50 Industry-Specific Technical Questions
     const subjectMatterExpertiseQuestions: InsertQuestion[] = [
-      // SOFTWARE ENGINEERING & TECHNOLOGY
+      // 1. Software Development/IT
       {
         type: 'subject-matter-expertise',
-        category: 'software-engineering',
-        industry: 'technology',
-        question: 'Describe your approach to designing a scalable system that needs to handle millions of concurrent users.',
+        industry: 'software-development-it',
+        question: 'Implement a function to find the longest palindromic substring. Walk me through your algorithm and optimize for both time and space complexity.',
+        tags: ['Data Structures', 'Algorithms', 'Optimization'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A specific coding challenge or performance optimization problem you solved',
+          task: 'The algorithmic requirements and constraints you needed to meet',
+          action: 'Your approach to problem-solving, algorithm selection, and implementation',
+          result: 'Performance improvements and code efficiency achieved'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'software-development-it',
+        question: 'How would you design a scalable architecture for a social media platform that handles millions of concurrent users?',
         tags: ['System Design', 'Scalability', 'Architecture'],
         difficulty: 'hard',
         starGuidance: {
-          situation: 'A specific high-traffic system you designed or worked on',
-          task: 'The scalability requirements and constraints you faced',
-          action: 'Your architecture decisions, technologies chosen, and implementation approach',
-          result: 'System performance metrics and successful handling of scale'
+          situation: 'A high-traffic system you designed or contributed to',
+          task: 'The scalability and performance requirements you needed to address',
+          action: 'Your architecture decisions, technology choices, and scaling strategies',
+          result: 'System performance metrics and successful user scaling'
         } as STARGuidance
       },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'software-development-it',
+        question: 'Explain how you would implement Agile methodology in a team that has been following waterfall. What challenges would you anticipate?',
+        tags: ['Agile', 'Software Development Methodologies', 'Change Management'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A team transition from waterfall to Agile you led or experienced',
+          task: 'Your role in facilitating the methodology change',
+          action: 'Specific steps taken to implement Agile practices and overcome resistance',
+          result: 'Improved team productivity and delivery outcomes'
+        } as STARGuidance
+      },
+
+      // 2. Data Science & Analytics
+      {
+        type: 'subject-matter-expertise',
+        industry: 'data-science-analytics',
+        question: 'Explain the bias-variance trade-off in machine learning. How do you handle it when building predictive models?',
+        tags: ['Machine Learning', 'Statistical Methods', 'Model Optimization'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A machine learning project where you encountered bias-variance issues',
+          task: 'Your responsibility for model accuracy and generalization',
+          action: 'Techniques used to balance bias-variance and improve model performance',
+          result: 'Model accuracy improvements and successful deployment'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'data-science-analytics',
+        question: 'How do you handle class imbalance in a dataset? Walk me through your approach using both statistical and machine learning techniques.',
+        tags: ['Data Preprocessing', 'Statistical Methods', 'Class Imbalance'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A project with severely imbalanced data you worked on',
+          task: 'Your challenge to build accurate models despite data imbalance',
+          action: 'Sampling techniques, algorithmic approaches, and evaluation methods used',
+          result: 'Improved model performance and business impact achieved'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'data-science-analytics',
+        question: 'Describe a complex data cleaning and manipulation project you worked on using Python libraries like Pandas.',
+        tags: ['Data Cleaning', 'Python', 'Pandas', 'Data Manipulation'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A messy dataset that required extensive cleaning and processing',
+          task: 'Your responsibility for preparing data for analysis',
+          action: 'Specific techniques and tools used for data cleaning and validation',
+          result: 'Clean dataset ready for analysis and insights generated'
+        } as STARGuidance
+      },
+
+      // 3. Cybersecurity
+      {
+        type: 'subject-matter-expertise',
+        industry: 'cybersecurity',
+        question: 'Explain the difference between symmetric and asymmetric encryption. When would you use each in a security architecture?',
+        tags: ['Encryption', 'Network Security', 'Security Architecture'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A security implementation where you chose encryption methods',
+          task: 'Your role in designing secure data transmission and storage',
+          action: 'Encryption strategies implemented and security measures deployed',
+          result: 'Enhanced security posture and successful protection of sensitive data'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'cybersecurity',
+        question: 'Walk me through your approach to conducting a penetration test on a web application.',
+        tags: ['Penetration Testing', 'Web Security', 'OWASP'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A penetration testing engagement you conducted',
+          task: 'Your responsibility for identifying security vulnerabilities',
+          action: 'Testing methodology, tools used, and vulnerability assessment process',
+          result: 'Security vulnerabilities identified and remediation recommendations provided'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'cybersecurity',
+        question: 'How do you assess and mitigate cybersecurity risks in an organization? Describe your risk management framework.',
+        tags: ['Risk Assessment', 'Risk Mitigation', 'Security Frameworks'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'An organization where you implemented cybersecurity risk management',
+          task: 'Your role in protecting the organization from cyber threats',
+          action: 'Risk assessment methodology and mitigation strategies implemented',
+          result: 'Reduced security incidents and improved organizational security posture'
+        } as STARGuidance
+      },
+
+      // 4. Mechanical Engineering
+      {
+        type: 'subject-matter-expertise',
+        industry: 'mechanical-engineering',
+        question: 'Explain how you would approach the thermal analysis of a heat exchanger design using thermodynamics principles.',
+        tags: ['Thermodynamics', 'Heat Transfer', 'Engineering Design'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A thermal system design challenge you worked on',
+          task: 'Your responsibility for optimizing heat transfer efficiency',
+          action: 'Thermodynamics principles applied and design calculations performed',
+          result: 'Improved thermal efficiency and successful system performance'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'mechanical-engineering',
+        question: 'Describe your experience with CAD software for mechanical design. How do you ensure design for manufacturability?',
+        tags: ['CAD', 'Design for Manufacturing', 'Engineering Design'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A complex mechanical design project you led',
+          task: 'Your role in creating manufacturable designs',
+          action: 'CAD tools used and design considerations for manufacturing',
+          result: 'Successful product development and manufacturing feasibility'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'mechanical-engineering',
+        question: 'How do you select materials for a mechanical component considering strength, weight, and cost constraints?',
+        tags: ['Material Science', 'Material Selection', 'Engineering Analysis'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A material selection challenge for a critical component',
+          task: 'Your responsibility for balancing performance and cost requirements',
+          action: 'Material analysis process and selection criteria applied',
+          result: 'Optimal material choice and successful component performance'
+        } as STARGuidance
+      },
+
+      // 5. Electrical Engineering
+      {
+        type: 'subject-matter-expertise',
+        industry: 'electrical-engineering',
+        question: 'Walk me through your approach to analyzing a complex electrical circuit with multiple power sources and loads.',
+        tags: ['Circuit Analysis', 'Electrical Theory', 'Problem Solving'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'A complex circuit analysis problem you solved',
+          task: 'Your responsibility for ensuring proper electrical design',
+          action: 'Analysis methods used and circuit optimization techniques applied',
+          result: 'Accurate circuit performance and successful electrical system design'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'electrical-engineering',
+        question: 'Explain how you would design a control system for an industrial automation application.',
+        tags: ['Control Theory', 'Industrial Automation', 'System Design'],
+        difficulty: 'hard',
+        starGuidance: {
+          situation: 'An industrial control system you designed or worked on',
+          task: 'Your role in creating automated control solutions',
+          action: 'Control theory principles applied and system architecture designed',
+          result: 'Successful automation implementation and improved process efficiency'
+        } as STARGuidance
+      },
+      {
+        type: 'subject-matter-expertise',
+        industry: 'electrical-engineering',
+        question: 'Describe your experience with MATLAB or SPICE for electrical engineering simulations.',
+        tags: ['MATLAB', 'SPICE', 'Engineering Simulation', 'Software Tools'],
+        difficulty: 'medium',
+        starGuidance: {
+          situation: 'A simulation project where you used MATLAB or SPICE',
+          task: 'Your responsibility for validating electrical designs through simulation',
+          action: 'Simulation setup, analysis methods, and validation process',
+          result: 'Design validation and successful electrical system implementation'
+        } as STARGuidance
+      }
       {
         type: 'subject-matter-expertise',
         category: 'software-engineering',
@@ -1253,9 +1442,38 @@ export class DatabaseStorage implements IStorage {
     return session;
   }
 
-  async getQuestionsByType(type: InterviewType): Promise<Question[]> {
+  async getQuestionsByType(type: InterviewType, industry?: string): Promise<Question[]> {
     await this.ensureSeeded();
+    
+    if (type === 'subject-matter-expertise' && industry) {
+      // Filter by specific industry for technical questions
+      return await db.select().from(questions)
+        .where(and(eq(questions.type, type), eq(questions.industry, industry)));
+    }
+    
     return await db.select().from(questions).where(eq(questions.type, type));
+  }
+
+  async getTechnicalIndustries(): Promise<Array<{industry: string, count: number}>> {
+    await this.ensureSeeded();
+    
+    const technicalQuestions = await db.select()
+      .from(questions)
+      .where(and(eq(questions.type, 'subject-matter-expertise'), isNotNull(questions.industry)));
+    
+    const industryCounts = new Map<string, number>();
+    
+    technicalQuestions.forEach(q => {
+      if (q.industry) {
+        const current = industryCounts.get(q.industry) || 0;
+        industryCounts.set(q.industry, current + 1);
+      }
+    });
+    
+    return Array.from(industryCounts.entries()).map(([industry, count]) => ({
+      industry,
+      count
+    }));
   }
 
   async getQuestion(id: string): Promise<Question | undefined> {
