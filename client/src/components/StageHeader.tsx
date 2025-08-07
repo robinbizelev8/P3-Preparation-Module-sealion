@@ -27,9 +27,9 @@ const stageConfig = {
     bgColor: 'bg-purple-500', 
     borderColor: 'border-purple-500'
   },
-  'technical-specialist': {
+  'subject-matter-expertise': {
     icon: Code,
-    focusTitle: 'Technical Round Focus',
+    focusTitle: 'Subject-Matter Expertise Focus',
     bgColor: 'bg-primary-blue',
     borderColor: 'border-primary-blue'
   },
@@ -43,6 +43,19 @@ const stageConfig = {
 
 export default function StageHeader({ title, subtitle, description, interviewType }: StageHeaderProps) {
   const config = stageConfig[interviewType];
+  
+  // Fallback if config not found
+  if (!config) {
+    console.warn(`No config found for interview type: ${interviewType}`);
+    return (
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+        <h3 className="text-xl font-semibold text-gray-900">{title}</h3>
+        <p className="text-sm text-gray-600">{subtitle}</p>
+        {description && <p className="text-sm text-gray-700 mt-2">{description}</p>}
+      </div>
+    );
+  }
+  
   const IconComponent = config.icon;
   
   return (
