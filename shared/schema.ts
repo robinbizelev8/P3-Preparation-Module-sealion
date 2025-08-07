@@ -117,6 +117,31 @@ export type EvaluationCriteria = {
   outcomeOrientated: number;
 };
 
+// STAR-focused evaluation alternatives
+export type STARComponentScoring = {
+  situation: number;    // 1-5: How well they set the scene with relevant context
+  task: number;         // 1-5: How clearly they explained their responsibility/objective
+  action: number;       // 1-5: How specifically they described what they did
+  result: number;       // 1-5: How well they quantified outcomes and impact
+  overall: number;      // 1-5: Overall coherence and effectiveness of the STAR story
+};
+
+export type STARQualityMetrics = {
+  contextClarity: number;      // How well situation provides necessary background
+  responsibilityOwnership: number; // How clearly they defined their role/task
+  actionSpecificity: number;   // Level of detail in actions taken
+  resultQuantification: number; // Use of numbers, metrics, concrete outcomes
+  storyCoherence: number;      // How well the story flows and connects
+};
+
+export type STARCompetencyScoring = {
+  starStructure: number;       // 1-5: Follows STAR format effectively
+  technicalDepth: number;      // 1-5: Demonstrates required technical skills
+  problemSolving: number;      // 1-5: Shows analytical and solution-oriented thinking
+  leadership: number;          // 1-5: Demonstrates leadership and influence
+  communication: number;       // 1-5: Clear, engaging storytelling
+};
+
 export type STARGuidance = {
   situation: string;
   task: string;
