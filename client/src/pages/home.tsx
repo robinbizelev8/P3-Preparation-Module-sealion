@@ -142,7 +142,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-4">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary-blue rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-lg">P³</span>
               </div>
               <h1 className="text-xl font-semibold text-gray-900">Interview Academy</h1>
@@ -152,19 +152,72 @@ export default function Home() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        {/* Hero Section */}
+        <div className="text-center mb-16 relative">
+          <div className="absolute inset-0 -z-10">
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-blue-100 via-purple-50 to-green-100 rounded-full opacity-30 blur-3xl"></div>
+          </div>
+          
+          <div className="mb-6">
+            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto">
+              <circle cx="60" cy="60" r="58" fill="url(#gradient1)" stroke="url(#gradient2)" strokeWidth="4"/>
+              <path d="M40 50L45 55L65 35M75 45L80 50L95 35" stroke="white" strokeWidth="4" fill="none"/>
+              <circle cx="45" cy="75" r="3" fill="#F59E0B"/>
+              <circle cx="55" cy="75" r="3" fill="#F59E0B"/>
+              <circle cx="65" cy="75" r="3" fill="#F59E0B"/>
+              <circle cx="75" cy="75" r="3" fill="#F59E0B"/>
+              <circle cx="85" cy="75" r="3" fill="#F59E0B"/>
+              <rect x="35" y="85" width="50" height="20" rx="10" fill="white" opacity="0.9"/>
+              <path d="M45 95H75" stroke="#3B82F6" strokeWidth="3"/>
+              <defs>
+                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#3B82F6"/>
+                  <stop offset="50%" stopColor="#8B5CF6"/>
+                  <stop offset="100%" stopColor="#10B981"/>
+                </linearGradient>
+                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#1E40AF"/>
+                  <stop offset="50%" stopColor="#7C3AED"/>
+                  <stop offset="100%" stopColor="#059669"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          
+          <h2 className="text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-green-600 bg-clip-text text-transparent mb-6">
             Master Your Interview Skills
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Practice with AI-powered feedback, STAR framework guidance, and expert insights 
-            to ace your next interview.
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Prepare with AI-powered feedback, comprehensive 5-star evaluation system, and expert insights 
+            to ace your next interview. Get personalised coaching across all 5 interview stages.
           </p>
+          
+          <div className="flex justify-center items-center space-x-8 mt-8 text-sm text-gray-500">
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+              <span>AI-Powered</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+              <span>5-Star Evaluation</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+              <span>Expert Examples</span>
+            </div>
+          </div>
         </div>
 
-        <Card className="mb-8">
-          <CardHeader>
-            <CardTitle>Setup Your Practice Session</CardTitle>
+        <Card className="mb-8 shadow-lg border-2 border-gray-100 hover:border-blue-200 transition-all duration-300">
+          <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 border-b">
+            <CardTitle className="text-2xl text-gray-800 flex items-center space-x-3">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 2L12 6L16 6L13 9L14 13L10 11L6 13L7 9L4 6L8 6L10 2Z" fill="white"/>
+                </svg>
+              </div>
+              <span>Setup Your Preparation Session</span>
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Position and Company */}
@@ -253,11 +306,11 @@ export default function Home() {
             <div className="space-y-4">
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <h3 className="text-sm font-semibold text-blue-900 mb-2">
-                  📄 Supercharge Your Practice with Your Job Description
+                  📄 Supercharge Your Preparation with Your Job Description
                 </h3>
                 <p className="text-sm text-blue-800 mb-3">
-                  Upload your job description to get <strong>personalized AI feedback</strong> tailored specifically to your target role. 
-                  Our AI will analyze the required skills and responsibilities to provide more relevant interview questions and targeted improvement suggestions.
+                  Upload your job description to get <strong>personalised AI feedback</strong> tailored specifically to your target role. 
+                  Our AI will analyse the required skills and responsibilities to provide more relevant interview questions and targeted improvement suggestions.
                 </p>
                 <div className="text-xs text-blue-700">
                   <span className="font-medium">Benefits:</span> Role-specific questions • Tailored feedback • Skills-focused coaching • Higher success rate
@@ -276,49 +329,96 @@ export default function Home() {
               onClick={handleStartSession}
               disabled={createSessionMutation.isPending || !selectedType || !position || !company}
             >
-              {createSessionMutation.isPending ? "Starting Session..." : "Start Practice Session"}
+              {createSessionMutation.isPending ? "Starting Session..." : "Start Preparation Session"}
             </Button>
           </CardContent>
         </Card>
 
         {/* Features Preview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="text-center">
-            <CardContent className="p-6">
-              <div className="w-12 h-12 bg-success-green rounded-full flex items-center justify-center mx-auto mb-4">
-                <Code className="w-6 h-6 text-white" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+          <Card className="text-center hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-blue-200 group">
+            <CardContent className="p-8">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 4L24.7 10.3L32.5 10.625L28.75 17.075L30.325 24.875L20 19.675L9.675 24.875L11.25 17.075L7.5 10.625L15.3 10.3L20 4Z" fill="#FFFFFF" opacity="0.95"/>
+                  <circle cx="30" cy="12" r="4" fill="#10B981"/>
+                  <path d="M27.5 12L29 13.5L32.5 10" stroke="#fff" strokeWidth="2" fill="none"/>
+                  <circle cx="20" cy="32" r="2" fill="#F59E0B" opacity="0.8"/>
+                  <path d="M16 28L20 32L24 28" stroke="#3B82F6" strokeWidth="2" fill="none"/>
+                </svg>
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">AI-Powered Feedback</h3>
-              <p className="text-sm text-gray-600">
-                Get instant, intelligent feedback on your responses with actionable improvement suggestions.
+              <h3 className="text-xl font-bold text-gray-900 mb-4">AI-Powered Feedback</h3>
+              <p className="text-gray-600 leading-relaxed text-base">
+                Get instant, intelligent feedback on your responses with actionable improvement suggestions powered by advanced AI technology.
               </p>
             </CardContent>
           </Card>
 
-          <Card className="text-center">
-            <CardContent className="p-6">
-              <div className="w-12 h-12 bg-warning-yellow rounded-full flex items-center justify-center mx-auto mb-4">
-                <TrendingUp className="w-6 h-6 text-white" />
+          <Card className="text-center hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-green-200 group">
+            <CardContent className="p-8">
+              <div className="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="10" width="30" height="20" rx="5" fill="#FFFFFF" opacity="0.95"/>
+                  <path d="M12 20L16 24L28 12" stroke="#16A34A" strokeWidth="3" fill="none"/>
+                  <circle cx="10" cy="34" r="2" fill="#F59E0B"/>
+                  <circle cx="16" cy="34" r="2" fill="#F59E0B"/>
+                  <circle cx="22" cy="34" r="2" fill="#F59E0B"/>
+                  <circle cx="28" cy="34" r="2" fill="#F59E0B"/>
+                  <circle cx="34" cy="34" r="2" fill="#F59E0B"/>
+                  <path d="M8 6L12 2L16 6M24 6L28 2L32 6" stroke="#10B981" strokeWidth="2" fill="none"/>
+                </svg>
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">AI Feedback</h3>
-              <p className="text-sm text-gray-600">
-                Get detailed feedback on your responses with scoring across key competencies.
+              <h3 className="text-xl font-bold text-gray-900 mb-4">5-Star Evaluation</h3>
+              <p className="text-gray-600 leading-relaxed text-base">
+                Get detailed feedback with our comprehensive 5-star rating system: Relevant, Structured, Specific, Aligned, Outcome-orientated.
               </p>
             </CardContent>
           </Card>
 
-          <Card className="text-center">
-            <CardContent className="p-6">
-              <div className="w-12 h-12 bg-purple-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                <Building className="w-6 h-6 text-white" />
+          <Card className="text-center hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-purple-200 group">
+            <CardContent className="p-8">
+              <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="5" width="24" height="30" rx="4" fill="#FFFFFF" opacity="0.95"/>
+                  <path d="M12 12H28M12 18H26M12 24H22" stroke="#9333EA" strokeWidth="2.5"/>
+                  <circle cx="30" cy="15" r="5" fill="#F59E0B"/>
+                  <path d="M27 15L29 17L33 13" stroke="#fff" strokeWidth="2" fill="none"/>
+                  <rect x="10" y="28" width="4" height="4" rx="1" fill="#8B5CF6"/>
+                  <rect x="16" y="28" width="4" height="4" rx="1" fill="#8B5CF6"/>
+                  <rect x="22" y="28" width="4" height="4" rx="1" fill="#8B5CF6"/>
+                </svg>
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Expert Examples</h3>
-              <p className="text-sm text-gray-600">
-                Access model answers and expert tips after completing your practice session.
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Expert Examples</h3>
+              <p className="text-gray-600 leading-relaxed text-base">
+                Access professional model answers and expert tips after completing your preparation session for continuous improvement.
               </p>
             </CardContent>
           </Card>
         </div>
+
+        {/* Footer Section */}
+        <footer className="mt-24 pt-12 border-t border-gray-200">
+          <div className="text-center">
+            <div className="flex justify-center items-center space-x-2 mb-4">
+              <div className="w-6 h-6 bg-blue-600 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-sm">P³</span>
+              </div>
+              <span className="text-lg font-semibold text-gray-700">Interview Academy</span>
+            </div>
+            <p className="text-sm text-gray-500 mb-6">
+              Empowering professionals with AI-driven interview preparation across all career stages
+            </p>
+            <div className="flex justify-center space-x-6 text-xs text-gray-400">
+              <span>5 Interview Stages</span>
+              <span>•</span>
+              <span>75+ Expert Questions</span>
+              <span>•</span>
+              <span>AI-Powered Feedback</span>
+              <span>•</span>
+              <span>5-Star Evaluation</span>
+            </div>
+          </div>
+        </footer>
       </main>
     </div>
   );
