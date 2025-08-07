@@ -1,16 +1,42 @@
-import { Star } from "lucide-react";
-import type { EvaluationCriteria } from "@shared/schema";
+import { Star, Info } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import type { STARComponentScoring } from "@shared/schema";
 
 interface EvaluationCriteriaProps {
-  scores: Partial<EvaluationCriteria>;
+  scores: Partial<STARComponentScoring>;
 }
 
-const criteria = [
-  { key: 'technicalDepth', label: 'Technical Depth' },
-  { key: 'problemSolving', label: 'Problem Solving' },
-  { key: 'communication', label: 'Communication' },
-  { key: 'leadershipImpact', label: 'Leadership Impact' },
-  { key: 'resultsFocused', label: 'Results Focused' },
+const starCriteria = [
+  { 
+    key: 'situation', 
+    label: 'Situation', 
+    description: 'Set proper context with relevant details without rambling',
+    guidance: 'Did you provide necessary background? Keep it concise and relevant to the story.'
+  },
+  { 
+    key: 'task', 
+    label: 'Task', 
+    description: 'Clearly explain your specific responsibility or objective',
+    guidance: 'What was your role? What objective were you trying to achieve?'
+  },
+  { 
+    key: 'action', 
+    label: 'Action', 
+    description: 'Provide specific steps taken, avoiding vague answers',
+    guidance: 'What exactly did you do? Be specific about your approach and methods.'
+  },
+  { 
+    key: 'result', 
+    label: 'Result', 
+    description: 'Quantify outcomes with numbers, metrics, and long-term impact',
+    guidance: 'What was the measurable outcome? Include specific numbers and lasting effects.'
+  },
+  { 
+    key: 'overall', 
+    label: 'Overall Flow', 
+    description: 'How well the story flows as a complete, coherent narrative',
+    guidance: 'Does your story connect logically from situation through to results?'
+  },
 ];
 
 export default function EvaluationCriteria({ scores }: EvaluationCriteriaProps) {
@@ -20,29 +46,107 @@ export default function EvaluationCriteria({ scores }: EvaluationCriteriaProps) 
         {[1, 2, 3, 4, 5].map((star) => (
           <Star
             key={star}
-            className={`w-4 h-4 ${
+            className={`w-5 h-5 ${
               star <= score
-                ? 'text-warning-yellow fill-current'
+                ? 'text-amber-400 fill-current'
                 : 'text-gray-300'
             }`}
           />
         ))}
+        <span className="ml-2 text-sm font-medium text-gray-600">
+          {score > 0 ? `${score}/5` : '—'}
+        </span>
       </div>
     );
   };
 
+  const getScoreColor = (score: number) => {
+    if (score >= 4) return 'text-green-600';
+    if (score >= 3) return 'text-yellow-600';
+    if (score >= 2) return 'text-orange-600';
+    if (score >= 1) return 'text-red-600';
+    return 'text-gray-400';
+  };
+
+  const getScoreText = (score: number) => {
+    if (score >= 4) return 'Excellent';
+    if (score >= 3) return 'Good';
+    if (score >= 2) return 'Needs Work';
+    if (score >= 1) return 'Poor';
+    return 'No Score';
+  };
+
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-8">
-      <h4 className="text-lg font-semibold text-gray-900 mb-4">Evaluation Criteria</h4>
-      
-      <div className="space-y-4">
-        {criteria.map((criterion) => (
-          <div key={criterion.key} className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">{criterion.label}</span>
-            {renderStars((scores as any)?.[criterion.key] || 0)}
+    <TooltipProvider>
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-8">
+        <div className="flex items-center space-x-2 mb-6">
+          <h4 className="text-lg font-semibold text-gray-900">STAR Method Evaluation</h4>
+          <Tooltip>
+            <TooltipTrigger>
+              <Info className="w-4 h-4 text-gray-400 hover:text-gray-600" />
+            </TooltipTrigger>
+            <TooltipContent className="max-w-xs">
+              <p>Your response is evaluated using the STAR method: Situation, Task, Action, Result, and overall narrative flow.</p>
+            </TooltipContent>
+          </Tooltip>
+        </div>
+        
+        <div className="space-y-5">
+          {starCriteria.map((criterion) => {
+            const score = (scores as any)?.[criterion.key] || 0;
+            return (
+              <div key={criterion.key} className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <span className="text-sm font-semibold text-gray-800">{criterion.label}</span>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <Info className="w-3 h-3 text-gray-400 hover:text-gray-600" />
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-sm">
+                        <div className="space-y-1">
+                          <p className="font-medium">{criterion.description}</p>
+                          <p className="text-xs text-gray-300">{criterion.guidance}</p>
+                        </div>
+                      </TooltipContent>
+                    </Tooltip>
+                  </div>
+                  {renderStars(score)}
+                </div>
+                
+                {score > 0 && (
+                  <div className="flex items-center space-x-2 ml-1">
+                    <div className={`w-2 h-2 rounded-full ${score >= 4 ? 'bg-green-500' : score >= 3 ? 'bg-yellow-500' : score >= 2 ? 'bg-orange-500' : 'bg-red-500'}`}></div>
+                    <span className={`text-xs font-medium ${getScoreColor(score)}`}>
+                      {getScoreText(score)}
+                    </span>
+                  </div>
+                )}
+                
+                {score === 0 && (
+                  <div className="text-xs text-gray-400 ml-1">
+                    Provide your response to see evaluation
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {scores && Object.values(scores).some(score => score > 0) && (
+          <div className="mt-6 pt-4 border-t border-gray-100">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-gray-700">Average Score</span>
+              <div className="flex items-center space-x-2">
+                <span className="text-lg font-bold text-gray-900">
+                  {(Object.values(scores).reduce((a, b) => a + (b || 0), 0) / Object.values(scores).filter(s => s > 0).length).toFixed(1)}
+                </span>
+                <span className="text-sm text-gray-500">/5.0</span>
+              </div>
+            </div>
           </div>
-        ))}
+        )}
       </div>
-    </div>
+    </TooltipProvider>
   );
 }

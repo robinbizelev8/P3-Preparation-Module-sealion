@@ -150,7 +150,7 @@ export async function generateInterviewFeedback(
       ? `Job Description Context: ${jobDescription.substring(0, 500)}...`
       : '';
 
-    const prompt = `As an expert interview coach, provide comprehensive feedback for this ${interviewStage} interview response.
+    const prompt = `As an expert interview coach, evaluate this ${interviewStage} interview response using the STAR methodology (Situation, Task, Action, Result).
 
 Question: "${question}"
 
@@ -165,14 +165,25 @@ Please provide detailed feedback in the following JSON format:
   "overallScore": 4,
   "strengths": ["strength1", "strength2"],
   "areasForImprovement": ["improvement1", "improvement2"],
-  "specificFeedback": "Detailed analysis of the response quality, structure, and content",
-  "actionableAdvice": "Concrete suggestions for improvement",
+  "specificFeedback": "Detailed analysis of the response quality, structure, and STAR methodology implementation",
+  "actionableAdvice": "Concrete suggestions for improvement focused on STAR structure",
   "scoreBreakdown": {
-    "relevant": 4,
-    "structured": 3,
-    "specific": 5,
-    "aligned": 4,
-    "outcomeOrientated": 4
+    "situation": 4,
+    "task": 3,
+    "action": 5,
+    "result": 4,
+    "overall": 4
+  }
+}
+
+Evaluation Criteria:
+- Situation (1-5): Did they set proper context with relevant details without rambling?
+- Task (1-5): Did they clearly explain their specific responsibility or objective?
+- Action (1-5): Did they provide specific steps taken, avoiding vague answers like "I worked hard"?
+- Result (1-5): Did they quantify outcomes with numbers, metrics, and long-term impact?
+- Overall (1-5): How well does the story flow as a complete, coherent narrative?
+
+Focus on how well the candidate follows the STAR methodology structure and provides concrete, specific examples with measurable outcomes.
   }
 }
 
@@ -342,25 +353,25 @@ function generateIntelligentFallbackFeedback(
   // Ensure score is within bounds
   overallScore = Math.max(1, Math.min(5, Math.round(overallScore)));
   
-  // Calculate 5-star criteria scores
-  const relevantScore = jobDescription && improvements.some(imp => imp.includes('role')) ? Math.max(overallScore - 1, 1) : overallScore;
-  const structuredScore = hasStructure ? Math.min(overallScore + 1, 5) : Math.max(overallScore - 1, 1);
-  const specificScore = foundSpecificityWords.length >= 3 ? Math.min(overallScore + 1, 5) : overallScore;
-  const alignedScore = overallScore; // Base alignment score
-  const outcomeOrientatedScore = lowerResponse.includes('result') || lowerResponse.includes('outcome') || lowerResponse.includes('achieved') ? Math.min(overallScore + 1, 5) : overallScore;
+  // Calculate STAR-based scores
+  const situationScore = lowerResponse.includes('situation') || lowerResponse.includes('context') || lowerResponse.includes('background') ? Math.min(overallScore + 1, 5) : Math.max(overallScore - 1, 1);
+  const taskScore = lowerResponse.includes('task') || lowerResponse.includes('responsibility') || lowerResponse.includes('role') || lowerResponse.includes('objective') ? overallScore : Math.max(overallScore - 1, 1);
+  const actionScore = foundSpecificityWords.length >= 3 ? Math.min(overallScore + 1, 5) : overallScore;
+  const resultScore = lowerResponse.includes('result') || lowerResponse.includes('outcome') || lowerResponse.includes('achieved') || lowerResponse.includes('impact') ? Math.min(overallScore + 1, 5) : Math.max(overallScore - 1, 1);
+  const overallFlowScore = hasStructure ? Math.min(overallScore + 1, 5) : overallScore;
 
   return JSON.stringify({
     overallScore,
     strengths: strengths.length > 0 ? strengths : ["Response addresses the question directly"],
-    areasForImprovement: improvements.length > 0 ? improvements : ["Consider adding more specific examples"],
+    areasForImprovement: improvements.length > 0 ? improvements : ["Consider using STAR method for better structure"],
     specificFeedback,
     actionableAdvice,
     scoreBreakdown: {
-      relevant: relevantScore,
-      structured: structuredScore,
-      specific: specificScore,
-      aligned: alignedScore,
-      outcomeOrientated: outcomeOrientatedScore
+      situation: situationScore,
+      task: taskScore,
+      action: actionScore,
+      result: resultScore,
+      overall: overallFlowScore
     }
   });
 }
