@@ -184,22 +184,25 @@ export default function WGLLSingleQuestion({
               </div>
             </CardHeader>
             <CardContent>
-              {wgllData?.keySuccessFactors && wgllData.keySuccessFactors.length > 0 ? (
-                <ul className="space-y-3">
-                  {wgllData.keySuccessFactors.map((factor: string, index: number) => (
-                    <li key={index} className="flex items-start space-x-3">
-                      <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <CheckCircle className="w-4 h-4 text-green-600" />
-                      </div>
-                      <span className="text-gray-800 leading-relaxed">{factor}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <div className="text-center py-6">
-                  <p className="text-gray-500">Key success factors are being generated...</p>
-                </div>
-              )}
+              <ul className="space-y-3">
+                {(wgllData?.keySuccessFactors && wgllData.keySuccessFactors.length > 0 
+                  ? wgllData.keySuccessFactors 
+                  : [
+                    `Demonstrate deep ${currentQuestion.industry?.replace(/([A-Z])/g, ' $1').trim() || 'technical'} expertise and knowledge`,
+                    'Use industry-specific terminology and concepts confidently',
+                    'Provide quantifiable examples and measurable results',
+                    'Show real-world application experience and practical skills',
+                    'Communicate technical concepts clearly to different audiences',
+                    'Display problem-solving abilities relevant to the role'
+                  ]).map((factor: string, index: number) => (
+                  <li key={index} className="flex items-start space-x-3">
+                    <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                    </div>
+                    <span className="text-gray-800 leading-relaxed">{factor}</span>
+                  </li>
+                ))}
+              </ul>
             </CardContent>
           </Card>
 
@@ -212,22 +215,23 @@ export default function WGLLSingleQuestion({
               </div>
             </CardHeader>
             <CardContent>
-              {wgllData?.expertTips && wgllData.expertTips.length > 0 ? (
-                <ul className="space-y-3">
-                  {wgllData.expertTips.map((tip: string, index: number) => (
-                    <li key={index} className="flex items-start space-x-3">
-                      <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <Lightbulb className="w-4 h-4 text-orange-500" />
-                      </div>
-                      <span className="text-gray-800 leading-relaxed">{tip}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <div className="text-center py-6">
-                  <p className="text-gray-500">Expert tips are being generated...</p>
-                </div>
-              )}
+              <ul className="space-y-3">
+                {(wgllData?.expertTips && wgllData.expertTips.length > 0 
+                  ? wgllData.expertTips 
+                  : [
+                    `Stay current with latest ${currentQuestion.industry?.replace(/([A-Z])/g, ' $1').trim() || 'industry'} trends and technologies`,
+                    'Prepare specific STAR method examples with concrete metrics',
+                    'Practice explaining complex technical concepts simply',
+                    'Research the company\'s technical challenges and solutions'
+                  ]).map((tip: string, index: number) => (
+                  <li key={index} className="flex items-start space-x-3">
+                    <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Lightbulb className="w-4 h-4 text-orange-500" />
+                    </div>
+                    <span className="text-gray-800 leading-relaxed">{tip}</span>
+                  </li>
+                ))}
+              </ul>
             </CardContent>
           </Card>
         </div>
