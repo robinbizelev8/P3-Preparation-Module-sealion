@@ -46,9 +46,9 @@ let bedrockClient: BedrockRuntimeClient | null = null;
 let initializationError: string | null = null;
 
 try {
-  const bedrockApiKey = process.env.BEDROCK_API_KEY;
+  const bedrockApiKey = process.env.AWS_AP_Key || process.env.BEDROCK_API_KEY;
   if (!bedrockApiKey) {
-    throw new Error('BEDROCK_API_KEY environment variable is required');
+    throw new Error('AWS_AP_Key or BEDROCK_API_KEY environment variable is required');
   }
 
   const parsedCredentials = parseBedrockCredentials(bedrockApiKey);
