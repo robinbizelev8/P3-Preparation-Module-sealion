@@ -13,9 +13,9 @@ function parseBedrockCredentials(apiKey: string) {
       const parts = apiKey.split(':');
       if (parts.length >= 2) {
         return {
-          type: 'credentials',
-          accessKeyId: parts[0],
-          secretAccessKey: parts[1]
+          type: 'credentials' as const,
+          accessKeyId: parts[0].trim(),
+          secretAccessKey: parts[1].trim()
         };
       }
     }
@@ -26,9 +26,9 @@ function parseBedrockCredentials(apiKey: string) {
       const match = decoded.match(/BedrockAPIKey-(.+):(.+)/);
       if (match) {
         return {
-          type: 'credentials',
-          accessKeyId: match[1],
-          secretAccessKey: match[2]
+          type: 'credentials' as const,
+          accessKeyId: match[1].trim(),
+          secretAccessKey: match[2].trim()
         };
       }
     } catch {
@@ -54,10 +54,12 @@ try {
   const parsedCredentials = parseBedrockCredentials(bedrockApiKey);
   
   if (parsedCredentials.type === 'bearer') {
-    // For newer Bedrock API Keys, we'd need different client setup
-    // For now, try to parse as traditional credentials
     throw new Error('Bearer token authentication not yet implemented. Please provide ACCESS_KEY:SECRET_KEY format.');
-  } else {
+  } else if (parsedCredentials.type === 'credentials') {
+    if (!parsedCredentials.accessKeyId || !parsedCredentials.secretAccessKey) {
+      throw new Error('Invalid credentials: missing accessKeyId or secretAccessKey');
+    }
+    
     bedrockClient = new BedrockRuntimeClient({
       region: 'us-east-1',
       credentials: {
@@ -83,7 +85,7 @@ export interface BedrockResponse {
 
 export async function generateWithBedrock(
   prompt: string,
-  modelId: string = 'anthropic.claude-3-sonnet-20240229-v1:0'
+  modelId: string = 'anthropic.claude-3-5-haiku-20241022-v1:0'
 ): Promise<BedrockResponse> {
   if (!bedrockClient) {
     throw new Error(initializationError || 'Bedrock client not initialized');
