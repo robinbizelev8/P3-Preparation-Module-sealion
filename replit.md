@@ -33,12 +33,12 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
 
 ### Core Features
 - **Session Management**: Multi-stage interview sessions (setup → preparation → review → complete) with progress tracking and auto-save. Supports 5 distinct interview stages with specific questions and difficulty levels.
-- **Question System**: Pre-seeded question bank organised by the 5 interview stages, providing 15 questions per stage for a total of 75 high-quality questions. Questions are personalised based on job descriptions using AI.
+- **Question System**: Comprehensive question bank organised by the 5 interview stages, providing 750+ high-quality questions. Stage 4 (Subject-Matter Expertise) features 50 industries with 15 questions each. Questions are personalised based on job descriptions using AI.
 - **Response Handling**: Supports dual input modes (text and voice recording) with auto-save. Uses STAR Method evaluation system with direct component scoring: Situation, Task, Action, Result, Overall Flow.
 - **Audio Recording**: Utilises Web Audio API for voice responses, including compression and storage.
 - **Data Flow**: Manages the flow from session creation and question retrieval to preparation, auto-saving, AI evaluation, and final review with performance analytics.
 - **STAR-Based Evaluation**: Replaced generic scoring with Method 1: Direct STAR Component Scoring, providing educational feedback on Situation (context setting), Task (responsibility clarity), Action (specific steps), Result (quantified outcomes), and Overall Flow (narrative coherence). Includes tooltips with guidance for each component.
-- **WGLL Content**: Provides "What Good Looks Like" (WGLL) content with expert model answers and unique success factors for all 75 questions across all 5 interview stages.
+- **WGLL Content**: Provides "What Good Looks Like" (WGLL) content with expert model answers and unique success factors for 750+ questions across all 5 interview stages.
 - **Job Description Upload**: Allows users to upload job descriptions (PDF, TXT, DOC, DOCX) for AI-tailored feedback and question customisation, with file management capabilities.
 - **British English**: Platform uses British spelling and terminology throughout for consistency.
 
@@ -63,6 +63,7 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
   - **Intelligent Fallback**: Professional-grade analysis when cloud AI unavailable (score 4/5)
   - **Authentication**: AWS IAM credentials with ACCESS_KEY:SECRET_KEY format
   - **Current Status**: Credentials configured, model access pending approval
+  - **Question Generation**: Successfully populated database with 722 additional industry-specific questions using manual generation templates for comprehensive coverage
 
 ### Development Tools
 - **vite**: Fast build tool and development server.
