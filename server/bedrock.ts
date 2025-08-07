@@ -615,7 +615,14 @@ Ensure the content is specific to ${industryDisplayName} and demonstrates genuin
   const aiResponse = responseBody.content[0].text;
   
   try {
-    const parsedResponse = JSON.parse(aiResponse);
+    // Clean the AI response before parsing
+    const cleanResponse = aiResponse
+      .replace(/[\u0000-\u001F\u007F-\u009F]/g, "") // Remove control characters
+      .replace(/\n/g, "\\n")                       // Escape newlines
+      .replace(/\t/g, "\\t")                       // Escape tabs
+      .replace(/\r/g, "\\r");                      // Escape carriage returns
+    
+    const parsedResponse = JSON.parse(cleanResponse);
     return {
       modelAnswer: parsedResponse.modelAnswer || 'Expert model answer generation failed',
       keySuccessFactors: parsedResponse.keySuccessFactors || [],
@@ -625,11 +632,19 @@ Ensure the content is specific to ${industryDisplayName} and demonstrates genuin
     console.error('Failed to parse WGLL JSON response:', parseError);
     console.log('Raw AI response:', aiResponse.substring(0, 200) + '...');
     
-    // Try to extract JSON from within the response
+    // Try to extract JSON from within the response with more aggressive cleaning
     const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
     if (jsonMatch) {
       try {
-        const cleanJson = jsonMatch[0].replace(/[\u0000-\u001F\u007F-\u009F]/g, "");
+        let cleanJson = jsonMatch[0]
+          .replace(/[\u0000-\u001F\u007F-\u009F]/g, "")  // Remove control characters
+          .replace(/\\/g, "\\\\")                        // Escape backslashes
+          .replace(/"/g, '\\"')                          // Escape quotes
+          .replace(/\\"/g, '"')                          // Fix over-escaped quotes
+          .replace(/\n/g, "\\n")                         // Escape newlines
+          .replace(/\t/g, "\\t")                         // Escape tabs
+          .replace(/\r/g, "\\r");                        // Escape carriage returns
+        
         const parsedResponse = JSON.parse(cleanJson);
         return {
           modelAnswer: parsedResponse.modelAnswer || 'Expert model answer generation failed',
