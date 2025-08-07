@@ -21,10 +21,17 @@ export default function WGLL() {
   });
 
   const { data: questions } = useQuery({
-    queryKey: ['/api/questions', (session as any)?.interviewType],
+    queryKey: ['/api/questions', (session as any)?.interviewType, (session as any)?.industry],
     queryFn: async () => {
       if (!(session as any)?.interviewType) return [];
-      const response = await fetch(`/api/questions?type=${(session as any).interviewType}`);
+      
+      // For subject-matter-expertise interviews, include industry filter
+      let url = `/api/questions?type=${(session as any).interviewType}`;
+      if ((session as any)?.interviewType === 'subject-matter-expertise' && (session as any)?.industry) {
+        url += `&industry=${(session as any).industry}`;
+      }
+      
+      const response = await fetch(url);
       return response.json();
     },
     enabled: !!(session as any)?.interviewType,
@@ -274,12 +281,22 @@ export default function WGLL() {
   );
 }
 
-// Clean model answer generation based on exact question matching and interview stage
+// Clean model answer generation using database WGLL content
 function getModelAnswer(question: any, session: any): string {
+  // First try to use WGLL content from database if available
+  if (question.wgll_content?.model_answer) {
+    return question.wgll_content.model_answer;
+  }
+
   const company = session?.company || "the company";
   const position = session?.position || "this role";
   const questionText = question.question.toLowerCase();
   const interviewType = session?.interviewType || "";
+
+  // For subject-matter-expertise (Stage 4) with industry-specific questions
+  if (interviewType === 'subject-matter-expertise' && session?.industry) {
+    return getIndustrySpecificAnswer(questionText, session.industry, company, position);
+  }
 
   // Stage-specific answers based on interview type
   if (interviewType === 'phone-screening') {
@@ -364,8 +381,45 @@ function getPhoneScreeningAnswer(questionText: string, company: string, position
   return `Based on my experience in ${position} roles, I would approach this systematically by first understanding the specific requirements and constraints. I'd leverage my background in building scalable systems and cross-functional collaboration to develop a solution that addresses the core objectives while managing risks. My methodology emphasizes clear communication, data-driven decision making, and iterative improvement to ensure alignment with ${company}'s goals and deliver measurable results.`;
 }
 
-// Success factors generation based on question patterns
+// Industry-specific answer generation for Stage 4
+function getIndustrySpecificAnswer(questionText: string, industry: string, company: string, position: string): string {
+  const industryContext = getIndustryContext(industry);
+  
+  if (questionText.includes('sustainable') && questionText.includes('tourism')) {
+    return `Based on my experience as a ${industryContext.title}, I approach sustainable tourism development through comprehensive environmental impact assessments and stakeholder engagement. I implement green certification programs, establish partnerships with local communities, and develop eco-friendly service standards that maintain exceptional guest experiences while protecting natural resources and cultural heritage.`;
+  }
+  
+  if (questionText.includes('market research') && questionText.includes('feasibility')) {
+    return `In my role as ${industryContext.title}, I conduct thorough market research using visitor surveys, competitor analysis, and destination benchmarking. I collaborate with tourism boards, analyze demographic trends, and assess infrastructure requirements to develop feasibility studies that inform strategic tourism development and investment decisions.`;
+  }
+  
+  if (questionText.includes('hotel technology') || questionText.includes('property management')) {
+    return `As a ${industryContext.title}, I implement integrated property management systems that streamline operations from reservation to checkout. I focus on mobile-first solutions, contactless technologies, and data analytics platforms that enhance both operational efficiency and guest satisfaction through personalized experiences.`;
+  }
+  
+  // Default industry-specific response
+  return `Based on my extensive experience as a ${industryContext.title}, I approach this challenge systematically by first assessing industry standards and ${industryContext.focus}. I develop comprehensive strategies that balance operational efficiency with exceptional service delivery, ensuring all initiatives contribute to measurable improvements in both ${industryContext.metrics} and business performance.`;
+}
+
+// Industry context helper
+function getIndustryContext(industry: string) {
+  const contexts: { [key: string]: { title: string, focus: string, metrics: string } } = {
+    'hospitality-tourism': { title: 'Hospitality Manager', focus: 'guest expectations', metrics: 'guest satisfaction' },
+    'marketing-digital': { title: 'Marketing Director', focus: 'campaign performance', metrics: 'conversion rates' },
+    'cybersecurity': { title: 'Cybersecurity Director', focus: 'threat landscape', metrics: 'security metrics' },
+    'healthcare-medical': { title: 'Healthcare Administrator', focus: 'patient care', metrics: 'patient outcomes' },
+    'finance-banking': { title: 'Finance Director', focus: 'regulatory compliance', metrics: 'financial performance' }
+  };
+  
+  return contexts[industry] || { title: 'Industry Professional', focus: 'industry standards', metrics: 'performance indicators' };
+}
+
+// Success factors generation using database content or fallback patterns
 function getSuccessFactors(question: any, session: any): string[] {
+  // First try to use expert tips from database WGLL content
+  if (question.wgll_content?.expert_tips && Array.isArray(question.wgll_content.expert_tips)) {
+    return question.wgll_content.expert_tips;
+  }
   const questionText = question.question.toLowerCase();
   
   if (questionText.includes('tell me about yourself')) {
