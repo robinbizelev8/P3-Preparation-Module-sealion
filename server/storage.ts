@@ -1,6 +1,6 @@
 import { type Session, type Question, type Response, type WgllContent, type JobDescription, type InsertSession, type InsertQuestion, type InsertResponse, type InsertWgllContent, type InsertJobDescription, type InterviewType, type STARGuidance, sessions, questions, responses, wgllContent, jobDescriptions } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, isNotNull } from "drizzle-orm";
+import { eq, and, isNotNull, sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -1069,8 +1069,76 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTechnicalIndustries(): Promise<{ id: string; name: string; description: string; questionCount: number }[]> {
-    const { industryMetadata } = await import('./industryQuestions.js');
-    return industryMetadata;
+    // Get industries from database dynamically
+    const industriesData = await db.select({
+      industry: questions.industry,
+      count: sql<number>`count(*)::int`
+    })
+    .from(questions)
+    .where(eq(questions.type, 'subject-matter-expertise'))
+    .groupBy(questions.industry)
+    .having(sql`count(*) > 0`);
+
+    // Map database industries to frontend format with proper descriptions
+    const industryMap: Record<string, string> = {
+      'software-development': 'Data structures, algorithms, system design, Agile/Scrum methodologies',
+      'information-technology': 'System administration, network management, IT infrastructure, technical support',
+      'data-science-analytics': 'Machine learning, statistical methods, data manipulation, Python/R/SQL',
+      'cybersecurity': 'Network security protocols, penetration testing, risk assessment, OWASP',
+      'aerospace-defense': 'Aerodynamics, propulsion systems, defence systems, flight dynamics',
+      'automotive': 'Vehicle dynamics, engine systems, material science, manufacturing processes',
+      'banking-finance': 'Financial modelling, valuation methods, market analysis, regulatory compliance',
+      'financial-services': 'Investment strategies, portfolio management, risk assessment, financial analysis',
+      'biotechnology': 'Molecular biology, genetics, biochemistry, bioinformatics tools',
+      'pharmaceuticals-biotech': 'Drug development, clinical trials, regulatory affairs, quality control',
+      'chemical-petrochemical': 'Chemical kinetics, thermodynamics, fluid dynamics, process control',
+      'petrochemicals': 'Process engineering, distillation, chemical reactions, plant operations',
+      'construction': 'Project management, construction materials, blueprint reading, safety regulations',
+      'construction-engineering': 'Structural design, civil engineering, project management, building codes',
+      'architecture-design': 'Building design, architectural software, construction principles, zoning laws',
+      'education': 'Curriculum development, educational technology, learning systems, assessment methods',
+      'education-training': 'Training methodologies, instructional design, e-learning platforms, competency frameworks',
+      'electronics': 'Circuit design, microprocessors, electronic components, testing equipment',
+      'energy-utilities': 'Power generation, grid management, renewable energy, utility operations',
+      'utilities': 'Infrastructure management, service delivery, regulatory compliance, customer service',
+      'oil-gas-energy': 'Petroleum engineering, reservoir management, drilling operations, energy markets',
+      'entertainment': 'Content production, media management, audience engagement, entertainment technology',
+      'media-entertainment': 'Broadcasting, digital media, content creation, audience analytics',
+      'environmental-sustainability': 'Environmental regulations, sustainability practices, impact assessment, green technology',
+      'food-beverage': 'Food science, quality assurance, supply chain logistics, processing equipment',
+      'government-public-administration': 'Policy analysis, public service delivery, regulatory compliance, civic engagement',
+      'healthcare-medical': 'Medical procedures, patient care, healthcare systems, medical technology',
+      'hospitality-tourism': 'Service management, customer experience, revenue optimization, hospitality technology',
+      'manufacturing': 'Production processes, quality control, lean manufacturing, automation systems',
+      'non-profit-social-services': 'Program management, community outreach, fundraising, social impact measurement',
+      'professional-services': 'Client management, service delivery, business consulting, project management',
+      'telecommunications': 'Network infrastructure, communication protocols, wireless technology, service delivery',
+      'transportation': 'Logistics management, fleet operations, transportation planning, safety compliance',
+      'agriculture': 'Crop science, farming technology, agricultural management, sustainability practices',
+      'advertising-marketing': 'Campaign development, market research, digital marketing, brand management',
+      'human-computer-interaction': 'User experience design, usability testing, interface design, user research',
+      'industrial-design': 'Product design, manufacturing processes, materials engineering, design thinking',
+      'legal-services': 'Legal research, case management, regulatory compliance, legal technology',
+      'logistics-supply-chain': 'Supply chain optimization, inventory management, distribution, logistics technology',
+      'machinery': 'Equipment design, manufacturing processes, maintenance systems, industrial automation',
+      'mining-metals': 'Mining operations, metallurgy, mineral processing, safety management',
+      'music': 'Music production, audio engineering, performance, music business',
+      'public-relations': 'Communications strategy, media relations, reputation management, crisis communication',
+      'real-estate': 'Property management, market analysis, real estate finance, development processes',
+      'retail': 'Retail operations, customer service, inventory management, sales strategies'
+    };
+
+    return industriesData
+      .filter(item => item.industry) // Filter out null industries
+      .map(item => ({
+        id: item.industry!,
+        name: item.industry!.split('-').map(word => 
+          word.charAt(0).toUpperCase() + word.slice(1)
+        ).join(' '),
+        description: industryMap[item.industry!] || 'Professional technical questions for this industry',
+        questionCount: item.count
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
   }
 
   async getQuestion(id: string): Promise<Question | undefined> {
