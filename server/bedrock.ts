@@ -62,7 +62,7 @@ try {
     }
     
     bedrockClient = new BedrockRuntimeClient({
-      region: 'us-east-1', // Try us-east-1 first
+      region: 'ap-southeast-1', // Singapore region
       credentials: {
         accessKeyId: parsedCredentials.accessKeyId,
         secretAccessKey: parsedCredentials.secretAccessKey
@@ -71,6 +71,7 @@ try {
   }
   
   console.log('Bedrock client initialized successfully with', parsedCredentials.type, 'authentication');
+  console.log('Using AWS region: ap-southeast-1 (Singapore)');
 } catch (error) {
   initializationError = `Failed to initialize Bedrock client: ${error instanceof Error ? error.message : 'Unknown error'}`;
   console.error(initializationError);
@@ -588,7 +589,7 @@ Format your response as JSON:
 Ensure the content is specific to ${industryDisplayName} and demonstrates genuine industry expertise, not generic advice.`;
 
   const command = new InvokeModelCommand({
-    modelId: 'anthropic.claude-instant-v1',
+    modelId: 'anthropic.claude-3-5-sonnet-20240620-v1:0',
     contentType: 'application/json',
     accept: 'application/json',
     body: JSON.stringify({
@@ -622,7 +623,25 @@ Ensure the content is specific to ${industryDisplayName} and demonstrates genuin
     };
   } catch (parseError) {
     console.error('Failed to parse WGLL JSON response:', parseError);
-    // Extract content manually if JSON parsing fails
+    console.log('Raw AI response:', aiResponse.substring(0, 200) + '...');
+    
+    // Try to extract JSON from within the response
+    const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      try {
+        const cleanJson = jsonMatch[0].replace(/[\u0000-\u001F\u007F-\u009F]/g, "");
+        const parsedResponse = JSON.parse(cleanJson);
+        return {
+          modelAnswer: parsedResponse.modelAnswer || 'Expert model answer generation failed',
+          keySuccessFactors: parsedResponse.keySuccessFactors || [],
+          expertTips: parsedResponse.expertTips || []
+        };
+      } catch (secondParseError) {
+        console.error('Second JSON parse attempt failed:', secondParseError);
+      }
+    }
+    
+    // Final fallback: return raw response
     return {
       modelAnswer: aiResponse,
       keySuccessFactors: [
