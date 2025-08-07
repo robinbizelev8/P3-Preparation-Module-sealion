@@ -595,10 +595,10 @@ export class DatabaseStorage implements IStorage {
       }
     ];
 
-    // Stage 4: Technical/Specialist Interview
-    const technicalSpecialistQuestions: InsertQuestion[] = [
+    // Stage 4: Subject-Matter Expertise Interview
+    const subjectMatterExpertiseQuestions: InsertQuestion[] = [
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Walk me through your approach to solving a complex technical problem from start to finish.',
         tags: ['Problem Solving', 'Technical Analysis', 'Methodology'],
         difficulty: 'hard',
@@ -610,7 +610,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Describe a time when you had to learn a new technology quickly to meet project requirements.',
         tags: ['Learning Agility', 'Technology Adoption', 'Self-Development'],
         difficulty: 'medium',
@@ -622,7 +622,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Tell me about a time when you had to debug a critical system failure.',
         tags: ['Debugging', 'System Analysis', 'Incident Response'],
         difficulty: 'hard',
@@ -634,7 +634,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'How do you ensure code quality and maintainability in your projects?',
         tags: ['Code Quality', 'Best Practices', 'Technical Standards'],
         difficulty: 'medium',
@@ -646,7 +646,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Describe a time when you had to optimize system performance or scalability.',
         tags: ['Performance Optimization', 'Scalability', 'System Design'],
         difficulty: 'hard',
@@ -658,7 +658,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Tell me about a time when you had to integrate multiple systems or APIs.',
         tags: ['System Integration', 'API Design', 'Technical Architecture'],
         difficulty: 'hard',
@@ -670,7 +670,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'How do you approach technical documentation and knowledge sharing?',
         tags: ['Documentation', 'Knowledge Management', 'Team Collaboration'],
         difficulty: 'medium',
@@ -682,7 +682,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Describe your experience with database design and optimization.',
         tags: ['Database Design', 'Query Optimization', 'Data Architecture'],
         difficulty: 'hard',
@@ -694,7 +694,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Tell me about a time when you had to implement security best practices.',
         tags: ['Security', 'Best Practices', 'Risk Management'],
         difficulty: 'hard',
@@ -706,7 +706,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'How do you stay current with emerging technologies and decide which ones to adopt?',
         tags: ['Technology Evaluation', 'Innovation', 'Technical Strategy'],
         difficulty: 'medium',
@@ -718,7 +718,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Describe a time when you had to refactor legacy code or systems.',
         tags: ['Legacy Systems', 'Code Refactoring', 'Technical Debt'],
         difficulty: 'hard',
@@ -730,7 +730,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'How do you approach testing strategies and quality assurance?',
         tags: ['Testing Strategy', 'Quality Assurance', 'Test Automation'],
         difficulty: 'medium',
@@ -742,7 +742,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Tell me about your experience with cloud platforms and DevOps practices.',
         tags: ['Cloud Computing', 'DevOps', 'Infrastructure'],
         difficulty: 'medium',
@@ -754,7 +754,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'Describe a complex technical problem you solved that others struggled with.',
         tags: ['Problem Solving', 'Technical Expertise', 'Innovation'],
         difficulty: 'hard',
@@ -766,7 +766,7 @@ export class DatabaseStorage implements IStorage {
         } as STARGuidance
       },
       {
-        type: 'technical-specialist',
+        type: 'subject-matter-expertise',
         question: 'How do you balance technical excellence with business requirements and deadlines?',
         tags: ['Technical Strategy', 'Business Alignment', 'Prioritization'],
         difficulty: 'medium',
@@ -968,7 +968,7 @@ export class DatabaseStorage implements IStorage {
       ...phoneScreeningQuestions,
       ...functionalTeamQuestions, 
       ...hiringManagerQuestions,
-      ...technicalSpecialistQuestions, 
+      ...subjectMatterExpertiseQuestions, 
       ...executiveFinalQuestions
     ]);
   }

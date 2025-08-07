@@ -47,7 +47,7 @@ export default function WGLL() {
     'phone-screening': 'Phone/Initial Screening (HR)',
     'functional-team': 'Functional/Team Interview',
     'hiring-manager': 'Hiring Manager Interview',
-    'technical-specialist': 'Technical/Specialist Interview',
+    'subject-matter-expertise': 'Subject-Matter Expertise Interview',
     'executive-final': 'Executive/Final Round'
   };
 

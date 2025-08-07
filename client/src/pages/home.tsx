@@ -16,7 +16,7 @@ const interviewTypes = [
   { value: 'phone-screening' as InterviewType, label: 'Stage 1: Phone/Initial Screening (HR)', icon: Phone, description: 'Basic qualifications, culture fit, salary expectations' },
   { value: 'functional-team' as InterviewType, label: 'Stage 2: Functional/Team Interview', icon: Users, description: 'Team dynamics, collaboration, role-specific skills' },
   { value: 'hiring-manager' as InterviewType, label: 'Stage 3: Hiring Manager Interview', icon: TrendingUp, description: 'Leadership assessment, strategic thinking, team fit' },
-  { value: 'technical-specialist' as InterviewType, label: 'Stage 4: Technical/Specialist Interview', icon: Code, description: 'Deep technical skills, problem solving, expertise' },
+  { value: 'subject-matter-expertise' as InterviewType, label: 'Stage 4: Subject-Matter Expertise Interview', icon: Code, description: 'Deep technical skills, problem solving, expertise' },
   { value: 'executive-final' as InterviewType, label: 'Stage 5: Executive/Final Round', icon: Building, description: 'Vision alignment, cultural impact, final decision' },
 ];
 
@@ -37,16 +37,16 @@ function getSuggestedInterviewStage(position: string): InterviewType {
     return 'hiring-manager';
   }
   
-  // Pure technical roles (software/IT) should use technical-specialist
+  // Pure technical roles (software/IT) should use subject-matter-expertise
   const pureTechnicalKeywords = ['software engineer', 'software developer', 'full stack', 'backend', 'frontend', 'devops engineer', 'system administrator', 'network engineer', 'cybersecurity', 'it specialist'];
   if (pureTechnicalKeywords.some(keyword => positionLower.includes(keyword))) {
-    return 'technical-specialist';
+    return 'subject-matter-expertise';
   }
   
   // Data roles can be technical
   const dataKeywords = ['data scientist', 'data engineer', 'machine learning', 'ai engineer', 'data analyst'];
   if (dataKeywords.some(keyword => positionLower.includes(keyword))) {
-    return 'technical-specialist';
+    return 'subject-matter-expertise';
   }
   
   // Executive/C-level roles should use executive-final for actual C-suite
@@ -103,7 +103,7 @@ export default function Home() {
         title: "Session Created",
         description: "Your interview preparation session has been started.",
       });
-      setLocation(`/practice/${session.id}`);
+      setLocation(`/preparation/${session.id}`);
     },
     onError: (error) => {
       toast({

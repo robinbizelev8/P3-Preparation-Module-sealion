@@ -16,13 +16,13 @@ import type { InterviewType } from "@shared/schema";
 
 const getStageTitle = (interviewType: InterviewType) => {
   const stageTitles = {
-    'phone-screening': 'Phone/Initial Screening Practice',
-    'functional-team': 'Functional/Team Interview Practice', 
-    'hiring-manager': 'Hiring Manager Interview Practice',
-    'technical-specialist': 'Technical/Specialist Interview Practice',
-    'executive-final': 'Executive/Final Round Practice'
+    'phone-screening': 'Phone/Initial Screening Preparation Session',
+    'functional-team': 'Functional/Team Interview Preparation Session', 
+    'hiring-manager': 'Hiring Manager Interview Preparation Session',
+    'subject-matter-expertise': 'Subject-Matter Expertise Interview Preparation Session',
+    'executive-final': 'Executive/Final Round Preparation Session'
   };
-  return stageTitles[interviewType] || 'Interview Practice';
+  return stageTitles[interviewType] || 'Interview Preparation Session';
 };
 
 const getStageCategory = (interviewType: InterviewType) => {
@@ -30,7 +30,7 @@ const getStageCategory = (interviewType: InterviewType) => {
     'phone-screening': 'HR Screening',
     'functional-team': 'Team Assessment',
     'hiring-manager': 'Leadership Review',
-    'technical-specialist': 'Technical Skills',
+    'subject-matter-expertise': 'Subject-Matter Expertise',
     'executive-final': 'Executive Decision'
   };
   return categories[interviewType] || 'Interview';
@@ -41,13 +41,13 @@ const getStageDescription = (interviewType: InterviewType) => {
     'phone-screening': 'Basic qualifications, culture fit, and salary expectations. Focus on clear communication and enthusiasm.',
     'functional-team': 'Team dynamics, collaboration, and role-specific skills. Demonstrate your ability to work effectively with others.',
     'hiring-manager': 'Leadership assessment, strategic thinking, and team fit. Show your potential for growth and leadership.',
-    'technical-specialist': 'Deep technical skills, problem-solving, and expertise. Focus on specific examples and quantifiable results.',
+    'subject-matter-expertise': 'Deep technical skills, problem-solving, and expertise. Focus on specific examples and quantifiable results.',
     'executive-final': 'Vision alignment, cultural impact, and final decision factors. Demonstrate strategic thinking and long-term value.'
   };
   return descriptions[interviewType] || 'General interview preparation and response practice.';
 };
 
-export default function Practice() {
+export default function Preparation() {
   const { sessionId } = useParams();
   const { currentSession, currentQuestion, currentResponse, setCurrentSession } = useSession();
 

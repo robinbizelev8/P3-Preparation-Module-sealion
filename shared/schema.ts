@@ -104,17 +104,17 @@ export type InsertWgllContent = z.infer<typeof insertWgllContentSchema>;
 export type InsertJobDescription = z.infer<typeof insertJobDescriptionSchema>;
 
 // Additional types for frontend
-export type InterviewStage = 'setup' | 'stage-selection' | 'practice' | 'review' | 'complete';
-export type InterviewType = 'phone-screening' | 'functional-team' | 'hiring-manager' | 'technical-specialist' | 'executive-final';
+export type InterviewStage = 'setup' | 'stage-selection' | 'preparation' | 'review' | 'complete';
+export type InterviewType = 'phone-screening' | 'functional-team' | 'hiring-manager' | 'subject-matter-expertise' | 'executive-final';
 export type InputMode = 'text' | 'voice';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export type EvaluationCriteria = {
-  technicalDepth: number;
-  problemSolving: number;
-  communication: number;
-  leadershipImpact: number;
-  resultsFocused: number;
+  relevant: number;
+  structured: number;
+  specific: number;
+  aligned: number;
+  outcomeOrientated: number;
 };
 
 export type STARGuidance = {

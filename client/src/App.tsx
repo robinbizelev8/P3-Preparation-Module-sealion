@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SessionProvider } from "./contexts/SessionContext";
 import Home from "@/pages/home";
-import Practice from "@/pages/practice";
+import Preparation from "@/pages/practice";
 import Review from "@/pages/review";
 import Complete from "@/pages/complete";
 import WGLL from "@/pages/wgll";
@@ -15,7 +15,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/practice/:sessionId" component={Practice} />
+      <Route path="/preparation/:sessionId" component={Preparation} />
       <Route path="/review/:sessionId" component={Review} />
       <Route path="/wgll/:sessionId" component={WGLL} />
       <Route path="/complete/:sessionId" component={Complete} />

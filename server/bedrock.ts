@@ -168,22 +168,29 @@ Please provide detailed feedback in the following JSON format:
   "specificFeedback": "Detailed analysis of the response quality, structure, and content",
   "actionableAdvice": "Concrete suggestions for improvement",
   "scoreBreakdown": {
-    "content": 4,
-    "structure": 3,
-    "relevance": 5,
-    "impact": 4,
-    "communication": 4
+    "relevant": 4,
+    "structured": 3,
+    "specific": 5,
+    "aligned": 4,
+    "outcomeOrientated": 4
   }
 }
 
-Rate each aspect on a 1-5 scale where:
+Rate each aspect on a 1-5 star scale where:
 1 = Poor, needs significant improvement
 2 = Below average, several areas to address  
 3 = Average, meets basic expectations
 4 = Good, above average with minor improvements needed
 5 = Excellent, exceptional response
 
-Focus on practical, actionable feedback that helps the candidate improve their interview performance.`;
+The 5-star criteria are:
+- Relevant: Response directly addresses the question and role requirements
+- Structured: Clear organisation using frameworks like STAR (Situation, Task, Action, Result)
+- Specific: Concrete examples with quantifiable details and metrics
+- Aligned: Response matches company values and interview stage expectations
+- Outcome-orientated: Focus on results, impact, and measurable achievements
+
+Focus on practical, actionable feedback that helps the candidate improve their interview performance. Use British English throughout.`;
 
     const response = await generateWithBedrock(prompt);
     
@@ -305,8 +312,8 @@ function generateIntelligentFallbackFeedback(
       }
       break;
     
-    case 'technical-specialist':
-      specificFeedback = "Technical interviews require deep expertise demonstration, problem-solving methodology, and practical implementation experience.";
+    case 'subject-matter-expertise':
+      specificFeedback = "Subject-matter expertise interviews require deep expertise demonstration, problem-solving methodology, and practical implementation experience.";
       if (!lowerResponse.includes('technical') && !lowerResponse.includes('solution') && !lowerResponse.includes('implement')) {
         improvements.push("Provide more technical depth and specific implementation details");
       }
@@ -335,6 +342,13 @@ function generateIntelligentFallbackFeedback(
   // Ensure score is within bounds
   overallScore = Math.max(1, Math.min(5, Math.round(overallScore)));
   
+  // Calculate 5-star criteria scores
+  const relevantScore = jobDescription && improvements.some(imp => imp.includes('role')) ? Math.max(overallScore - 1, 1) : overallScore;
+  const structuredScore = hasStructure ? Math.min(overallScore + 1, 5) : Math.max(overallScore - 1, 1);
+  const specificScore = foundSpecificityWords.length >= 3 ? Math.min(overallScore + 1, 5) : overallScore;
+  const alignedScore = overallScore; // Base alignment score
+  const outcomeOrientatedScore = lowerResponse.includes('result') || lowerResponse.includes('outcome') || lowerResponse.includes('achieved') ? Math.min(overallScore + 1, 5) : overallScore;
+
   return JSON.stringify({
     overallScore,
     strengths: strengths.length > 0 ? strengths : ["Response addresses the question directly"],
@@ -342,11 +356,11 @@ function generateIntelligentFallbackFeedback(
     specificFeedback,
     actionableAdvice,
     scoreBreakdown: {
-      content: overallScore,
-      structure: hasStructure ? Math.min(overallScore + 1, 5) : Math.max(overallScore - 1, 1),
-      relevance: jobDescription && improvements.some(imp => imp.includes('role')) ? overallScore - 1 : overallScore,
-      impact: foundSpecificityWords.length >= 3 ? Math.min(overallScore + 1, 5) : overallScore,
-      communication: sentences > 0 && wordCount > 20 ? overallScore : Math.max(overallScore - 1, 1)
+      relevant: relevantScore,
+      structured: structuredScore,
+      specific: specificScore,
+      aligned: alignedScore,
+      outcomeOrientated: outcomeOrientatedScore
     }
   });
 }

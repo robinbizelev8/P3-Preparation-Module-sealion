@@ -1,10 +1,14 @@
 # Interview Preparation Platform (P³ Interview Academy)
 
 ## Overview
-P³ Interview Academy is a full-stack interview preparation platform designed to help users excel in job interviews. It offers structured practice sessions with voice/text input, real-time feedback, and performance analytics across five critical interview stages: Phone/Initial Screening, Functional/Team, Hiring Manager, Technical/Specialist, and Executive/Final Round. The platform aims to provide a comprehensive and personalized interview preparation experience.
+P³ Interview Academy is a full-stack interview preparation platform designed to help users excel in job interviews. It offers structured preparation sessions with voice/text input, real-time feedback, and performance analytics across five critical interview stages: Phone/Initial Screening, Functional/Team, Hiring Manager, Subject-Matter Expertise, and Executive/Final Round. The platform uses British English throughout and provides AI-powered feedback using a single 5-star evaluation system.
 
 ## User Preferences
-Preferred communication style: Simple, everyday language.
+- Preferred communication style: Simple, everyday language
+- Language: British English throughout platform
+- Terminology: "Preparation Session" instead of "Practice Session"
+- Evaluation: Single 5-star rating system (Relevant, Structured, Specific, Aligned, Outcome-orientated)
+- Interview Stage: "Subject-Matter Expertise" instead of "Technical/Specialist"
 
 ## System Architecture
 
@@ -28,13 +32,14 @@ Preferred communication style: Simple, everyday language.
 - **Schema**: Strongly typed with Zod integration for validation.
 
 ### Core Features
-- **Session Management**: Multi-stage interview sessions (setup → practice → review → complete) with progress tracking and auto-save. Supports 5 distinct interview stages with specific questions and difficulty levels.
-- **Question System**: Pre-seeded question bank organized by the 5 interview stages, providing 15 questions per stage for a total of 75 high-quality questions. Questions are personalized based on job descriptions using AI.
-- **Response Handling**: Supports dual input modes (text and voice recording) with auto-save. Tracks performance metrics and provides AI-generated feedback and evaluation scores.
-- **Audio Recording**: Utilizes Web Audio API for voice responses, including compression and storage.
-- **Data Flow**: Manages the flow from session creation and question retrieval to practice, auto-saving, AI evaluation, and final review with performance analytics.
+- **Session Management**: Multi-stage interview sessions (setup → preparation → review → complete) with progress tracking and auto-save. Supports 5 distinct interview stages with specific questions and difficulty levels.
+- **Question System**: Pre-seeded question bank organised by the 5 interview stages, providing 15 questions per stage for a total of 75 high-quality questions. Questions are personalised based on job descriptions using AI.
+- **Response Handling**: Supports dual input modes (text and voice recording) with auto-save. Uses single 5-star rating system based on: Relevant, Structured, Specific, Aligned, Outcome-orientated.
+- **Audio Recording**: Utilises Web Audio API for voice responses, including compression and storage.
+- **Data Flow**: Manages the flow from session creation and question retrieval to preparation, auto-saving, AI evaluation, and final review with performance analytics.
 - **WGLL Content**: Provides "What Good Looks Like" (WGLL) content with expert model answers and unique success factors for all 75 questions across all 5 interview stages.
-- **Job Description Upload**: Allows users to upload job descriptions (PDF, TXT, DOC, DOCX) for AI-tailored feedback and question customization, with file management capabilities.
+- **Job Description Upload**: Allows users to upload job descriptions (PDF, TXT, DOC, DOCX) for AI-tailored feedback and question customisation, with file management capabilities.
+- **British English**: Platform uses British spelling and terminology throughout for consistency.
 
 ## External Dependencies
 
