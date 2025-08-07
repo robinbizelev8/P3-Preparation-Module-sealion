@@ -57,14 +57,13 @@ export default function Preparation() {
   });
 
   const { data: questions, isLoading: questionsLoading } = useQuery({
-    queryKey: ['/api/questions', session?.interviewType, sessionId, 'dynamic'],
+    queryKey: ['/api/questions', session?.interviewType, sessionId],
     queryFn: async () => {
       if (!session?.interviewType || !sessionId) return [];
-      const response = await fetch(`/api/questions?type=${session.interviewType}&sessionId=${sessionId}&dynamic=true`);
+      const response = await fetch(`/api/questions?type=${session.interviewType}&sessionId=${sessionId}`);
       return response.json();
     },
     enabled: !!session?.interviewType && !!sessionId,
-    staleTime: 5 * 60 * 1000, // Cache for 5 minutes to avoid regenerating on every render
   });
 
   const { data: responses, isLoading: responsesLoading } = useQuery({

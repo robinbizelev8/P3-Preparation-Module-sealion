@@ -47,70 +47,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Question routes with dynamic generation
+  // Question routes
   app.get("/api/questions", async (req, res) => {
     try {
       const type = req.query.type as string;
       const sessionId = req.query.sessionId as string;
-      const dynamic = req.query.dynamic === 'true';
       
       if (!type) {
         return res.status(400).json({ error: "Question type is required" });
       }
       
-      let questions: any[] = [];
+      // Get base questions for the interview type
+      let questions = await storage.getQuestionsByType(type as any);
       
-      // If dynamic generation is requested and we have session context
-      if (dynamic && sessionId) {
-        try {
-          const session = await storage.getSession(sessionId);
-          if (session?.position && session?.company) {
-            let jobDescriptionText = '';
-            
-            // Get job description if available
-            if (session.jobDescriptionId) {
-              const jobDescription = await storage.getJobDescription(session.jobDescriptionId);
-              jobDescriptionText = jobDescription?.extractedText || '';
-            }
-            
-            // Generate dynamic questions using AI
-            const { generateDynamicQuestions } = await import('./questionGenerator');
-            questions = await generateDynamicQuestions(
-              type as any,
-              session.position,
-              session.company,
-              jobDescriptionText,
-              12 // Generate 12 questions
-            );
-            
-            console.log(`Generated ${questions.length} dynamic questions for ${type} stage`);
-            return res.json(questions);
-          }
-        } catch (error) {
-          console.log('Dynamic question generation failed, falling back to static:', error);
-        }
-      }
-      
-      // Fallback: Get static questions from database
-      questions = await storage.getQuestionsByType(type as any);
-      
-      // If sessionId is provided, enhance static questions with job description context
-      if (sessionId && questions.length > 0) {
+      // If sessionId is provided, enhance questions with job description context
+      if (sessionId) {
         try {
           const session = await storage.getSession(sessionId);
           if (session?.jobDescriptionId) {
             const jobDescription = await storage.getJobDescription(session.jobDescriptionId);
             if (jobDescription?.extractedText) {
               // Enhance questions with job description context
-              const { enhanceQuestionWithContext } = await import('./questionGenerator');
               const enhancedQuestions = await Promise.all(
                 questions.map(async (question) => {
                   try {
-                    const enhancedText = await enhanceQuestionWithContext(
+                    const enhancedText = await enhanceQuestionWithJobDescription(
                       question.question,
+                      jobDescription.extractedText || '',
                       session.position || '',
-                      session.company || '',
-                      jobDescription.extractedText || ''
+                      session.company || ''
                     );
                     return { ...question, question: enhancedText };
                   } catch (error) {
@@ -130,7 +95,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(questions);
     } catch (error) {
-      res.status(500).json({ error: error instanceof Error ? error.message : "Failed to fetch questions" });
+      res.status(500).json({ error: "Failed to fetch questions" });
     }
   });
 
