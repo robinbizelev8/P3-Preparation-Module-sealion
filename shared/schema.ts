@@ -12,6 +12,7 @@ export const sessions = pgTable("sessions", {
   interviewType: text("interview_type"), // 'phone-screening', 'functional-team', 'hiring-manager', 'subject-matter-expertise', 'executive-final'
   position: text("position"),
   company: text("company"),
+  industry: text("industry"), // Specific industry for Stage 4 (subject-matter-expertise)
   jobDescriptionId: varchar("job_description_id"), // Reference to uploaded JD
   responses: jsonb("responses").default([]), // Array of question responses
   evaluationScores: jsonb("evaluation_scores").default({}), // Star ratings for criteria
@@ -70,6 +71,7 @@ export const insertSessionSchema = createInsertSchema(sessions).omit({
   updatedAt: true,
 }).extend({
   jobDescriptionId: z.string().nullable().optional(),
+  industry: z.string().nullable().optional(),
 });
 
 export const insertQuestionSchema = createInsertSchema(questions).omit({
