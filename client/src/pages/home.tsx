@@ -11,6 +11,7 @@ import { toast } from "@/hooks/use-toast";
 import { Phone, Users, TrendingUp, Code, Building } from "lucide-react";
 import type { InterviewType, JobDescription } from "@shared/schema";
 import JobDescriptionUpload from "@/components/JobDescriptionUpload";
+import TechnicalCategorySelector from "@/components/TechnicalCategorySelector";
 
 const interviewTypes = [
   { value: 'phone-screening' as InterviewType, label: 'Stage 1: Phone/Initial Screening (HR)', icon: Phone, description: 'Basic qualifications, culture fit, salary expectations' },
@@ -83,6 +84,7 @@ export default function Home() {
   const [position, setPosition] = useState('');
   const [company, setCompany] = useState('');
   const [selectedJobDescription, setSelectedJobDescription] = useState<JobDescription | null>(null);
+  const [selectedIndustry, setSelectedIndustry] = useState<string>('');
 
   // Auto-suggest interview stage when position changes
   const handlePositionChange = (value: string) => {
@@ -124,12 +126,23 @@ export default function Home() {
       return;
     }
 
+    // For Stage 4 (Subject-Matter Expertise), require industry selection
+    if (selectedType === 'subject-matter-expertise' && !selectedIndustry) {
+      toast({
+        title: "Industry Required",
+        description: "Please select your technical industry for Stage 4 preparation.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     createSessionMutation.mutate({
       userId: 'user-1', // In production, this would come from authentication
       stage: 'practice',
       interviewType: selectedType,
       position,
       company,
+      industry: selectedType === 'subject-matter-expertise' ? selectedIndustry : undefined,
       jobDescriptionId: selectedJobDescription?.id || null,
       totalQuestions: 12,
     });
@@ -301,6 +314,16 @@ export default function Home() {
                 );
               })}
             </div>
+
+            {/* Technical Industry Selection for Stage 4 */}
+            {selectedType === 'subject-matter-expertise' && (
+              <div className="space-y-4">
+                <TechnicalCategorySelector
+                  onCategorySelect={setSelectedIndustry}
+                  selectedCategory={selectedIndustry}
+                />
+              </div>
+            )}
 
             {/* Job Description Upload - Positioned before Start Button */}
             <div className="space-y-4">
