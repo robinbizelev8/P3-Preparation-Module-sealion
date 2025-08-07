@@ -47,9 +47,9 @@ let bedrockClient: BedrockRuntimeClient | null = null;
 let initializationError: string | null = null;
 
 try {
-  const bedrockApiKey = process.env.AWS_AP_Key || process.env.BEDROCK_API_KEY;
+  const bedrockApiKey = process.env.BEDROCK_API_KEY;
   if (!bedrockApiKey) {
-    throw new Error('AWS_AP_Key or BEDROCK_API_KEY environment variable is required');
+    throw new Error('BEDROCK_API_KEY environment variable is required');
   }
 
   const parsedCredentials = parseBedrockCredentials(bedrockApiKey);
@@ -62,7 +62,7 @@ try {
     }
     
     bedrockClient = new BedrockRuntimeClient({
-      region: 'us-east-1',
+      region: 'us-east-1', // Try us-east-1 first
       credentials: {
         accessKeyId: parsedCredentials.accessKeyId,
         secretAccessKey: parsedCredentials.secretAccessKey
@@ -429,9 +429,13 @@ export async function generateWGLLContent(question: string, industry: string, ta
   // Fallback to Bedrock if available
   if (bedrockClient) {
     try {
+      console.log(`Attempting Bedrock generation for ${industry} question...`);
       return await generateWGLLWithBedrock(question, industry, tags);
     } catch (error) {
       console.error('Bedrock WGLL generation failed:', error);
+      if ((error as any).name === 'AccessDeniedException') {
+        console.error('⚠️  Enable Claude model access in AWS Bedrock Console: https://console.aws.amazon.com/bedrock/');
+      }
     }
   }
 
@@ -503,7 +507,7 @@ Ensure the content is specific to ${industryDisplayName} and demonstrates genuin
     ]
   });
 
-  const responseText = message.content[0]?.text || '';
+  const responseText = message.content[0]?.type === 'text' ? message.content[0].text : '';
   
   try {
     const parsedResponse = JSON.parse(responseText);
@@ -584,7 +588,7 @@ Format your response as JSON:
 Ensure the content is specific to ${industryDisplayName} and demonstrates genuine industry expertise, not generic advice.`;
 
   const command = new InvokeModelCommand({
-    modelId: 'anthropic.claude-3-5-sonnet-20241022-v2:0',
+    modelId: 'anthropic.claude-instant-v1',
     contentType: 'application/json',
     accept: 'application/json',
     body: JSON.stringify({
