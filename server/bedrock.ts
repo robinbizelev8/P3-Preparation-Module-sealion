@@ -1,23 +1,43 @@
 import { BedrockRuntimeClient, InvokeModelCommand } from '@aws-sdk/client-bedrock-runtime';
 
-// Parse the provided API key to extract AWS credentials
-function parseBedrockApiKey(apiKey: string) {
+// Parse the provided API key to extract AWS credentials or bearer token
+function parseBedrockCredentials(apiKey: string) {
   try {
-    // Decode the base64 API key
-    const decoded = Buffer.from(apiKey, 'base64').toString('utf-8');
-    
-    // Extract access key and secret from the decoded string
-    // Format: BedrockAPIKey-<accessKeyId>:<secretAccessKey>
-    const match = decoded.match(/BedrockAPIKey-(.+):(.+)/);
-    if (match) {
-      return {
-        accessKeyId: match[1],
-        secretAccessKey: match[2]
-      };
+    // Handle new AWS Bedrock API Key format (Bearer token)
+    if (apiKey.length > 100 && !apiKey.includes(':') && !apiKey.includes('BedrockAPIKey-')) {
+      return { type: 'bearer', token: apiKey };
     }
+    
+    // Handle direct AWS credentials format: ACCESS_KEY:SECRET_KEY
+    if (apiKey.includes(':') && !apiKey.includes('BedrockAPIKey-')) {
+      const parts = apiKey.split(':');
+      if (parts.length >= 2) {
+        return {
+          type: 'credentials',
+          accessKeyId: parts[0],
+          secretAccessKey: parts[1]
+        };
+      }
+    }
+    
+    // Handle legacy base64 encoded format
+    try {
+      const decoded = Buffer.from(apiKey, 'base64').toString('utf-8');
+      const match = decoded.match(/BedrockAPIKey-(.+):(.+)/);
+      if (match) {
+        return {
+          type: 'credentials',
+          accessKeyId: match[1],
+          secretAccessKey: match[2]
+        };
+      }
+    } catch {
+      // Not base64, continue with other formats
+    }
+    
     throw new Error('Invalid API key format');
   } catch (error) {
-    throw new Error(`Failed to parse Bedrock API key: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    throw new Error(`Failed to parse Bedrock credentials: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
 }
 
@@ -31,16 +51,23 @@ try {
     throw new Error('BEDROCK_API_KEY environment variable is required');
   }
 
-  const credentials = parseBedrockApiKey(bedrockApiKey);
-  bedrockClient = new BedrockRuntimeClient({
-    region: 'us-east-1',
-    credentials: {
-      accessKeyId: credentials.accessKeyId,
-      secretAccessKey: credentials.secretAccessKey
-    }
-  });
+  const parsedCredentials = parseBedrockCredentials(bedrockApiKey);
   
-  console.log('Bedrock client initialized successfully');
+  if (parsedCredentials.type === 'bearer') {
+    // For newer Bedrock API Keys, we'd need different client setup
+    // For now, try to parse as traditional credentials
+    throw new Error('Bearer token authentication not yet implemented. Please provide ACCESS_KEY:SECRET_KEY format.');
+  } else {
+    bedrockClient = new BedrockRuntimeClient({
+      region: 'us-east-1',
+      credentials: {
+        accessKeyId: parsedCredentials.accessKeyId,
+        secretAccessKey: parsedCredentials.secretAccessKey
+      }
+    });
+  }
+  
+  console.log('Bedrock client initialized successfully with', parsedCredentials.type, 'authentication');
 } catch (error) {
   initializationError = `Failed to initialize Bedrock client: ${error instanceof Error ? error.message : 'Unknown error'}`;
   console.error(initializationError);
