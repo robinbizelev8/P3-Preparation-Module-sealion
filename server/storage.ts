@@ -1027,8 +1027,16 @@ export class DatabaseStorage implements IStorage {
     
     if (type === 'subject-matter-expertise' && industry) {
       // Filter by specific industry for technical questions
-      return await db.select().from(questions)
+      const industryQuestions = await db.select().from(questions)
         .where(and(eq(questions.type, type), eq(questions.industry, industry)));
+      
+      // If no industry-specific questions found, fall back to all subject-matter-expertise questions
+      if (industryQuestions.length === 0) {
+        console.log(`No questions found for industry ${industry}, falling back to all subject-matter-expertise questions`);
+        return await db.select().from(questions).where(eq(questions.type, type));
+      }
+      
+      return industryQuestions;
     }
     
     return await db.select().from(questions).where(eq(questions.type, type));
