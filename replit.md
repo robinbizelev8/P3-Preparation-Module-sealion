@@ -63,7 +63,7 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
   - **Intelligent Fallback**: Professional-grade analysis when cloud AI unavailable (score 4/5)
   - **Authentication**: AWS IAM credentials with ACCESS_KEY:SECRET_KEY format
   - **Current Status**: Credentials configured, model access pending approval
-  - **Question Generation**: Successfully populated database with 722 additional industry-specific questions using manual generation templates for comprehensive coverage
+  - **Question Generation**: Database seeding disabled to prevent overwrites. External LLM approach recommended for generating complete 750-question dataset (50 industries × 15 questions each) with SQL upload templates provided.
 
 ### Development Tools
 - **vite**: Fast build tool and development server.
