@@ -657,24 +657,8 @@ Ensure the content is specific to ${industryDisplayName} and demonstrates genuin
       }
     }
     
-    // Final fallback: return structured response with professional content
-    return {
-      modelAnswer: aiResponse || `**Professional Approach**\n\nAs an experienced ${industryDisplayName} professional, I approach this systematically by leveraging my technical expertise and industry knowledge.\n\n**Key Implementation**\n\n• Apply established ${industryDisplayName} methodologies and best practices\n• Utilize industry-standard tools and frameworks\n• Focus on measurable outcomes and quality deliverables\n• Collaborate effectively with cross-functional teams\n\n**Results and Impact**\n\nThis approach ensures high-quality deliverables that meet ${industryDisplayName} standards while demonstrating both technical competency and business understanding.`,
-      keySuccessFactors: [
-        `Demonstrate deep ${industryDisplayName} technical expertise and knowledge`,
-        'Use industry-specific terminology and concepts confidently',
-        'Provide quantifiable examples and measurable results',
-        'Show real-world application experience and practical skills',
-        'Communicate technical concepts clearly to different audiences',
-        'Display problem-solving abilities relevant to the role'
-      ],
-      expertTips: [
-        `Stay current with latest ${industryDisplayName} trends and technologies`,
-        'Prepare specific STAR method examples with concrete metrics',
-        'Practice explaining complex technical concepts simply',
-        'Research the company\'s technical challenges and solutions'
-      ]
-    };
+    // Technical fallback based on question content and industry
+    return generateTechnicalFallback(question, industry, tags, aiResponse);
   }
 }
 
