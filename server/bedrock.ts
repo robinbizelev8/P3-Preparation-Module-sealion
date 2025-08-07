@@ -85,7 +85,7 @@ export interface BedrockResponse {
 
 export async function generateWithBedrock(
   prompt: string,
-  modelId: string = 'anthropic.claude-3-5-haiku-20241022-v1:0'
+  modelId: string = 'anthropic.claude-3-sonnet-20240229-v1:0'
 ): Promise<BedrockResponse> {
   if (!bedrockClient) {
     throw new Error(initializationError || 'Bedrock client not initialized');
