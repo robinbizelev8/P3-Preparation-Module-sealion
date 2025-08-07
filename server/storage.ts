@@ -36,11 +36,12 @@ export class DatabaseStorage implements IStorage {
   private seedingPromise: Promise<void>;
 
   constructor() {
-    // Professional questions are now managed separately - no automatic seeding
+    // Seeding completely disabled - questions managed via SQL files only
     this.seedingPromise = Promise.resolve();
   }
 
   private async ensureSeeded() {
+    // Seeding disabled - no automatic question population
     await this.seedingPromise;
   }
 
@@ -1033,7 +1034,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getQuestionsByType(type: InterviewType, industry?: string): Promise<Question[]> {
-    await this.ensureSeeded();
+    // No seeding required - questions loaded from SQL
     
     if (type === 'subject-matter-expertise' && industry) {
       // Filter by specific industry for technical questions and include WGLL content
