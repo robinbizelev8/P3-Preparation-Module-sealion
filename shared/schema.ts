@@ -6,10 +6,10 @@ import { z } from "zod";
 export const sessions = pgTable("sessions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: text("user_id").notNull(),
-  stage: text("stage").notNull(), // 'setup', 'stage-selection', 'practice', 'review', 'complete'
+  stage: text("stage").notNull(), // 'setup', 'stage-selection', 'preparation', 'review', 'complete'
   currentQuestionIndex: integer("current_question_index").default(0),
   totalQuestions: integer("total_questions").default(12),
-  interviewType: text("interview_type"), // 'phone-screening', 'functional-team', 'hiring-manager', 'technical-specialist', 'executive-final'
+  interviewType: text("interview_type"), // 'phone-screening', 'functional-team', 'hiring-manager', 'subject-matter-expertise', 'executive-final'
   position: text("position"),
   company: text("company"),
   jobDescriptionId: varchar("job_description_id"), // Reference to uploaded JD
@@ -33,7 +33,7 @@ export const jobDescriptions = pgTable("job_descriptions", {
 
 export const questions = pgTable("questions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  type: text("type").notNull(), // 'phone-screening', 'functional-team', 'hiring-manager', 'technical-specialist', 'executive-final'
+  type: text("type").notNull(), // 'phone-screening', 'functional-team', 'hiring-manager', 'subject-matter-expertise', 'executive-final'
   question: text("question").notNull(),
   tags: jsonb("tags").default([]), // Array of skill tags
   difficulty: text("difficulty").notNull(), // 'easy', 'medium', 'hard'
