@@ -52,13 +52,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const type = req.query.type as string;
       const sessionId = req.query.sessionId as string;
+      const industry = req.query.industry as string | undefined;
       
       if (!type) {
         return res.status(400).json({ error: "Question type is required" });
       }
       
-      // Get base questions for the interview type
-      let questions = await storage.getQuestionsByType(type as any);
+      // Get base questions for the interview type (with optional industry filter)
+      let questions = await storage.getQuestionsByType(type as any, industry);
       
       // If sessionId is provided, enhance questions with job description context
       if (sessionId) {
@@ -96,6 +97,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(questions);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch questions" });
+    }
+  });
+
+  app.get("/api/technical-industries", async (req, res) => {
+    try {
+      const industries = await storage.getTechnicalIndustries();
+      res.json(industries);
+    } catch (error) {
+      console.error('Error fetching technical industries:', error);
+      res.status(500).json({ error: 'Failed to fetch technical industries' });
     }
   });
 

@@ -57,10 +57,14 @@ export default function Preparation() {
   });
 
   const { data: questions, isLoading: questionsLoading } = useQuery({
-    queryKey: ['/api/questions', session?.interviewType, sessionId],
+    queryKey: ['/api/questions', session?.interviewType, session?.industry, sessionId],
     queryFn: async () => {
       if (!session?.interviewType || !sessionId) return [];
-      const response = await fetch(`/api/questions?type=${session.interviewType}&sessionId=${sessionId}`);
+      let url = `/api/questions?type=${session.interviewType}&sessionId=${sessionId}`;
+      if (session.industry) {
+        url += `&industry=${session.industry}`;
+      }
+      const response = await fetch(url);
       return response.json();
     },
     enabled: !!session?.interviewType && !!sessionId,
