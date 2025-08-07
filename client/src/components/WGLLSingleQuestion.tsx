@@ -156,7 +156,8 @@ export default function WGLLSingleQuestion({
                       formattedText = formattedText
                         .replace(/([.!?])\s+([A-Z][a-z])/g, '$1\n\n$2') // Break after sentences
                         .replace(/:\s*([A-Z])/g, ':\n\n$1') // Break after colons
-                        .replace(/\.\s*([0-9]+\.)/g, '.\n\n$1') // Break before numbered lists
+                        .replace(/([0-9]+\.)\s*/g, '• ') // Convert numbered lists to bullet points
+                        .replace(/(\n|^)([0-9]+\.)\s*/g, '$1• ') // Handle numbered lists at line beginnings
                         .replace(/\s*Key\s/g, '\n\n**Key ') // Highlight key points
                         .replace(/\s*Important\s/g, '\n\n**Important ') // Highlight important points
                         .replace(/\s*Additionally,\s*/g, '\n\nAdditionally, ') // Break paragraphs
@@ -183,16 +184,22 @@ export default function WGLLSingleQuestion({
               </div>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-3">
-                {(wgllData?.keySuccessFactors || []).map((factor: string, index: number) => (
-                  <li key={index} className="flex items-start space-x-3">
-                    <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                    </div>
-                    <span className="text-gray-800 leading-relaxed">{factor}</span>
-                  </li>
-                )) || []}
-              </ul>
+              {wgllData?.keySuccessFactors && wgllData.keySuccessFactors.length > 0 ? (
+                <ul className="space-y-3">
+                  {wgllData.keySuccessFactors.map((factor: string, index: number) => (
+                    <li key={index} className="flex items-start space-x-3">
+                      <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <CheckCircle className="w-4 h-4 text-green-600" />
+                      </div>
+                      <span className="text-gray-800 leading-relaxed">{factor}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="text-center py-6">
+                  <p className="text-gray-500">Key success factors are being generated...</p>
+                </div>
+              )}
             </CardContent>
           </Card>
 
@@ -205,16 +212,22 @@ export default function WGLLSingleQuestion({
               </div>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-3">
-                {(wgllData?.expertTips || []).map((tip: string, index: number) => (
-                  <li key={index} className="flex items-start space-x-3">
-                    <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Lightbulb className="w-4 h-4 text-orange-500" />
-                    </div>
-                    <span className="text-gray-800 leading-relaxed">{tip}</span>
-                  </li>
-                )) || []}
-              </ul>
+              {wgllData?.expertTips && wgllData.expertTips.length > 0 ? (
+                <ul className="space-y-3">
+                  {wgllData.expertTips.map((tip: string, index: number) => (
+                    <li key={index} className="flex items-start space-x-3">
+                      <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <Lightbulb className="w-4 h-4 text-orange-500" />
+                      </div>
+                      <span className="text-gray-800 leading-relaxed">{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="text-center py-6">
+                  <p className="text-gray-500">Expert tips are being generated...</p>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
