@@ -9,6 +9,8 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
 - Terminology: "Preparation Session" instead of "Practice Session"
 - Evaluation: Single 5-star rating system (Relevant, Structured, Specific, Aligned, Outcome-orientated)
 - Interview Stage: "Subject-Matter Expertise" instead of "Technical/Specialist"
+- Design Consistency: Follow established design scheme document for all new modules
+- Content Formatting: Use bullet points (•) instead of numbered lists for better readability
 
 ## System Architecture
 
