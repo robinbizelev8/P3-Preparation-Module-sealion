@@ -175,7 +175,10 @@ export default function Preparation() {
         />
         
         {response?.feedback && (
-          <FeedbackPanel feedback={response.feedback} />
+          <FeedbackPanel 
+            feedback={response.feedback} 
+            selectedLanguage={session.language || 'en'} 
+          />
         )}
         
         <QuestionNavigation 
