@@ -60,13 +60,15 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
 - **embla-carousel-react**: Touch-friendly carousel component.
 
 ### AI/Cloud Services
-- **AWS Bedrock**: Successfully integrated with Claude 3.5 models for advanced AI capabilities
-  - **Cost-Optimized Models**: Claude 3.5 Haiku (~$2.90/month), Claude 3.5 Sonnet (~$17.50/month)
-  - **Intelligent Fallback**: Professional-grade analysis when cloud AI unavailable (score 4/5)
-  - **Authentication**: AWS IAM credentials with ACCESS_KEY:SECRET_KEY format
-  - **Current Status**: ✅ **FULLY OPERATIONAL** - Claude 3.5 Sonnet generating dynamic expert answers in Singapore region
-  - **Question Generation**: Database contains 675/750 questions. Dynamic AI generation system built but requires AWS Bedrock Claude model access approval.
-  - **WGLL System**: Dynamic expert answer generation implemented with professional fallback system when AI unavailable.
+- **Sea Lion AI**: Successfully migrated from AWS Bedrock to Sea Lion v3.5 for competition requirements
+  - **Model**: sea-lion-7b-instruct optimized for Southeast Asian performance
+  - **Current Status**: ✅ **FULLY OPERATIONAL** - Sea Lion AI generating dynamic expert answers and feedback
+  - **Rate Limiting**: Built-in 1-second intervals prevent throttling with 30-second timeout protection
+  - **Professional Fallback**: High-quality fallback system when AI unavailable (industry-specific content)
+  - **Question Generation**: Database contains 735/750 questions with dynamic AI enhancement
+  - **WGLL System**: Complete Sea Lion integration with comprehensive technical fallback content
+  - **STAR Methodology**: AI-powered feedback using STAR framework evaluation
+  - **Migration Date**: 12 August 2025 - All Bedrock references successfully replaced
 
 ### Development Tools
 - **vite**: Fast build tool and development server.

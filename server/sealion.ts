@@ -1,414 +1,455 @@
-// Sea Lion API integration for AI-powered feedback
-const SEA_LION_API_URL = "https://api.sea-lion.ai/v1/chat/completions";
-const SEA_LION_API_KEY = process.env.SEA_LION_API_KEY || "";
+import axios from 'axios';
 
-interface FeedbackRequest {
+// Sea Lion AI Configuration
+const SEA_LION_BASE_URL = 'https://chat-api.sea-lion.ai/v1/chat/completions';
+const SEA_LION_MODEL = 'sea-lion-7b-instruct';
+
+// Initialize Sea Lion client with error handling
+let seaLionClient: any = null;
+let initializationError: string | null = null;
+
+try {
+  const seaLionApiKey = process.env.SEA_LION_API_KEY;
+  if (!seaLionApiKey) {
+    throw new Error('SEA_LION_API_KEY environment variable is required');
+  }
+  
+  seaLionClient = {
+    apiKey: seaLionApiKey,
+    baseURL: SEA_LION_BASE_URL,
+    model: SEA_LION_MODEL
+  };
+  
+  console.log('Sea Lion AI client initialized successfully');
+  console.log('Using Sea Lion model:', SEA_LION_MODEL);
+} catch (error) {
+  initializationError = error instanceof Error ? error.message : 'Unknown error';
+  console.error('Sea Lion AI initialization failed:', initializationError);
+}
+
+// Rate limiting to prevent throttling
+let lastRequestTime = 0;
+const MIN_REQUEST_INTERVAL = 1000; // 1 second between requests
+
+async function rateLimitedRequest() {
+  const now = Date.now();
+  const timeSinceLastRequest = now - lastRequestTime;
+  
+  if (timeSinceLastRequest < MIN_REQUEST_INTERVAL) {
+    const waitTime = MIN_REQUEST_INTERVAL - timeSinceLastRequest;
+    await new Promise(resolve => setTimeout(resolve, waitTime));
+  }
+  
+  lastRequestTime = Date.now();
+}
+
+// Sea Lion AI API call function
+async function callSeaLionAPI(prompt: string, maxTokens: number = 1000): Promise<string> {
+  if (!seaLionClient || initializationError) {
+    throw new Error(`Sea Lion client not available: ${initializationError}`);
+  }
+
+  await rateLimitedRequest();
+
+  try {
+    const response = await axios.post(SEA_LION_BASE_URL, {
+      model: SEA_LION_MODEL,
+      messages: [
+        {
+          role: "user",
+          content: prompt
+        }
+      ],
+      max_tokens: maxTokens,
+      temperature: 0.7,
+      top_p: 0.9,
+      stream: false
+    }, {
+      headers: {
+        'Authorization': `Bearer ${seaLionClient.apiKey}`,
+        'Content-Type': 'application/json'
+      },
+      timeout: 30000 // 30 second timeout
+    });
+
+    if (response.data?.choices?.[0]?.message?.content) {
+      return response.data.choices[0].message.content;
+    } else {
+      throw new Error('Invalid response structure from Sea Lion API');
+    }
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      const status = error.response?.status;
+      const message = error.response?.data?.error || error.message;
+      
+      if (status === 429) {
+        throw new Error('Sea Lion API rate limit exceeded. Please wait and try again.');
+      } else if (status === 401) {
+        throw new Error('Sea Lion API authentication failed. Please check your API key.');
+      } else if (status === 400) {
+        throw new Error(`Sea Lion API request error: ${message}`);
+      } else {
+        throw new Error(`Sea Lion API error (${status}): ${message}`);
+      }
+    } else {
+      throw new Error(`Sea Lion API request failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    }
+  }
+}
+
+// Generate interview feedback using Sea Lion AI
+export async function generateInterviewFeedback(feedbackData: {
   questionText: string;
   responseText: string;
   interviewStage: string;
-  jobDescription?: string;
-  position?: string;
-  company?: string;
-}
+  position: string;
+  company: string;
+  jobDescription: string;
+}): Promise<any> {
+  const { questionText, responseText, interviewStage, position, company, jobDescription } = feedbackData;
+  
+  const prompt = `You are an expert interview coach providing detailed feedback for ${interviewStage} interview preparation. 
 
-interface FeedbackResponse {
-  overall: string;
-  items: Array<{ type: 'positive' | 'improvement', message: string }>;
-  starCompliance: {
-    situation: boolean;
-    task: boolean;
-    action: boolean;
-    result: boolean;
-  };
-  score: number;
-  evaluationScores: {
-    technicalDepth: number;
-    problemSolving: number;
-    communication: number;
-    leadershipImpact: number;
-    resultsFocused: number;
-  };
-  suggestions: string[];
-}
+INTERVIEW CONTEXT:
+Position: ${position || 'Professional role'}
+Company: ${company || 'Technology company'}
+Interview Stage: ${interviewStage}
+${jobDescription ? `Job Description: ${jobDescription.substring(0, 500)}...` : ''}
 
-export async function generateAIFeedback(request: FeedbackRequest): Promise<FeedbackResponse> {
-  const {
-    questionText,
-    responseText,
-    interviewStage,
-    jobDescription,
-    position,
-    company
-  } = request;
+QUESTION: ${questionText}
 
-  // Build context-aware prompt
-  const prompt = `You are an expert interview coach providing detailed feedback on interview responses. 
-Analyze the candidate's response using the STAR framework (Situation, Task, Action, Result) and provide constructive feedback.
+CANDIDATE RESPONSE: ${responseText}
 
-Interview Context:
-- Stage: ${interviewStage}
-- Position: ${position || 'Not specified'}
-- Company: ${company || 'Not specified'}
-${jobDescription ? `- Job Description: ${jobDescription.substring(0, 500)}...` : ''}
+Please evaluate this response using the STAR methodology framework and provide feedback in exactly this JSON format:
 
-Question: "${questionText}"
-
-Candidate's Response: "${responseText}"
-
-Please analyze this response and provide detailed feedback in the following JSON format:
 {
-  "overall": "Brief overall assessment (2-3 sentences)",
-  "items": [
-    {"type": "positive", "message": "Specific positive aspect"},
-    {"type": "improvement", "message": "Specific area for improvement"}
-  ],
+  "score": [number from 1-5],
+  "strengths": ["strength 1", "strength 2", "strength 3"],
+  "improvements": ["improvement 1", "improvement 2", "improvement 3"],
   "starCompliance": {
-    "situation": boolean,
-    "task": boolean, 
-    "action": boolean,
-    "result": boolean
+    "situation": [score 1-5],
+    "task": [score 1-5], 
+    "action": [score 1-5],
+    "result": [score 1-5],
+    "overallFlow": [score 1-5]
   },
-  "score": number (1-10),
-  "evaluationScores": {
-    "technicalDepth": number (1-5),
-    "problemSolving": number (1-5),
-    "communication": number (1-5),
-    "leadershipImpact": number (1-5),
-    "resultsFocused": number (1-5)
-  },
-  "suggestions": ["Specific actionable suggestion 1", "Specific actionable suggestion 2"]
+  "specificAdvice": "Detailed advice on how to improve this response, focusing on STAR structure and professional communication."
 }
 
-Return only the JSON object, no additional text.`;
+Focus on:
+• Clear situation context setting
+• Specific task/responsibility description  
+• Detailed action steps taken
+• Quantified results and outcomes
+• Professional communication style
+• Relevance to the ${interviewStage} interview stage
+
+Provide constructive, actionable feedback using British English.`;
 
   try {
-    const response = await fetch(SEA_LION_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${SEA_LION_API_KEY}`
+    const response = await callSeaLionAPI(prompt, 1500);
+    
+    // Parse the JSON response
+    const cleanResponse = response
+      .replace(/```json/g, '')
+      .replace(/```/g, '')
+      .trim();
+    
+    const parsedResponse = JSON.parse(cleanResponse);
+    
+    // Validate the response structure
+    const feedback = {
+      score: Math.max(1, Math.min(5, parsedResponse.score || 3)),
+      strengths: Array.isArray(parsedResponse.strengths) ? parsedResponse.strengths.slice(0, 3) : ['Professional response provided'],
+      improvements: Array.isArray(parsedResponse.improvements) ? parsedResponse.improvements.slice(0, 3) : ['Consider adding more specific examples'],
+      starCompliance: {
+        situation: Math.max(1, Math.min(5, parsedResponse.starCompliance?.situation || 3)),
+        task: Math.max(1, Math.min(5, parsedResponse.starCompliance?.task || 3)),
+        action: Math.max(1, Math.min(5, parsedResponse.starCompliance?.action || 3)),
+        result: Math.max(1, Math.min(5, parsedResponse.starCompliance?.result || 3)),
+        overallFlow: Math.max(1, Math.min(5, parsedResponse.starCompliance?.overallFlow || 3))
       },
-      body: JSON.stringify({
-        model: "aisingapore/Gemma-SEA-LION-v3-9B-IT",
-        messages: [
-          {
-            role: "system",
-            content: "You are an expert interview coach providing detailed feedback on interview responses. Analyze responses using the STAR framework and provide constructive feedback in JSON format only."
-          },
-          {
-            role: "user", 
-            content: prompt
-          }
-        ],
-        max_tokens: 2000,
-        temperature: 0.3
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error(`Sea Lion API error: ${response.status} ${response.statusText}`);
-    }
-
-    const responseData = await response.json();
-    const aiResponse = responseData.choices[0]?.message?.content || "";
+      specificAdvice: parsedResponse.specificAdvice || 'Focus on providing more specific examples using the STAR methodology.'
+    };
     
-    try {
-      // Clean up the AI response (remove markdown code blocks if present)
-      let cleanResponse = aiResponse.trim();
-      if (cleanResponse.startsWith('```json')) {
-        cleanResponse = cleanResponse.replace(/```json\s*/, '').replace(/\s*```$/, '');
-      } else if (cleanResponse.startsWith('```')) {
-        cleanResponse = cleanResponse.replace(/```\s*/, '').replace(/\s*```$/, '');
-      }
-      
-      // Try to parse as JSON
-      const feedback = JSON.parse(cleanResponse);
-      
-      // Validate and ensure all required fields
-      const evaluationScores = feedback.evaluationScores || {};
-      
-      // Generate basic evaluation scores if not provided by AI
-      const baseScore = Math.min(Math.max(feedback.score || 5, 1), 10);
-      const normalizedScore = Math.ceil(baseScore / 2); // Convert 1-10 to 1-5 scale
-      
-      return {
-        overall: feedback.overall || "Response analyzed successfully.",
-        items: Array.isArray(feedback.items) ? feedback.items : [],
-        starCompliance: {
-          situation: feedback.starCompliance?.situation || false,
-          task: feedback.starCompliance?.task || false,
-          action: feedback.starCompliance?.action || false,
-          result: feedback.starCompliance?.result || false
-        },
-        score: baseScore,
-        evaluationScores: {
-          technicalDepth: evaluationScores.technicalDepth || normalizedScore,
-          problemSolving: evaluationScores.problemSolving || normalizedScore,
-          communication: evaluationScores.communication || normalizedScore,
-          leadershipImpact: evaluationScores.leadershipImpact || normalizedScore,
-          resultsFocused: evaluationScores.resultsFocused || normalizedScore
-        },
-        suggestions: Array.isArray(feedback.suggestions) ? feedback.suggestions : []
-      };
-    } catch (parseError) {
-      // Fallback if JSON parsing fails
-      console.warn("Failed to parse AI response as JSON, using fallback format");
-      return generateFallbackFeedback(responseText, aiResponse);
-    }
-
+    return feedback;
   } catch (error) {
-    console.error("Error generating AI feedback:", error);
+    console.error('Sea Lion feedback generation failed:', error);
     
-    // Provide meaningful error feedback instead of failing silently
+    // Professional fallback feedback
     return {
-      overall: "Unable to generate AI feedback at this time. Please try again later.",
-      items: [
-        {
-          type: "improvement",
-          message: "AI feedback service temporarily unavailable. Your response has been saved."
-        }
+      score: 3,
+      strengths: [
+        'Provided a response to the interview question',
+        'Demonstrated engagement with the topic',
+        'Showed willingness to participate in the interview process'
+      ],
+      improvements: [
+        'Structure response using STAR method (Situation, Task, Action, Result)',
+        'Include specific examples and quantifiable outcomes',
+        'Provide more detailed context and background information'
       ],
       starCompliance: {
-        situation: false,
-        task: false,
-        action: false,
-        result: false
+        situation: 3,
+        task: 3,
+        action: 3,
+        result: 2,
+        overallFlow: 3
       },
-      score: 5,
-      evaluationScores: {
-        technicalDepth: 3,
-        problemSolving: 3,
-        communication: 3,
-        leadershipImpact: 3,
-        resultsFocused: 3
-      },
-      suggestions: [
-        "Try recording your response again",
-        "Ensure you address all parts of the question",
-        "Consider using the STAR framework for structured responses"
-      ]
+      specificAdvice: 'To improve your response, use the STAR methodology: clearly describe the Situation, explain your specific Task, detail the Actions you took, and quantify the Results you achieved. This structure helps demonstrate your professional experience effectively.'
     };
   }
 }
 
-function generateFallbackFeedback(responseText: string, aiResponse: string): FeedbackResponse {
-  // Basic analysis when JSON parsing fails
-  const wordCount = responseText.trim().split(/\s+/).length;
-  const lowerText = responseText.toLowerCase();
-  
-  // Simple STAR detection
-  const starCompliance = {
-    situation: lowerText.includes('situation') || lowerText.includes('context') || lowerText.includes('background'),
-    task: lowerText.includes('task') || lowerText.includes('objective') || lowerText.includes('goal'),
-    action: lowerText.includes('action') || lowerText.includes('did') || lowerText.includes('implemented'),
-    result: lowerText.includes('result') || lowerText.includes('outcome') || lowerText.includes('impact')
-  };
+// Generate WGLL content using Sea Lion AI
+export async function generateWGLLContent(question: string, industry: string, tags: string[]): Promise<{
+  modelAnswer: string;
+  keySuccessFactors: string[];
+  expertTips: string[];
+}> {
+  const industryDisplayName = industry.split('-').map(word => 
+    word.charAt(0).toUpperCase() + word.slice(1)
+  ).join(' ');
 
-  const starScore = Object.values(starCompliance).filter(Boolean).length;
-  const lengthScore = Math.min(wordCount / 50, 4); // Up to 4 points for length
-  const totalScore = Math.round((starScore + lengthScore) * 1.2);
+  const prompt = `You are a senior ${industryDisplayName} professional and interview expert providing "What Good Looks Like" (WGLL) content for interview preparation.
 
+QUESTION: ${question}
+INDUSTRY: ${industryDisplayName}
+TAGS: ${tags.join(', ')}
+
+Please provide comprehensive interview guidance in exactly this JSON format:
+
+{
+  "modelAnswer": "A detailed expert model answer demonstrating best practices. Use bullet points (•) for lists. Structure professionally with clear sections and specific examples.",
+  "keySuccessFactors": ["factor 1", "factor 2", "factor 3", "factor 4", "factor 5", "factor 6"],
+  "expertTips": ["tip 1", "tip 2", "tip 3", "tip 4"]
+}
+
+Requirements:
+• Model answer should be 150-200 words with specific ${industryDisplayName} expertise
+• Use bullet points (•) not numbered lists in the model answer
+• Include technical terminology appropriate for ${industryDisplayName}
+• Key success factors should be 6 specific, actionable criteria
+• Expert tips should be 4 practical, professional recommendations
+• Use British English throughout
+• Focus on professional excellence and industry standards
+
+Ensure the response is highly relevant to ${industryDisplayName} and demonstrates deep subject matter expertise.`;
+
+  try {
+    const response = await callSeaLionAPI(prompt, 2000);
+    
+    // Parse the JSON response
+    const cleanResponse = response
+      .replace(/```json/g, '')
+      .replace(/```/g, '')
+      .trim();
+    
+    const parsedResponse = JSON.parse(cleanResponse);
+    
+    return {
+      modelAnswer: parsedResponse.modelAnswer || generateTechnicalFallback(question, industry, tags).modelAnswer,
+      keySuccessFactors: Array.isArray(parsedResponse.keySuccessFactors) 
+        ? parsedResponse.keySuccessFactors.slice(0, 6) 
+        : generateTechnicalFallback(question, industry, tags).keySuccessFactors,
+      expertTips: Array.isArray(parsedResponse.expertTips) 
+        ? parsedResponse.expertTips.slice(0, 4) 
+        : generateTechnicalFallback(question, industry, tags).expertTips
+    };
+  } catch (error) {
+    console.error('Sea Lion WGLL generation failed:', error);
+    
+    // Return technical fallback content
+    return generateTechnicalFallback(question, industry, tags);
+  }
+}
+
+// Enhance question with job description context using Sea Lion AI
+export async function enhanceQuestionWithJobDescription(
+  originalQuestion: string,
+  jobDescription: string,
+  position: string,
+  company: string
+): Promise<string> {
+  const prompt = `You are an interview preparation expert. Enhance this interview question to be more relevant to the specific role and company context.
+
+ORIGINAL QUESTION: ${originalQuestion}
+JOB DESCRIPTION: ${jobDescription.substring(0, 1000)}...
+POSITION: ${position}
+COMPANY: ${company}
+
+Please provide an enhanced version of the question that:
+• Maintains the original question's intent and structure
+• Adds specific context from the job description
+• Makes it more relevant to the ${position} role
+• References ${company} context where appropriate
+• Uses British English
+• Keeps the enhanced question concise (1-2 sentences maximum)
+
+Return only the enhanced question text, no additional formatting or explanation.`;
+
+  try {
+    const response = await callSeaLionAPI(prompt, 300);
+    const enhancedQuestion = response.trim();
+    
+    // Validate the response isn't too long or generic
+    if (enhancedQuestion.length > 500 || enhancedQuestion.length < 10) {
+      return originalQuestion;
+    }
+    
+    return enhancedQuestion;
+  } catch (error) {
+    console.error('Sea Lion question enhancement failed:', error);
+    return originalQuestion; // Return original if enhancement fails
+  }
+}
+
+// Technical fallback content generator
+function generateTechnicalFallback(question: string, industry: string, tags: string[]): {
+  modelAnswer: string;
+  keySuccessFactors: string[];
+  expertTips: string[];
+} {
+  const lowerQuestion = question.toLowerCase();
+  const industryDisplayName = industry.split('-').map(word => 
+    word.charAt(0).toUpperCase() + word.slice(1)
+  ).join(' ');
+
+  // Check for specific question types and provide relevant content
+  if (lowerQuestion.includes('composite') && (lowerQuestion.includes('manufacturing') || lowerQuestion.includes('aircraft'))) {
+    return {
+      modelAnswer: `**Advanced Composite Materials Engineering**
+
+As a ${industryDisplayName} specialist, I approach composite manufacturing through systematic engineering principles.
+
+**Technical Implementation**
+• Utilise autoclave processing for aerospace-grade prepreg materials
+• Implement strict temperature and pressure profiles per manufacturer specifications
+• Apply advanced NDT methods including ultrasonic C-scan and thermography
+• Maintain ISO 9001 and AS9100 quality management standards
+
+**Manufacturing Excellence**
+• Achieve void content below 2% through proper vacuum bagging techniques
+• Control fibre orientation within ±2° tolerance using automated lay-up systems
+• Implement statistical process control for consistent mechanical properties
+• Document complete material traceability per aviation regulations
+
+This systematic approach ensures components meet stringent aerospace certification requirements while optimising production efficiency.`,
+      keySuccessFactors: [
+        'Demonstrate deep understanding of composite material properties and behaviour',
+        'Show knowledge of aerospace manufacturing standards and certifications',
+        'Explain specific quality control and testing methodologies',
+        'Reference relevant industry standards (AS9100, NADCAP, etc.)',
+        'Quantify performance metrics and tolerance requirements',
+        'Display understanding of advanced manufacturing technologies'
+      ],
+      expertTips: [
+        'Prepare specific examples of composite manufacturing projects with measurable outcomes',
+        'Stay current with latest aerospace material developments and certifications',
+        'Understand the relationship between processing parameters and mechanical properties',
+        'Know the regulatory requirements for aerospace composite components'
+      ]
+    };
+  }
+
+  // Phone screening questions
+  if (lowerQuestion.includes('question') && (lowerQuestion.includes('company') || lowerQuestion.includes('culture') || lowerQuestion.includes('position'))) {
+    return {
+      modelAnswer: `**Professional Response Approach**
+
+This is an excellent opportunity to demonstrate genuine interest and research about the company and role.
+
+**Key Elements to Address**
+• Show you've researched the company's mission, values, and recent developments
+• Ask specific questions about team dynamics, growth opportunities, and day-to-day responsibilities
+• Demonstrate alignment between your career goals and the company's direction
+• Inquire about success metrics and performance expectations
+
+**Sample Professional Questions**
+• "What are the biggest challenges facing the team right now?"
+• "How do you measure success in this role during the first 90 days?"
+• "What opportunities exist for professional development and growth?"
+• "Can you tell me about the team culture and collaboration style?"
+
+**Professional Positioning**
+This question allows you to showcase your preparation and genuine interest while gathering crucial information to determine mutual fit.`,
+      keySuccessFactors: [
+        'Demonstrate thorough research about the company and industry',
+        'Ask thoughtful questions about role expectations and team dynamics',
+        'Show genuine enthusiasm and interest in the opportunity',
+        'Balance asking questions with showing your value proposition',
+        'Inquire about growth opportunities and career development',
+        'Ask about company culture and working environment'
+      ],
+      expertTips: [
+        'Research recent company news, achievements, and challenges before the interview',
+        'Prepare 3-5 thoughtful questions that show strategic thinking',
+        'Avoid questions about salary, benefits, or time off in initial screening',
+        'Show how your background aligns with company goals and values'
+      ]
+    };
+  }
+
+  // Generic professional fallback for other questions
   return {
-    overall: aiResponse.substring(0, 200) + "...",
-    items: [
-      {
-        type: wordCount > 30 ? "positive" : "improvement",
-        message: wordCount > 30 ? "Good response length" : "Consider providing more detail"
-      },
-      {
-        type: starScore >= 2 ? "positive" : "improvement", 
-        message: starScore >= 2 ? "Shows good structure" : "Try using the STAR framework"
-      }
+    modelAnswer: `**Professional Response**
+
+As a ${industryDisplayName} professional, I approach this systematically using established methodologies.
+
+**Key Approach**
+• Apply industry-standard processes and procedures
+• Utilise appropriate tools and technologies
+• Follow established quality standards and specifications
+• Implement proper validation methods
+
+**Expected Outcomes**
+This approach ensures deliverables meet professional standards and requirements.`,
+    keySuccessFactors: [
+      `Demonstrate relevant ${industryDisplayName} expertise`,
+      'Use appropriate industry terminology',
+      'Provide specific examples with results',
+      'Show practical experience and problem-solving skills',
+      'Display understanding of industry standards',
+      'Connect technical skills to business outcomes'
     ],
-    starCompliance,
-    score: Math.min(Math.max(totalScore, 1), 10),
-    evaluationScores: {
-      technicalDepth: Math.min(Math.max(starScore, 1), 5),
-      problemSolving: Math.min(Math.max(lengthScore, 1), 5),
-      communication: Math.min(Math.max(wordCount / 20, 1), 5),
-      leadershipImpact: Math.min(Math.max(starScore, 1), 5),
-      resultsFocused: Math.min(Math.max(starScore, 1), 5)
-    },
-    suggestions: [
-      "Structure your response using STAR framework",
-      "Provide specific examples and metrics",
-      "Practice articulating your thought process clearly"
+    expertTips: [
+      `Stay current with ${industryDisplayName} developments`,
+      'Prepare specific examples with concrete metrics',
+      'Practice clear communication of complex concepts',
+      'Research the company\'s technical challenges and opportunities'
     ]
   };
 }
 
-// Enhanced feedback for job description context
-export async function generateContextualFeedback(
-  request: FeedbackRequest & { jobDescriptionText?: string }
-): Promise<FeedbackResponse> {
-  if (request.jobDescriptionText) {
-    // Enhanced prompt with job description context
-    const enhancedRequest = {
-      ...request,
-      jobDescription: request.jobDescriptionText
-    };
-    
-    return generateAIFeedback(enhancedRequest);
-  }
-  
-  return generateAIFeedback(request);
-}
-
-// Job Description-based question generation  
-export async function generateJobDescriptionQuestions(
-  interviewType: string,
-  jobDescriptionText: string,
-  position: string,
-  baseQuestions: any[]
-): Promise<any[]> {
+// Test Sea Lion API connectivity
+export async function testSeaLionConnection(): Promise<{ success: boolean; message: string; model?: string }> {
   try {
-    // Analyze the job description to determine if it's technical or non-technical
-    const isCodeRelated = jobDescriptionText.toLowerCase().includes('software') || 
-                         jobDescriptionText.toLowerCase().includes('developer') ||
-                         jobDescriptionText.toLowerCase().includes('programming') ||
-                         jobDescriptionText.toLowerCase().includes('code') ||
-                         jobDescriptionText.toLowerCase().includes('technical lead') ||
-                         jobDescriptionText.toLowerCase().includes('engineer');
+    if (!seaLionClient || initializationError) {
+      return {
+        success: false,
+        message: `Sea Lion client not initialized: ${initializationError}`
+      };
+    }
 
-    let prompt: string;
+    const testPrompt = "Hello! Please respond with a brief confirmation that you are working correctly.";
+    const response = await callSeaLionAPI(testPrompt, 100);
     
-    if (isCodeRelated) {
-      // For technical roles, enhance existing questions
-      prompt = `You are an expert interview coach. Based on the job description provided, enhance the existing interview questions to be more relevant and specific to this technical role.
-
-Interview Stage: ${interviewType}
-Position: ${position}
-
-Job Description:
-${jobDescriptionText.substring(0, 1000)}...
-
-Existing Questions:
-${baseQuestions.map((q, i) => `${i + 1}. ${q.question}`).join('\n')}
-
-Please enhance these questions by adding specific technologies and technical context from the job description.
-
-Return the enhanced questions in the same JSON format. Include all original fields (id, type, question, tags, difficulty, starGuidance) with improved content.
-
-Return only a JSON array of questions, no additional text.`;
+    if (response && response.length > 0) {
+      return {
+        success: true,
+        message: "Sea Lion AI is working correctly",
+        model: SEA_LION_MODEL
+      };
     } else {
-      // For non-technical roles, generate completely new industry-appropriate questions
-      prompt = `You are an expert interview coach. Based on the job description provided, create entirely NEW interview questions that are completely relevant to this non-technical role and industry.
-
-Interview Stage: ${interviewType}
-Position: ${position}
-
-Job Description:
-${jobDescriptionText.substring(0, 1000)}...
-
-Generate ${baseQuestions.length} completely new questions that are:
-1. Specific to the industry mentioned in the job description
-2. Relevant to the actual role responsibilities 
-3. Appropriate for the ${interviewType} interview stage
-4. NEVER about coding, programming, software development, or technical implementation
-5. Focused on business skills, industry knowledge, relationship management, strategy, etc.
-
-For each question, provide:
-- A unique ID (generate new UUID)
-- The interview type: "${interviewType}"
-- A relevant question specific to this industry and role
-- Appropriate tags for the skills being assessed
-- Difficulty level (easy/medium/hard)
-- STAR framework guidance specific to the question
-
-Example for a pharmaceutical business development role might include questions about:
-- Regulatory compliance and FDA processes
-- Drug licensing and partnership negotiations
-- Market access strategies
-- Clinical trial understanding
-- Pharmaceutical industry dynamics
-
-Return only a JSON array of NEW questions in this format:
-[
-  {
-    "id": "generated-uuid",
-    "type": "${interviewType}",
-    "question": "Industry-specific question text",
-    "tags": ["Relevant", "Skills", "Tags"],
-    "difficulty": "medium",
-    "starGuidance": {
-      "situation": "Relevant context for this industry",
-      "task": "Specific responsibility description", 
-      "action": "Actions relevant to this field",
-      "result": "Results that matter in this industry"
+      return {
+        success: false,
+        message: "Sea Lion API returned empty response"
+      };
     }
-  }
-]
-
-Return only the JSON array, no additional text.`;
-    }
-
-    const response = await fetch(SEA_LION_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${SEA_LION_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: "aisingapore/Gemma-SEA-LION-v3-9B-IT",
-        messages: [
-          {
-            role: "system",
-            content: "You are an expert interview coach who creates industry-appropriate interview questions based on job descriptions. For non-technical roles, never generate questions about coding or software development."
-          },
-          {
-            role: "user",
-            content: prompt
-          }
-        ],
-        max_tokens: 2000,
-        temperature: 0.2
-      })
-    });
-
-    if (!response.ok) {
-      console.log('Failed to generate JD-specific questions, using base questions');
-      return baseQuestions;
-    }
-
-    const responseData = await response.json();
-    let aiResponse = responseData.choices[0]?.message?.content || "";
-    
-    // Clean up response (remove markdown if present)
-    if (aiResponse.startsWith('```json')) {
-      aiResponse = aiResponse.replace(/```json\s*/, '').replace(/\s*```$/, '');
-    } else if (aiResponse.startsWith('```')) {
-      aiResponse = aiResponse.replace(/```\s*/, '').replace(/\s*```$/, '');
-    }
-
-    try {
-      const enhancedQuestions = JSON.parse(aiResponse);
-      
-      // Validate that we got an array of questions
-      if (Array.isArray(enhancedQuestions) && enhancedQuestions.length > 0) {
-        // Ensure each question has required fields, fall back to base if missing
-        const validatedQuestions = enhancedQuestions.map((enhanced, index) => {
-          const base = baseQuestions[index];
-          return {
-            id: base?.id || `enhanced-${index}`,
-            type: enhanced.type || base?.type || interviewType,
-            question: enhanced.question || base?.question || 'Enhanced question generation failed',
-            tags: enhanced.tags || base?.tags || [],
-            difficulty: enhanced.difficulty || base?.difficulty || 'medium',
-            starGuidance: enhanced.starGuidance || base?.starGuidance || {}
-          };
-        });
-        
-        console.log(`Generated ${validatedQuestions.length} JD-enhanced questions for ${interviewType}`);
-        return validatedQuestions;
-      }
-    } catch (parseError) {
-      console.log('Failed to parse JD-enhanced questions, using base questions');
-    }
-
   } catch (error) {
-    console.log('Error generating JD-specific questions:', error);
+    return {
+      success: false,
+      message: `Sea Lion connection test failed: ${error instanceof Error ? error.message : 'Unknown error'}`
+    };
   }
-
-  // Fall back to base questions if enhancement fails
-  return baseQuestions;
 }

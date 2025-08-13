@@ -7,7 +7,7 @@ import multer from "multer";
 import path from "path";
 import fs from "fs/promises";
 import express from "express";
-import { generateInterviewFeedback, enhanceQuestionWithJobDescription } from './bedrock';
+import { generateInterviewFeedback, enhanceQuestionWithJobDescription, testSeaLionConnection } from './sealion';
 import type { InterviewType, Question } from "@shared/schema";
 import mammoth from "mammoth";
 
@@ -212,7 +212,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
         // Only generate for subject-matter-expertise questions with industry
         if (question.type === 'subject-matter-expertise' && question.industry) {
-          const { generateWGLLContent } = await import('./bedrock');
+          const { generateWGLLContent } = await import('./sealion');
           
           try {
             const wgllData = await generateWGLLContent(
@@ -409,6 +409,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Note: Static file serving for uploads is handled in index.ts
 
+  // Test Sea Lion AI connection endpoint
+  app.get("/api/test-ai", async (req, res) => {
+    try {
+      const testResult = await testSeaLionConnection();
+      res.json(testResult);
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: error instanceof Error ? error.message : 'Unknown error' 
+      });
+    }
+  });
+
   // AI feedback generation endpoint
   app.post("/api/feedback", async (req, res) => {
     try {
@@ -471,35 +484,35 @@ async function generateFeedback(
       jobDescription: jobDescriptionText
     };
 
-    // Use Bedrock for feedback generation
-    const feedbackJson = await generateInterviewFeedback(
-      questionText || 'Interview question',
+    // Use Sea Lion AI for feedback generation
+    const feedbackJson = await generateInterviewFeedback({
+      questionText: questionText || 'Interview question',
       responseText,
       interviewStage,
       position,
       company,
-      jobDescriptionText
-    );
+      jobDescription: jobDescriptionText
+    });
     
-    // Parse the JSON response from Bedrock
-    const parsedFeedback = JSON.parse(feedbackJson);
+    // Sea Lion returns feedback object directly (not JSON string)
+    const parsedFeedback = feedbackJson;
     
-    // Convert to our expected format
+    // Convert Sea Lion format to our expected format
     return {
-      overall: parsedFeedback.specificFeedback,
+      overall: parsedFeedback.specificAdvice,
       items: [
         ...parsedFeedback.strengths.map((strength: string) => ({
           type: 'positive' as const,
           message: strength
         })),
-        ...parsedFeedback.areasForImprovement.map((improvement: string) => ({
+        ...parsedFeedback.improvements.map((improvement: string) => ({
           type: 'improvement' as const,
           message: improvement
         }))
       ],
-      score: parsedFeedback.overallScore,
-      suggestions: [parsedFeedback.actionableAdvice],
-      evaluationScores: parsedFeedback.scoreBreakdown
+      score: parsedFeedback.score,
+      suggestions: [parsedFeedback.specificAdvice],
+      evaluationScores: parsedFeedback.starCompliance
     };
     
   } catch (error) {
