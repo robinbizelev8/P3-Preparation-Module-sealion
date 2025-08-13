@@ -160,11 +160,11 @@ export default function Review() {
         </Card>
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-center space-x-4">
-          <Button variant="outline" size="lg">
-            Download Report
-          </Button>
-          <Button size="lg">
+        <div className="flex items-center justify-center">
+          <Button 
+            size="lg"
+            onClick={() => setLocation('/')}
+          >
             Start New Session
           </Button>
         </div>

@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import ProgressTracker from "@/components/ProgressTracker";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Trophy, Download, RotateCcw, Share2 } from "lucide-react";
+import { Trophy, RotateCcw, Share2 } from "lucide-react";
 
 export default function Complete() {
   const { sessionId } = useParams();
@@ -182,18 +182,12 @@ export default function Complete() {
               <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
                 <h4 className="font-medium text-gray-900 mb-2">📤 Share Progress</h4>
                 <p className="text-sm text-gray-600 mb-3">
-                  Download your performance report or share your achievements with mentors.
+                  Share your achievements and progress with mentors or colleagues.
                 </p>
-                <div className="flex space-x-2">
-                  <Button variant="outline" size="sm">
-                    <Download className="w-4 h-4 mr-1" />
-                    Download Report
-                  </Button>
-                  <Button variant="outline" size="sm">
-                    <Share2 className="w-4 h-4 mr-1" />
-                    Share
-                  </Button>
-                </div>
+                <Button variant="outline" size="sm">
+                  <Share2 className="w-4 h-4 mr-1" />
+                  Share
+                </Button>
               </div>
             </div>
           </CardContent>
@@ -206,7 +200,6 @@ export default function Complete() {
             size="lg"
             onClick={() => setLocation(`/review/${sessionId}`)}
           >
-            <Download className="w-5 h-5 mr-2" />
             View Detailed Review
           </Button>
           <Button 
