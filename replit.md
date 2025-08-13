@@ -43,6 +43,7 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
 - **WGLL Content**: Provides "What Good Looks Like" (WGLL) content with expert model answers and unique success factors for 750+ questions across all 5 interview stages.
 - **Job Description Upload**: Allows users to upload job descriptions (PDF, TXT, DOC, DOCX) for AI-tailored feedback and question customisation, with file management capabilities.
 - **ASEAN Multi-Language Support**: ✅ **FULLY OPERATIONAL** - Complete translation system for 9 ASEAN languages using Sea Lion AI. Questions displayed in both English and selected language. Professional interview context maintained across all translations. Supported languages: Bahasa Malaysia, Bahasa Indonesia, Thai, Vietnamese, Filipino, Myanmar (Burmese), Khmer (Cambodian), Lao, and Chinese (Singapore).
+- **Bilingual AI Feedback**: ✅ **FULLY OPERATIONAL** - AI-generated interview feedback automatically translated to user's selected ASEAN language. Dual-panel display showing both English and native language feedback with professional visual design.
 - **British English**: Platform uses British spelling and terminology throughout for consistency.
 
 ## External Dependencies
@@ -74,6 +75,8 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
   - **Migration Date**: 12 August 2025 - All Bedrock references successfully replaced
   - **Translation Date**: 13 August 2025 - ASEAN multi-language feature completed
   - **Database Issue**: Fixed missing language column in sessions table, feature now fully operational
+  - **JSON Parsing Fix**: 13 August 2025 - Fixed Sea Lion AI JSON parsing with control character handling
+  - **Bilingual Feedback**: 13 August 2025 - Complete bilingual feedback system operational with pure ASEAN translations
 
 ### Development Tools
 - **vite**: Fast build tool and development server.

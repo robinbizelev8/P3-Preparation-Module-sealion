@@ -121,21 +121,23 @@ QUESTION: ${questionText}
 
 CANDIDATE RESPONSE: ${responseText}
 
-Please evaluate this response using the STAR methodology framework and provide feedback in exactly this JSON format:
+Please evaluate this response using the STAR methodology framework and provide feedback in exactly this JSON format. Return ONLY valid JSON with no extra text, explanations, or formatting:
 
 {
-  "score": [number from 1-5],
+  "score": 3,
   "strengths": ["strength 1", "strength 2", "strength 3"],
   "improvements": ["improvement 1", "improvement 2", "improvement 3"],
   "starCompliance": {
-    "situation": [score 1-5],
-    "task": [score 1-5], 
-    "action": [score 1-5],
-    "result": [score 1-5],
-    "overallFlow": [score 1-5]
+    "situation": 3,
+    "task": 3, 
+    "action": 3,
+    "result": 3,
+    "overallFlow": 3
   },
   "specificAdvice": "Detailed advice on how to improve this response, focusing on STAR structure and professional communication."
 }
+
+CRITICAL: All text in JSON strings must be on single lines with no line breaks, tabs, or control characters. Escape any quotes with backslashes.
 
 Focus on:
 • Clear situation context setting
@@ -163,7 +165,45 @@ Provide constructive, actionable feedback using British English.`;
       cleanResponse = jsonMatch[0];
     }
     
-    console.log('Cleaned Sea Lion response for parsing:', cleanResponse.substring(0, 200) + '...');
+    // Fix JSON by properly handling strings with newlines and control characters
+    function repairJSON(jsonStr: string): string {
+      // Replace problematic characters within string values only
+      let inString = false;
+      let escaped = false;
+      let result = '';
+      
+      for (let i = 0; i < jsonStr.length; i++) {
+        const char = jsonStr[i];
+        const prevChar = jsonStr[i - 1];
+        
+        if (char === '"' && !escaped) {
+          inString = !inString;
+        }
+        
+        if (inString && !escaped) {
+          // Replace control characters within strings
+          if (char === '\n') {
+            result += ' '; // Replace newlines with spaces
+          } else if (char === '\r') {
+            result += ' '; // Replace carriage returns with spaces
+          } else if (char === '\t') {
+            result += ' '; // Replace tabs with spaces
+          } else {
+            result += char;
+          }
+        } else {
+          result += char;
+        }
+        
+        escaped = (char === '\\' && !escaped);
+      }
+      
+      return result;
+    }
+
+    cleanResponse = repairJSON(cleanResponse);
+    console.log('Repaired Sea Lion response for parsing:', cleanResponse.substring(0, 300) + '...');
+    
     const parsedResponse = JSON.parse(cleanResponse);
     
     // Validate the response structure
