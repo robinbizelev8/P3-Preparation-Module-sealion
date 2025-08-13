@@ -1,11 +1,10 @@
 import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import Header from "@/components/Header";
 import ProgressTracker from "@/components/ProgressTracker";
 import StageHeader from "@/components/StageHeader";
 import QuestionInterface from "@/components/QuestionInterface";
-import LanguageSelector from "@/components/LanguageSelector";
+
 import ResponseInterface from "@/components/ResponseInterface";
 import FeedbackPanel from "@/components/FeedbackPanel";
 import QuestionNavigation from "@/components/QuestionNavigation";
@@ -13,7 +12,7 @@ import EvaluationCriteria from "@/components/EvaluationCriteria";
 import WGLLTeaser from "@/components/WGLLTeaser";
 import { useSession } from "@/contexts/SessionContext";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { InterviewType } from "@shared/schema";
+import type { InterviewType, Session } from "@shared/schema";
 
 const getStageTitle = (interviewType: InterviewType) => {
   const stageTitles = {
@@ -51,9 +50,9 @@ const getStageDescription = (interviewType: InterviewType) => {
 export default function Preparation() {
   const { sessionId } = useParams();
   const { currentSession, currentQuestion, currentResponse, setCurrentSession } = useSession();
-  const [selectedLanguage, setSelectedLanguage] = useState('en');
 
-  const { data: session, isLoading: sessionLoading } = useQuery({
+
+  const { data: session, isLoading: sessionLoading } = useQuery<Session>({
     queryKey: ['/api/sessions', sessionId],
     enabled: !!sessionId,
   });
@@ -142,20 +141,31 @@ export default function Preparation() {
           interviewType={session.interviewType}
         />
 
-        {/* ASEAN Language Selector */}
-        <div className="mb-6">
-          <LanguageSelector
-            value={selectedLanguage}
-            onValueChange={setSelectedLanguage}
-            className="bg-white p-4 rounded-lg shadow-sm border border-gray-200"
-          />
-        </div>
+        {/* Language preference shown only for reference - no need to change */}
+        {session.language && session.language !== 'en' && (
+          <div className="mb-6 bg-green-50 border border-green-200 rounded-lg p-4">
+            <div className="flex items-center space-x-2 text-sm text-green-800">
+              <span className="font-medium">🌏 Interview Language:</span>
+              <span>{session.language === 'ms' ? 'Bahasa Malaysia' : 
+                     session.language === 'id' ? 'Bahasa Indonesia' :
+                     session.language === 'th' ? 'Thai' :
+                     session.language === 'vi' ? 'Vietnamese' :
+                     session.language === 'tl' ? 'Filipino' :
+                     session.language === 'my' ? 'Myanmar' :
+                     session.language === 'km' ? 'Khmer' :
+                     session.language === 'lo' ? 'Lao' :
+                     session.language === 'zh-sg' ? 'Chinese (Singapore)' : 
+                     'Selected Language'}</span>
+              <span className="text-green-600">• Questions shown in both languages</span>
+            </div>
+          </div>
+        )}
         
         <QuestionInterface 
           question={question}
           currentIndex={currentQuestionIndex + 1}
           totalQuestions={questions.length}
-          selectedLanguage={selectedLanguage}
+          selectedLanguage={session.language || 'en'}
         />
         
         <ResponseInterface 
