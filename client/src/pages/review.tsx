@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle } from "lucide-react";
 import type { Session } from "@shared/schema";
+import FeedbackPanel from "@/components/FeedbackPanel";
 
 export default function Review() {
   const { sessionId } = useParams();
@@ -129,28 +130,12 @@ export default function Review() {
                       </div>
                     </div>
                     
-                    {response.feedback?.overall && (
-                      <div className="bg-green-50 border border-green-200 rounded p-3 mb-3">
-                        <p className="text-sm text-gray-700">{response.feedback.overall}</p>
-                      </div>
-                    )}
-
-                    {response.feedback?.items?.length > 0 && (
-                      <div className="space-y-2">
-                        {response.feedback.items.map((item: any, i: number) => (
-                          <div
-                            key={i}
-                            className={`flex items-start space-x-2 text-sm ${
-                              item.type === 'positive' ? 'text-green-700' : 'text-yellow-700'
-                            }`}
-                          >
-                            <span className="flex-shrink-0 mt-0.5">
-                              {item.type === 'positive' ? '✓' : '⚠'}
-                            </span>
-                            <span>{item.message}</span>
-                          </div>
-                        ))}
-                      </div>
+                    {/* Use FeedbackPanel for bilingual display */}
+                    {response.feedback && (
+                      <FeedbackPanel 
+                        feedback={response.feedback} 
+                        selectedLanguage={session?.language || 'en'} 
+                      />
                     )}
                   </div>
                 );

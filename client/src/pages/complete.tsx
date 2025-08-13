@@ -6,6 +6,7 @@ import ProgressTracker from "@/components/ProgressTracker";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Trophy, RotateCcw, Share2 } from "lucide-react";
+import FeedbackPanel from "@/components/FeedbackPanel";
 
 export default function Complete() {
   const { sessionId } = useParams();
