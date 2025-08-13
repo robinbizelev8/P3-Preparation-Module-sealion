@@ -196,53 +196,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // WGLL content routes - Generate dynamic industry-specific expert answers
-  app.get("/api/wgll/:questionId", async (req, res) => {
-    try {
-      // First check if we have cached WGLL content
-      let content = await storage.getWgllContent(req.params.questionId);
-      
-      if (!content) {
-        // Generate new WGLL content dynamically using AI
-        const question = await storage.getQuestion(req.params.questionId);
-        
-        if (!question) {
-          return res.status(404).json({ error: "Question not found" });
-        }
 
-        // Only generate for subject-matter-expertise questions with industry
-        if (question.type === 'subject-matter-expertise' && question.industry) {
-          const { generateWGLLContent } = await import('./sealion');
-          
-          try {
-            const wgllData = await generateWGLLContent(
-              question.question,
-              question.industry,
-              Array.isArray(question.tags) ? question.tags : []
-            );
-
-            // Store the generated content in database for future use
-            content = await storage.createWgllContent({
-              questionId: req.params.questionId,
-              modelAnswer: wgllData.modelAnswer,
-              expertTips: wgllData.expertTips,
-              performanceMetrics: wgllData.keySuccessFactors
-            });
-          } catch (generateError) {
-            console.error('WGLL generation failed:', generateError);
-            return res.status(500).json({ error: "Failed to generate WGLL content" });
-          }
-        } else {
-          return res.status(404).json({ error: "WGLL content not available for this question type" });
-        }
-      }
-      
-      res.json(content);
-    } catch (error) {
-      console.error('WGLL fetch error:', error);
-      res.status(500).json({ error: "Failed to fetch WGLL content" });
-    }
-  });
 
   // Configure multer for file uploads
   const upload = multer({

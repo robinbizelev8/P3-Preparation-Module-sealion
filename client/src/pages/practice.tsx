@@ -9,7 +9,7 @@ import ResponseInterface from "@/components/ResponseInterface";
 import FeedbackPanel from "@/components/FeedbackPanel";
 import QuestionNavigation from "@/components/QuestionNavigation";
 import EvaluationCriteria from "@/components/EvaluationCriteria";
-import WGLLTeaser from "@/components/WGLLTeaser";
+
 import { useSession } from "@/contexts/SessionContext";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { InterviewType, Session } from "@shared/schema";
@@ -57,7 +57,7 @@ export default function Preparation() {
     enabled: !!sessionId,
   });
 
-  const { data: questions, isLoading: questionsLoading } = useQuery({
+  const { data: questions, isLoading: questionsLoading } = useQuery<any[]>({
     queryKey: ['/api/questions', session?.interviewType, session?.industry, sessionId],
     queryFn: async () => {
       if (!session?.interviewType || !sessionId) return [];
@@ -71,7 +71,7 @@ export default function Preparation() {
     enabled: !!session?.interviewType && !!sessionId,
   });
 
-  const { data: responses, isLoading: responsesLoading } = useQuery({
+  const { data: responses, isLoading: responsesLoading } = useQuery<any[]>({
     queryKey: ['/api/responses/session', sessionId],
     enabled: !!sessionId,
   });
@@ -129,16 +129,16 @@ export default function Preparation() {
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <ProgressTracker 
-          currentStage="practice" 
+          currentStage="preparation" 
           currentStep={2}
           totalSteps={4}
         />
         
         <StageHeader 
-          title={getStageTitle(session.interviewType)}
-          subtitle={`${session.position} • ${session.company} • ${getStageCategory(session.interviewType)}`}
-          description={getStageDescription(session.interviewType)}
-          interviewType={session.interviewType}
+          title={getStageTitle((session.interviewType || 'phone-screening') as InterviewType)}
+          subtitle={`${session.position} • ${session.company} • ${getStageCategory((session.interviewType || 'phone-screening') as InterviewType)}`}
+          description={getStageDescription((session.interviewType || 'phone-screening') as InterviewType)}
+          interviewType={(session.interviewType || 'phone-screening') as InterviewType}
         />
 
         {/* Language preference shown only for reference - no need to change */}
@@ -190,7 +190,7 @@ export default function Preparation() {
         
         <EvaluationCriteria scores={response?.evaluationScores || {}} />
         
-        <WGLLTeaser />
+
       </main>
 
       {/* Floating Help Button */}

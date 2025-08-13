@@ -250,76 +250,7 @@ Provide constructive, actionable feedback using British English.`;
   }
 }
 
-// Generate WGLL content using Sea Lion AI
-export async function generateWGLLContent(question: string, industry: string, tags: string[]): Promise<{
-  modelAnswer: string;
-  keySuccessFactors: string[];
-  expertTips: string[];
-}> {
-  const industryDisplayName = industry.split('-').map(word => 
-    word.charAt(0).toUpperCase() + word.slice(1)
-  ).join(' ');
 
-  const prompt = `You are a senior ${industryDisplayName} professional and interview expert providing "What Good Looks Like" (WGLL) content for interview preparation.
-
-QUESTION: ${question}
-INDUSTRY: ${industryDisplayName}
-TAGS: ${tags.join(', ')}
-
-Please provide comprehensive interview guidance in exactly this JSON format:
-
-{
-  "modelAnswer": "A detailed expert model answer demonstrating best practices. Use bullet points (•) for lists. Structure professionally with clear sections and specific examples.",
-  "keySuccessFactors": ["factor 1", "factor 2", "factor 3", "factor 4", "factor 5", "factor 6"],
-  "expertTips": ["tip 1", "tip 2", "tip 3", "tip 4"]
-}
-
-Requirements:
-• Model answer should be 150-200 words with specific ${industryDisplayName} expertise
-• Use bullet points (•) not numbered lists in the model answer
-• Include technical terminology appropriate for ${industryDisplayName}
-• Key success factors should be 6 specific, actionable criteria
-• Expert tips should be 4 practical, professional recommendations
-• Use British English throughout
-• Focus on professional excellence and industry standards
-
-Ensure the response is highly relevant to ${industryDisplayName} and demonstrates deep subject matter expertise.`;
-
-  try {
-    const response = await callSeaLionAPI(prompt, 2000);
-    
-    // Clean and parse the JSON response with better error handling
-    let cleanResponse = response.trim();
-    
-    // Remove any markdown formatting
-    cleanResponse = cleanResponse.replace(/```json\s*/g, '');
-    cleanResponse = cleanResponse.replace(/```\s*/g, '');
-    
-    // Try to extract JSON if there's extra text before/after
-    const jsonMatch = cleanResponse.match(/\{[\s\S]*\}/);
-    if (jsonMatch) {
-      cleanResponse = jsonMatch[0];
-    }
-    
-    console.log('Cleaned Sea Lion WGLL response for parsing:', cleanResponse.substring(0, 200) + '...');
-    const parsedResponse = JSON.parse(cleanResponse);
-    
-    return {
-      modelAnswer: parsedResponse.modelAnswer || generateTechnicalFallback(question, industry, tags).modelAnswer,
-      keySuccessFactors: Array.isArray(parsedResponse.keySuccessFactors) 
-        ? parsedResponse.keySuccessFactors.slice(0, 6) 
-        : generateTechnicalFallback(question, industry, tags).keySuccessFactors,
-      expertTips: Array.isArray(parsedResponse.expertTips) 
-        ? parsedResponse.expertTips.slice(0, 4) 
-        : generateTechnicalFallback(question, industry, tags).expertTips
-    };
-  } catch (error) {
-    console.error('Sea Lion WGLL generation failed:', error);
-    
-    // Return technical fallback content
-    return generateTechnicalFallback(question, industry, tags);
-  }
-}
 
 // Enhance question with job description context using Sea Lion AI
 export async function enhanceQuestionWithJobDescription(

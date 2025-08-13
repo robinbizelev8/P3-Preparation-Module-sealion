@@ -57,13 +57,7 @@ export const responses = pgTable("responses", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const wgllContent = pgTable("wgll_content", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  questionId: varchar("question_id").references(() => questions.id).notNull(),
-  modelAnswer: text("model_answer").notNull(),
-  expertTips: jsonb("expert_tips").default([]), // Array of tips
-  performanceMetrics: jsonb("performance_metrics").default({}),
-});
+
 
 // Insert schemas
 export const insertSessionSchema = createInsertSchema(sessions).omit({
@@ -87,9 +81,7 @@ export const insertResponseSchema = createInsertSchema(responses).omit({
   updatedAt: true,
 });
 
-export const insertWgllContentSchema = createInsertSchema(wgllContent).omit({
-  id: true,
-});
+
 
 export const insertJobDescriptionSchema = createInsertSchema(jobDescriptions).omit({
   id: true,
@@ -100,17 +92,17 @@ export const insertJobDescriptionSchema = createInsertSchema(jobDescriptions).om
 export type Session = typeof sessions.$inferSelect;
 export type Question = typeof questions.$inferSelect;
 export type Response = typeof responses.$inferSelect;
-export type WgllContent = typeof wgllContent.$inferSelect;
+
 export type JobDescription = typeof jobDescriptions.$inferSelect;
 
 export type InsertSession = z.infer<typeof insertSessionSchema>;
 export type InsertQuestion = z.infer<typeof insertQuestionSchema>;
 export type InsertResponse = z.infer<typeof insertResponseSchema>;
-export type InsertWgllContent = z.infer<typeof insertWgllContentSchema>;
+
 export type InsertJobDescription = z.infer<typeof insertJobDescriptionSchema>;
 
 // Additional types for frontend
-export type InterviewStage = 'setup' | 'stage-selection' | 'preparation' | 'review' | 'complete';
+export type InterviewStage = 'setup' | 'stage-selection' | 'preparation' | 'practice' | 'review' | 'complete';
 export type InterviewType = 'phone-screening' | 'functional-team' | 'hiring-manager' | 'subject-matter-expertise' | 'executive-final';
 export type InputMode = 'text' | 'voice';
 export type Difficulty = 'easy' | 'medium' | 'hard';

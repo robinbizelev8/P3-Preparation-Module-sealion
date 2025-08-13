@@ -8,7 +8,7 @@ import Home from "@/pages/home";
 import Preparation from "@/pages/practice";
 import Review from "@/pages/review";
 import Complete from "@/pages/complete";
-import WGLL from "@/pages/wgll";
+
 import LanguageTest from "@/pages/language-test";
 import NotFound from "@/pages/not-found";
 
@@ -18,7 +18,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/preparation/:sessionId" component={Preparation} />
       <Route path="/review/:sessionId" component={Review} />
-      <Route path="/wgll/:sessionId" component={WGLL} />
+
       <Route path="/complete/:sessionId" component={Complete} />
       <Route path="/language-test" component={LanguageTest} />
       <Route component={NotFound} />

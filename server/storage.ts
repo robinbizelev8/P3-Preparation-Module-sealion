@@ -1,4 +1,4 @@
-import { type Session, type Question, type Response, type WgllContent, type JobDescription, type InsertSession, type InsertQuestion, type InsertResponse, type InsertWgllContent, type InsertJobDescription, type InterviewType, type STARGuidance, sessions, questions, responses, wgllContent, jobDescriptions } from "@shared/schema";
+import { type Session, type Question, type Response, type JobDescription, type InsertSession, type InsertQuestion, type InsertResponse, type InsertJobDescription, type InterviewType, type STARGuidance, sessions, questions, responses, jobDescriptions } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, isNotNull, sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -21,9 +21,7 @@ export interface IStorage {
   createResponse(response: InsertResponse): Promise<Response>;
   updateResponse(id: string, updates: Partial<Response>): Promise<Response>;
   
-  // WGLL content
-  getWgllContent(questionId: string): Promise<WgllContent | undefined>;
-  createWgllContent(content: InsertWgllContent): Promise<WgllContent>;
+
   
   // Job Description management
   getJobDescription(id: string): Promise<JobDescription | undefined>;
@@ -1182,18 +1180,7 @@ export class DatabaseStorage implements IStorage {
     return response;
   }
 
-  async getWgllContent(questionId: string): Promise<WgllContent | undefined> {
-    const [content] = await db.select().from(wgllContent).where(eq(wgllContent.questionId, questionId));
-    return content || undefined;
-  }
 
-  async createWgllContent(insertWgllContent: InsertWgllContent): Promise<WgllContent> {
-    const [content] = await db
-      .insert(wgllContent)
-      .values(insertWgllContent)
-      .returning();
-    return content;
-  }
 
   async getJobDescription(id: string): Promise<JobDescription | undefined> {
     const [jobDescription] = await db.select().from(jobDescriptions).where(eq(jobDescriptions.id, id));

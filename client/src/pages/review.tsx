@@ -5,23 +5,24 @@ import ProgressTracker from "@/components/ProgressTracker";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, TrendingUp, MessageSquare, BarChart } from "lucide-react";
+import { CheckCircle } from "lucide-react";
+import type { Session } from "@shared/schema";
 
 export default function Review() {
   const { sessionId } = useParams();
   const [, setLocation] = useLocation();
 
-  const { data: session } = useQuery({
+  const { data: session } = useQuery<Session>({
     queryKey: ['/api/sessions', sessionId],
     enabled: !!sessionId,
   });
 
-  const { data: responses } = useQuery({
+  const { data: responses } = useQuery<any[]>({
     queryKey: ['/api/responses/session', sessionId],
     enabled: !!sessionId,
   });
 
-  const { data: questions } = useQuery({
+  const { data: questions } = useQuery<any[]>({
     queryKey: ['/api/questions', session?.interviewType],
     queryFn: async () => {
       if (!session?.interviewType) return [];
@@ -92,49 +93,7 @@ export default function Review() {
           </CardContent>
         </Card>
 
-        {/* WGLL Content - Now Unlocked */}
-        <Card className="mb-8 bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-purple-accent rounded-full flex items-center justify-center">
-                <CheckCircle className="w-4 h-4 text-white" />
-              </div>
-              <span>What Good Looks Like (WGLL) - Unlocked!</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-              <div className="text-center">
-                <div className="w-12 h-12 bg-warning-yellow rounded-full flex items-center justify-center mx-auto mb-3">
-                  <TrendingUp className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Expert Model Answers</h3>
-                <p className="text-sm text-gray-600">See how top performers structure their responses</p>
-              </div>
-              <div className="text-center">
-                <div className="w-12 h-12 bg-primary-blue rounded-full flex items-center justify-center mx-auto mb-3">
-                  <MessageSquare className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Communication Tips</h3>
-                <p className="text-sm text-gray-600">Learn advanced techniques for clear communication</p>
-              </div>
-              <div className="text-center">
-                <div className="w-12 h-12 bg-success-green rounded-full flex items-center justify-center mx-auto mb-3">
-                  <BarChart className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Performance Analysis</h3>
-                <p className="text-sm text-gray-600">Compare your responses with industry benchmarks</p>
-              </div>
-            </div>
-            <Button 
-              className="w-full" 
-              size="lg"
-              onClick={() => setLocation(`/wgll/${sessionId}`)}
-            >
-              Access WGLL Content
-            </Button>
-          </CardContent>
-        </Card>
+
 
         {/* Question-by-Question Review */}
         <Card className="mb-8">
