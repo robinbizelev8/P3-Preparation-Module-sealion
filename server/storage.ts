@@ -1034,24 +1034,10 @@ export class DatabaseStorage implements IStorage {
     await this.ensureSeeded();
     
     if (type === 'subject-matter-expertise' && industry) {
-      // Filter by specific industry for technical questions and include WGLL content
-      const industryQuestions = await db.select({
-        id: questions.id,
-        type: questions.type,
-        question: questions.question,
-        tags: questions.tags,
-        difficulty: questions.difficulty,
-        starGuidance: questions.starGuidance,
-        industry: questions.industry,
-        wgll_content: {
-          model_answer: wgllContent.modelAnswer,
-          expert_tips: wgllContent.expertTips,
-          performance_metrics: wgllContent.performanceMetrics
-        }
-      })
-      .from(questions)
-      .leftJoin(wgllContent, eq(questions.id, wgllContent.questionId))
-      .where(and(eq(questions.type, type), eq(questions.industry, industry)));
+      // Filter by specific industry for technical questions
+      const industryQuestions = await db.select()
+        .from(questions)
+        .where(and(eq(questions.type, type), eq(questions.industry, industry)));
       
       // If no industry-specific questions found, fall back to all subject-matter-expertise questions
       if (industryQuestions.length === 0) {
@@ -1062,7 +1048,7 @@ export class DatabaseStorage implements IStorage {
       return industryQuestions;
     }
     
-    // For other interview types, get questions without WGLL content
+    // For other interview types, get all questions of that type
     return await db.select().from(questions).where(eq(questions.type, type));
   }
 

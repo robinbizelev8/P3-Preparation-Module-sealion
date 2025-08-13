@@ -54,12 +54,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sessionId = req.query.sessionId as string;
       const industry = req.query.industry as string | undefined;
       
+      console.log('Questions API called with:', { type, sessionId, industry });
+      
       if (!type) {
         return res.status(400).json({ error: "Question type is required" });
       }
       
       // Get base questions for the interview type (with optional industry filter)
+      console.log('Calling storage.getQuestionsByType with:', type, industry);
       let questions = await storage.getQuestionsByType(type as any, industry);
+      console.log('Retrieved questions count:', questions.length);
       
       // If sessionId is provided, enhance questions with job description context
       if (sessionId) {
@@ -96,7 +100,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(questions);
     } catch (error) {
-      res.status(500).json({ error: "Failed to fetch questions" });
+      console.error('Error fetching questions:', error);
+      res.status(500).json({ error: "Failed to fetch questions", details: error instanceof Error ? error.message : "Unknown error" });
     }
   });
 
