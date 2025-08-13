@@ -475,14 +475,57 @@ export async function translateText(text: string, targetLanguage: string): Promi
 
   const languageName = languageNames[targetLanguage] || targetLanguage;
   
-  const prompt = `Translate the following English text to ${languageName}. Maintain the professional tone and interview context. Only provide the translation, no explanations or additional text.
+  const prompt = `You are a professional translator. Translate this English text to ${languageName}, maintaining professional interview tone.
 
-English text:
-${text}`;
+RULES:
+- Output ONLY the ${languageName} translation
+- Do NOT include any explanations, reasoning, or additional text  
+- Do NOT show your thinking process
+- Keep the professional interview context
+
+English text: "${text}"
+
+${languageName} translation:`;
 
   try {
-    const translation = await callSeaLionAPI(prompt, 800);
-    return translation.trim();
+    const response = await callSeaLionAPI(prompt, 800);
+    
+    // Extract only the final translation from the response
+    let translation = response.trim();
+    
+    // If response contains thinking tags or patterns, extract only what's after them
+    if (translation.includes('</think>')) {
+      const afterThink = translation.split('</think>')[1];
+      if (afterThink) {
+        translation = afterThink.trim();
+      }
+    }
+    
+    // Remove any remaining explanatory text and keep only the translation
+    // Look for the actual language text (non-English characters or Malaysian phrases)
+    const lines = translation.split('\n').filter(line => line.trim());
+    
+    // Find the line that contains the actual translation (likely contains target language text)
+    for (let i = lines.length - 1; i >= 0; i--) {
+      const line = lines[i].trim();
+      // Skip lines that look like explanations or English text
+      if (!line.toLowerCase().includes('translation') && 
+          !line.toLowerCase().includes('check') &&
+          !line.toLowerCase().includes('make sure') &&
+          !line.toLowerCase().includes('final') &&
+          !line.toLowerCase().includes('the user') &&
+          !line.toLowerCase().includes('i need') &&
+          line.length > 5) {
+        translation = line;
+        break;
+      }
+    }
+    
+    // Clean up any remaining artifacts
+    translation = translation.replace(/^[^\w\u0100-\u017F\u0590-\u05FF\u0600-\u06FF\u0E00-\u0E7F\u1000-\u109F\u1780-\u17FF\u4E00-\u9FFF]+/, '');
+    translation = translation.replace(/[^\w\s\u0100-\u017F\u0590-\u05FF\u0600-\u06FF\u0E00-\u0E7F\u1000-\u109F\u1780-\u17FF\u4E00-\u9FFF.,?!-]+$/, '');
+    
+    return translation.trim() || text;
   } catch (error) {
     console.error("Translation failed:", error);
     // Return original text as fallback
@@ -510,14 +553,57 @@ export async function translateToEnglish(text: string, sourceLanguage: string): 
 
   const languageName = languageNames[sourceLanguage] || sourceLanguage;
   
-  const prompt = `Translate the following ${languageName} text to English. This is an interview response, so maintain the professional context and meaning. Only provide the English translation, no explanations or additional text.
+  const prompt = `You are a professional translator. Translate this ${languageName} text to English, maintaining professional interview tone.
 
-${languageName} text:
-${text}`;
+RULES:
+- Output ONLY the English translation
+- Do NOT include any explanations, reasoning, or additional text
+- Do NOT show your thinking process  
+- Keep the professional interview context
+
+${languageName} text: "${text}"
+
+English translation:`;
 
   try {
-    const translation = await callSeaLionAPI(prompt, 1000);
-    return translation.trim();
+    const response = await callSeaLionAPI(prompt, 1000);
+    
+    // Extract only the final translation from the response
+    let translation = response.trim();
+    
+    // If response contains thinking tags or patterns, extract only what's after them
+    if (translation.includes('</think>')) {
+      const afterThink = translation.split('</think>')[1];
+      if (afterThink) {
+        translation = afterThink.trim();
+      }
+    }
+    
+    // Remove any remaining explanatory text and keep only the translation
+    // Look for the actual English translation text
+    const lines = translation.split('\n').filter(line => line.trim());
+    
+    // Find the line that contains the actual translation
+    for (let i = lines.length - 1; i >= 0; i--) {
+      const line = lines[i].trim();
+      // Skip lines that look like explanations
+      if (!line.toLowerCase().includes('translation') && 
+          !line.toLowerCase().includes('check') &&
+          !line.toLowerCase().includes('make sure') &&
+          !line.toLowerCase().includes('final') &&
+          !line.toLowerCase().includes('the user') &&
+          !line.toLowerCase().includes('i need') &&
+          line.length > 5) {
+        translation = line;
+        break;
+      }
+    }
+    
+    // Clean up any remaining artifacts
+    translation = translation.replace(/^[^\w\u0100-\u017F\u0590-\u05FF\u0600-\u06FF\u0E00-\u0E7F\u1000-\u109F\u1780-\u17FF\u4E00-\u9FFF]+/, '');
+    translation = translation.replace(/[^\w\s\u0100-\u017F\u0590-\u05FF\u0600-\u06FF\u0E00-\u0E7F\u1000-\u109F\u1780-\u17FF\u4E00-\u9FFF.,?!-]+$/, '');
+    
+    return translation.trim() || text;
   } catch (error) {
     console.error("Translation to English failed:", error);
     // Return original text as fallback
