@@ -73,6 +73,7 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
   - **Translation Quality**: Professional interview context maintained across all languages
   - **Migration Date**: 12 August 2025 - All Bedrock references successfully replaced
   - **Translation Date**: 13 August 2025 - ASEAN multi-language feature completed
+  - **Database Issue**: Fixed missing language column in sessions table, feature now fully operational
 
 ### Development Tools
 - **vite**: Fast build tool and development server.
