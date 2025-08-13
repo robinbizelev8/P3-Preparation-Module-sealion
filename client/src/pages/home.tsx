@@ -8,11 +8,10 @@ import { Label } from "@/components/ui/label";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { toast } from "@/hooks/use-toast";
-import { Phone, Users, TrendingUp, Code, Building, Globe, Languages } from "lucide-react";
+import { Phone, Users, TrendingUp, Code, Building } from "lucide-react";
 import type { InterviewType, JobDescription } from "@shared/schema";
 import JobDescriptionUpload from "@/components/JobDescriptionUpload";
 import TechnicalCategorySelector from "@/components/TechnicalCategorySelector";
-import LanguageSelector from "@/components/LanguageSelector";
 
 const interviewTypes = [
   { value: 'phone-screening' as InterviewType, label: 'Stage 1: Phone/Initial Screening (HR)', icon: Phone, description: 'Basic qualifications, culture fit, salary expectations' },
@@ -86,7 +85,6 @@ export default function Home() {
   const [company, setCompany] = useState('');
   const [selectedJobDescription, setSelectedJobDescription] = useState<JobDescription | null>(null);
   const [selectedIndustry, setSelectedIndustry] = useState<string>('');
-  const [selectedLanguage, setSelectedLanguage] = useState('en');
 
   // Auto-suggest interview stage when position changes
   const handlePositionChange = (value: string) => {
@@ -222,81 +220,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-
-        {/* ASEAN Language Feature Highlight */}
-        <Card className="mb-8 shadow-lg border-2 border-green-100 bg-gradient-to-r from-green-50 to-blue-50 hover:border-green-200 transition-all duration-300">
-          <CardContent className="p-6">
-            <div className="text-center">
-              <div className="flex justify-center items-center space-x-3 mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-blue-500 rounded-full flex items-center justify-center">
-                  <Globe className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-800">🌏 ASEAN Multi-Language Support</h3>
-                  <p className="text-green-700 font-medium">Now Available in 9 Languages!</p>
-                </div>
-              </div>
-              
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6 text-sm">
-                <div className="bg-white/60 rounded-lg p-3 flex items-center space-x-2">
-                  <Languages className="w-4 h-4 text-blue-600" />
-                  <span>🇲🇾 Bahasa Malaysia</span>
-                </div>
-                <div className="bg-white/60 rounded-lg p-3 flex items-center space-x-2">
-                  <Languages className="w-4 h-4 text-blue-600" />
-                  <span>🇮🇩 Bahasa Indonesia</span>
-                </div>
-                <div className="bg-white/60 rounded-lg p-3 flex items-center space-x-2">
-                  <Languages className="w-4 h-4 text-blue-600" />
-                  <span>🇹🇭 Thai (ไทย)</span>
-                </div>
-                <div className="bg-white/60 rounded-lg p-3 flex items-center space-x-2">
-                  <Languages className="w-4 h-4 text-blue-600" />
-                  <span>🇻🇳 Vietnamese</span>
-                </div>
-                <div className="bg-white/60 rounded-lg p-3 flex items-center space-x-2">
-                  <Languages className="w-4 h-4 text-blue-600" />
-                  <span>🇵🇭 Filipino</span>
-                </div>
-                <div className="bg-white/60 rounded-lg p-3 flex items-center space-x-2">
-                  <Languages className="w-4 h-4 text-blue-600" />
-                  <span>🇲🇲 Myanmar</span>
-                </div>
-                <div className="bg-white/60 rounded-lg p-3 flex items-center space-x-2">
-                  <Languages className="w-4 h-4 text-blue-600" />
-                  <span>🇰🇭 Khmer</span>
-                </div>
-                <div className="bg-white/60 rounded-lg p-3 flex items-center space-x-2">
-                  <Languages className="w-4 h-4 text-blue-600" />
-                  <span>🇱🇦 Lao</span>
-                </div>
-                <div className="bg-white/60 rounded-lg p-3 flex items-center space-x-2">
-                  <Languages className="w-4 h-4 text-blue-600" />
-                  <span>🇸🇬 Chinese-SG</span>
-                </div>
-              </div>
-              
-              <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-4">
-                <Button 
-                  variant="outline" 
-                  className="border-green-500 text-green-700 hover:bg-green-50"
-                  onClick={() => setLocation('/language-test')}
-                >
-                  <Languages className="w-4 h-4 mr-2" />
-                  Test All Languages
-                </Button>
-                <div className="text-sm text-gray-600">
-                  <span className="font-medium">✨ Powered by Sea Lion AI</span> - Professional interview translations
-                </div>
-              </div>
-              
-              <p className="text-sm text-gray-700 max-w-2xl mx-auto">
-                Get interview questions in your preferred ASEAN language while keeping English visible for reference. 
-                All translations maintain professional tone and cultural appropriateness for job interviews.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
 
         <Card className="mb-8 shadow-lg border-2 border-gray-100 hover:border-blue-200 transition-all duration-300">
           <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 border-b">

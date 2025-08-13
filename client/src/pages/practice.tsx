@@ -13,7 +13,7 @@ import EvaluationCriteria from "@/components/EvaluationCriteria";
 import WGLLTeaser from "@/components/WGLLTeaser";
 import { useSession } from "@/contexts/SessionContext";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { InterviewType, Session } from "@shared/schema";
+import type { InterviewType } from "@shared/schema";
 
 const getStageTitle = (interviewType: InterviewType) => {
   const stageTitles = {
@@ -53,7 +53,7 @@ export default function Preparation() {
   const { currentSession, currentQuestion, currentResponse, setCurrentSession } = useSession();
   const [selectedLanguage, setSelectedLanguage] = useState('en');
 
-  const { data: session, isLoading: sessionLoading } = useQuery<Session>({
+  const { data: session, isLoading: sessionLoading } = useQuery({
     queryKey: ['/api/sessions', sessionId],
     enabled: !!sessionId,
   });
@@ -130,7 +130,7 @@ export default function Preparation() {
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <ProgressTracker 
-          currentStage="preparation" 
+          currentStage="practice" 
           currentStep={2}
           totalSteps={4}
         />
