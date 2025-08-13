@@ -548,7 +548,7 @@ STRICT REQUIREMENTS:
 Pure ${languageName} translation:`;
 
   try {
-    const response = await callSeaLionAPI(prompt, 800);
+    const response = await callSeaLionAPI(prompt, 2000);
     
     // Extract only the final translation from the response
     let translation = response.trim();
@@ -585,7 +585,22 @@ Pure ${languageName} translation:`;
     translation = translation.replace(/^[^\w\u0100-\u017F\u0590-\u05FF\u0600-\u06FF\u0E00-\u0E7F\u1000-\u109F\u1780-\u17FF\u4E00-\u9FFF]+/, '');
     translation = translation.replace(/[^\w\s\u0100-\u017F\u0590-\u05FF\u0600-\u06FF\u0E00-\u0E7F\u1000-\u109F\u1780-\u17FF\u4E00-\u9FFF.,?!-]+$/, '');
     
-    return translation.trim() || text;
+    // Check if translation appears truncated (ends abruptly without proper punctuation)
+    const finalTranslation = translation.trim();
+    if (finalTranslation.length > 0) {
+      // If translation seems incomplete (doesn't end with proper punctuation and is suspiciously short compared to original)
+      const lastChar = finalTranslation[finalTranslation.length - 1];
+      const hasProperEnding = /[.!?。！？]/.test(lastChar);
+      const isReasonableLength = finalTranslation.length >= text.length * 0.3; // At least 30% of original length
+      
+      if (!hasProperEnding && !isReasonableLength && finalTranslation.length < 100) {
+        console.warn(`Translation appears truncated for "${targetLanguage}": "${finalTranslation}"`);
+        // Return original text if translation seems incomplete
+        return text;
+      }
+    }
+    
+    return finalTranslation || text;
   } catch (error) {
     console.error("Translation failed:", error);
     // Return original text as fallback
