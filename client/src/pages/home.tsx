@@ -12,6 +12,7 @@ import { Phone, Users, TrendingUp, Code, Building } from "lucide-react";
 import type { InterviewType, JobDescription } from "@shared/schema";
 import JobDescriptionUpload from "@/components/JobDescriptionUpload";
 import TechnicalCategorySelector from "@/components/TechnicalCategorySelector";
+import LanguageSelector from "@/components/LanguageSelector";
 
 const interviewTypes = [
   { value: 'phone-screening' as InterviewType, label: 'Stage 1: Phone/Initial Screening (HR)', icon: Phone, description: 'Basic qualifications, culture fit, salary expectations' },
@@ -85,6 +86,7 @@ export default function Home() {
   const [company, setCompany] = useState('');
   const [selectedJobDescription, setSelectedJobDescription] = useState<JobDescription | null>(null);
   const [selectedIndustry, setSelectedIndustry] = useState<string>('');
+  const [selectedLanguage, setSelectedLanguage] = useState<string>('en');
 
   // Auto-suggest interview stage when position changes
   const handlePositionChange = (value: string) => {
@@ -144,6 +146,7 @@ export default function Home() {
       company,
       industry: selectedType === 'subject-matter-expertise' ? selectedIndustry : undefined,
       jobDescriptionId: selectedJobDescription?.id || null,
+      language: selectedLanguage, // Include selected ASEAN language
       totalQuestions: 12,
     });
   };
@@ -344,6 +347,27 @@ export default function Home() {
                 userId="user-1"
                 selectedJobDescriptionId={selectedJobDescription?.id}
                 onJobDescriptionSelect={setSelectedJobDescription}
+              />
+            </div>
+
+            {/* ASEAN Language Selection */}
+            <div className="space-y-4">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <h3 className="text-sm font-semibold text-green-900 mb-2">
+                  🌏 ASEAN Multi-Language Support
+                </h3>
+                <p className="text-sm text-green-800 mb-3">
+                  Experience interviews in your preferred language! Questions will be displayed in both English and your selected ASEAN language, 
+                  powered by AI translation optimized for Southeast Asian cultures and professional contexts.
+                </p>
+                <div className="text-xs text-green-700">
+                  <span className="font-medium">Features:</span> 9 ASEAN languages • Professional translations • Cultural context • Bilingual display
+                </div>
+              </div>
+              
+              <LanguageSelector
+                value={selectedLanguage}
+                onValueChange={setSelectedLanguage}
               />
             </div>
 
