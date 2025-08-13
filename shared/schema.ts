@@ -14,6 +14,7 @@ export const sessions = pgTable("sessions", {
   company: text("company"),
   industry: text("industry"), // Specific industry for Stage 4 (subject-matter-expertise)
   jobDescriptionId: varchar("job_description_id"), // Reference to uploaded JD
+  language: text("language").default("en"), // Selected ASEAN language for translation
   responses: jsonb("responses").default([]), // Array of question responses
   evaluationScores: jsonb("evaluation_scores").default({}), // Star ratings for criteria
   completedAt: timestamp("completed_at"),

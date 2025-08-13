@@ -454,3 +454,73 @@ export async function testSeaLionConnection(): Promise<{ success: boolean; messa
     };
   }
 }
+
+// Translation function for ASEAN languages using Sea Lion AI
+export async function translateText(text: string, targetLanguage: string): Promise<string> {
+  if (!targetLanguage || targetLanguage === "en") {
+    return text; // Return original text for English
+  }
+
+  const languageNames: { [key: string]: string } = {
+    "ms": "Bahasa Malaysia",
+    "id": "Bahasa Indonesia", 
+    "th": "Thai (ไทย)",
+    "vi": "Vietnamese (Tiếng Việt)",
+    "tl": "Filipino",
+    "my": "Myanmar (မြန်မာ)",
+    "km": "Khmer (ខ្មែរ)",
+    "lo": "Lao (ລາວ)",
+    "zh-sg": "Chinese - Singapore (中文)"
+  };
+
+  const languageName = languageNames[targetLanguage] || targetLanguage;
+  
+  const prompt = `Translate the following English text to ${languageName}. Maintain the professional tone and interview context. Only provide the translation, no explanations or additional text.
+
+English text:
+${text}`;
+
+  try {
+    const translation = await callSeaLionAPI(prompt, 800);
+    return translation.trim();
+  } catch (error) {
+    console.error("Translation failed:", error);
+    // Return original text as fallback
+    return text;
+  }
+}
+
+// Function to detect and translate response text from ASEAN languages to English for AI processing
+export async function translateToEnglish(text: string, sourceLanguage: string): Promise<string> {
+  if (!sourceLanguage || sourceLanguage === "en") {
+    return text; // Return original text if English
+  }
+
+  const languageNames: { [key: string]: string } = {
+    "ms": "Bahasa Malaysia",
+    "id": "Bahasa Indonesia",
+    "th": "Thai (ไทย)", 
+    "vi": "Vietnamese (Tiếng Việt)",
+    "tl": "Filipino",
+    "my": "Myanmar (မြန်မာ)",
+    "km": "Khmer (ខ្មែរ)",
+    "lo": "Lao (ລາວ)",
+    "zh-sg": "Chinese - Singapore (中文)"
+  };
+
+  const languageName = languageNames[sourceLanguage] || sourceLanguage;
+  
+  const prompt = `Translate the following ${languageName} text to English. This is an interview response, so maintain the professional context and meaning. Only provide the English translation, no explanations or additional text.
+
+${languageName} text:
+${text}`;
+
+  try {
+    const translation = await callSeaLionAPI(prompt, 1000);
+    return translation.trim();
+  } catch (error) {
+    console.error("Translation to English failed:", error);
+    // Return original text as fallback
+    return text;
+  }
+}

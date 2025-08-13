@@ -1,10 +1,11 @@
 import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import Header from "@/components/Header";
 import ProgressTracker from "@/components/ProgressTracker";
 import StageHeader from "@/components/StageHeader";
 import QuestionInterface from "@/components/QuestionInterface";
-
+import LanguageSelector from "@/components/LanguageSelector";
 import ResponseInterface from "@/components/ResponseInterface";
 import FeedbackPanel from "@/components/FeedbackPanel";
 import QuestionNavigation from "@/components/QuestionNavigation";
@@ -50,6 +51,7 @@ const getStageDescription = (interviewType: InterviewType) => {
 export default function Preparation() {
   const { sessionId } = useParams();
   const { currentSession, currentQuestion, currentResponse, setCurrentSession } = useSession();
+  const [selectedLanguage, setSelectedLanguage] = useState('en');
 
   const { data: session, isLoading: sessionLoading } = useQuery({
     queryKey: ['/api/sessions', sessionId],
@@ -139,11 +141,21 @@ export default function Preparation() {
           description={getStageDescription(session.interviewType)}
           interviewType={session.interviewType}
         />
+
+        {/* ASEAN Language Selector */}
+        <div className="mb-6">
+          <LanguageSelector
+            value={selectedLanguage}
+            onValueChange={setSelectedLanguage}
+            className="bg-white p-4 rounded-lg shadow-sm border border-gray-200"
+          />
+        </div>
         
         <QuestionInterface 
           question={question}
           currentIndex={currentQuestionIndex + 1}
           totalQuestions={questions.length}
+          selectedLanguage={selectedLanguage}
         />
         
         <ResponseInterface 

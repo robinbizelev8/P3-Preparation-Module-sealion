@@ -422,6 +422,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Translation API endpoints for ASEAN languages
+  app.post("/api/translate", async (req, res) => {
+    try {
+      const { text, targetLanguage } = req.body;
+      
+      if (!text || !targetLanguage) {
+        return res.status(400).json({ error: "Text and target language are required" });
+      }
+
+      const { translateText } = await import('./sealion');
+      const translatedText = await translateText(text, targetLanguage);
+      
+      res.json({ translatedText });
+    } catch (error) {
+      console.error('Translation error:', error);
+      res.status(500).json({ error: "Translation failed" });
+    }
+  });
+
+  app.post("/api/translate-to-english", async (req, res) => {
+    try {
+      const { text, sourceLanguage } = req.body;
+      
+      if (!text || !sourceLanguage) {
+        return res.status(400).json({ error: "Text and source language are required" });
+      }
+
+      const { translateToEnglish } = await import('./sealion');
+      const englishText = await translateToEnglish(text, sourceLanguage);
+      
+      res.json({ englishText });
+    } catch (error) {
+      console.error('Translation to English error:', error);
+      res.status(500).json({ error: "Translation to English failed" });
+    }
+  });
+
   // AI feedback generation endpoint
   app.post("/api/feedback", async (req, res) => {
     try {

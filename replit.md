@@ -42,6 +42,7 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
 - **STAR-Based Evaluation**: Replaced generic scoring with Method 1: Direct STAR Component Scoring, providing educational feedback on Situation (context setting), Task (responsibility clarity), Action (specific steps), Result (quantified outcomes), and Overall Flow (narrative coherence). Includes tooltips with guidance for each component.
 - **WGLL Content**: Provides "What Good Looks Like" (WGLL) content with expert model answers and unique success factors for 750+ questions across all 5 interview stages.
 - **Job Description Upload**: Allows users to upload job descriptions (PDF, TXT, DOC, DOCX) for AI-tailored feedback and question customisation, with file management capabilities.
+- **ASEAN Multi-Language Support**: ✅ **FULLY OPERATIONAL** - Complete translation system for 9 ASEAN languages using Sea Lion AI. Questions displayed in both English and selected language. Professional interview context maintained across all translations. Supported languages: Bahasa Malaysia, Bahasa Indonesia, Thai, Vietnamese, Filipino, Myanmar (Burmese), Khmer (Cambodian), Lao, and Chinese (Singapore).
 - **British English**: Platform uses British spelling and terminology throughout for consistency.
 
 ## External Dependencies
@@ -61,14 +62,17 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
 
 ### AI/Cloud Services
 - **Sea Lion AI**: Successfully migrated from AWS Bedrock to Sea Lion v3.5 for competition requirements
-  - **Model**: sea-lion-7b-instruct optimized for Southeast Asian performance
+  - **Model**: aisingapore/Llama-SEA-LION-v3.5-8B-R optimized for Southeast Asian performance
   - **Current Status**: ✅ **FULLY OPERATIONAL** - Sea Lion AI generating dynamic expert answers and feedback
   - **Rate Limiting**: Built-in 1-second intervals prevent throttling with 30-second timeout protection
   - **Professional Fallback**: High-quality fallback system when AI unavailable (industry-specific content)
   - **Question Generation**: Database contains 735/750 questions with dynamic AI enhancement
   - **WGLL System**: Complete Sea Lion integration with comprehensive technical fallback content
   - **STAR Methodology**: AI-powered feedback using STAR framework evaluation
+  - **ASEAN Translation**: ✅ **FULLY IMPLEMENTED** - Multi-language support for 9 ASEAN languages
+  - **Translation Quality**: Professional interview context maintained across all languages
   - **Migration Date**: 12 August 2025 - All Bedrock references successfully replaced
+  - **Translation Date**: 13 August 2025 - ASEAN multi-language feature completed
 
 ### Development Tools
 - **vite**: Fast build tool and development server.
