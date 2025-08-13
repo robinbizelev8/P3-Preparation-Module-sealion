@@ -150,12 +150,20 @@ Provide constructive, actionable feedback using British English.`;
   try {
     const response = await callSeaLionAPI(prompt, 1500);
     
-    // Parse the JSON response
-    const cleanResponse = response
-      .replace(/```json/g, '')
-      .replace(/```/g, '')
-      .trim();
+    // Clean and parse the JSON response with better error handling
+    let cleanResponse = response.trim();
     
+    // Remove any markdown formatting
+    cleanResponse = cleanResponse.replace(/```json\s*/g, '');
+    cleanResponse = cleanResponse.replace(/```\s*/g, '');
+    
+    // Try to extract JSON if there's extra text before/after
+    const jsonMatch = cleanResponse.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      cleanResponse = jsonMatch[0];
+    }
+    
+    console.log('Cleaned Sea Lion response for parsing:', cleanResponse.substring(0, 200) + '...');
     const parsedResponse = JSON.parse(cleanResponse);
     
     // Validate the response structure
@@ -240,12 +248,20 @@ Ensure the response is highly relevant to ${industryDisplayName} and demonstrate
   try {
     const response = await callSeaLionAPI(prompt, 2000);
     
-    // Parse the JSON response
-    const cleanResponse = response
-      .replace(/```json/g, '')
-      .replace(/```/g, '')
-      .trim();
+    // Clean and parse the JSON response with better error handling
+    let cleanResponse = response.trim();
     
+    // Remove any markdown formatting
+    cleanResponse = cleanResponse.replace(/```json\s*/g, '');
+    cleanResponse = cleanResponse.replace(/```\s*/g, '');
+    
+    // Try to extract JSON if there's extra text before/after
+    const jsonMatch = cleanResponse.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      cleanResponse = jsonMatch[0];
+    }
+    
+    console.log('Cleaned Sea Lion WGLL response for parsing:', cleanResponse.substring(0, 200) + '...');
     const parsedResponse = JSON.parse(cleanResponse);
     
     return {
@@ -475,17 +491,21 @@ export async function translateText(text: string, targetLanguage: string): Promi
 
   const languageName = languageNames[targetLanguage] || targetLanguage;
   
-  const prompt = `You are a professional translator. Translate this English text to ${languageName}, maintaining professional interview tone.
+  const prompt = `You are a professional translator specializing in ${languageName}. 
 
-RULES:
-- Output ONLY the ${languageName} translation
-- Do NOT include any explanations, reasoning, or additional text  
-- Do NOT show your thinking process
-- Keep the professional interview context
+Translate this EXACTLY to pure ${languageName} with NO English words mixed in:
 
-English text: "${text}"
+"${text}"
 
-${languageName} translation:`;
+STRICT REQUIREMENTS:
+- ONLY ${languageName} text in your response
+- NO English words at all in the translation
+- NO explanations, reasoning, or extra text
+- NO thinking process shown  
+- Professional interview tone
+- Return translation only, nothing else
+
+Pure ${languageName} translation:`;
 
   try {
     const response = await callSeaLionAPI(prompt, 800);
