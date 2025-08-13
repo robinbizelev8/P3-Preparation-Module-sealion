@@ -1,8 +1,8 @@
 import axios from 'axios';
 
 // Sea Lion AI Configuration
-const SEA_LION_BASE_URL = 'https://chat-api.sea-lion.ai/v1/chat/completions';
-const SEA_LION_MODEL = 'sea-lion-7b-instruct';
+const SEA_LION_BASE_URL = 'https://api.sea-lion.ai/v1/chat/completions';
+const SEA_LION_MODEL = 'aisingapore/Llama-SEA-LION-v3.5-8B-R';
 
 // Initialize Sea Lion client with error handling
 let seaLionClient: any = null;
@@ -52,6 +52,7 @@ async function callSeaLionAPI(prompt: string, maxTokens: number = 1000): Promise
   await rateLimitedRequest();
 
   try {
+    console.log('Using Sea Lion API endpoint:', SEA_LION_BASE_URL);
     const response = await axios.post(SEA_LION_BASE_URL, {
       model: SEA_LION_MODEL,
       messages: [
