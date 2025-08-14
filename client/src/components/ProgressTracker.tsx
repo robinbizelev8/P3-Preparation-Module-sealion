@@ -39,20 +39,20 @@ export default function ProgressTracker({ currentStage, currentStep, totalSteps 
               {/* Stage Indicator */}
               <div className="flex items-center">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
+                  className={`w-10 h-10 rounded-full flex items-center justify-center border-2 shadow-sm ${
                     status === 'completed'
-                      ? 'bg-success-green border-success-green'
+                      ? 'bg-green-600 border-green-600'
                       : status === 'current'
-                      ? 'bg-primary-blue border-primary-blue'
-                      : 'bg-white border-gray-300'
+                      ? 'bg-blue-600 border-blue-600'
+                      : 'bg-gray-100 border-gray-400'
                   }`}
                 >
                   {status === 'completed' ? (
                     <Check className="w-5 h-5 text-white" />
                   ) : (
                     <span
-                      className={`text-base font-bold ${
-                        status === 'current' ? 'text-white' : 'text-gray-600'
+                      className={`text-base font-black ${
+                        status === 'current' ? 'text-white' : 'text-gray-800'
                       }`}
                     >
                       {stage.step}
