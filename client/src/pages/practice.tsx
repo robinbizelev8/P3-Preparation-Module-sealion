@@ -1,6 +1,6 @@
 import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import Header from "@/components/Header";
+
 import ProgressTracker from "@/components/ProgressTracker";
 import StageHeader from "@/components/StageHeader";
 import QuestionInterface from "@/components/QuestionInterface";
@@ -79,7 +79,6 @@ export default function Preparation() {
   if (sessionLoading || questionsLoading || responsesLoading) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <Header />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="space-y-6">
             <Skeleton className="h-24 w-full" />
@@ -94,7 +93,6 @@ export default function Preparation() {
   if (!session || !questions?.length) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <Header />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center py-12">
             <h2 className="text-2xl font-semibold text-gray-900 mb-2">Session Not Found</h2>
@@ -112,7 +110,6 @@ export default function Preparation() {
   if (!question) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <Header />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center py-12">
             <h2 className="text-2xl font-semibold text-gray-900 mb-2">No Questions Available</h2>
@@ -125,7 +122,6 @@ export default function Preparation() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header />
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <ProgressTracker 
