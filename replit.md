@@ -83,3 +83,25 @@ P³ Interview Academy is a full-stack interview preparation platform designed to
 - **vite**: Fast build tool and development server.
 - **typescript**: Static type checking.
 - **@replit/vite-plugin-***: Replit-specific development enhancements.
+
+## Repository Structure
+
+The repository has been cleaned and organized for deployment:
+
+### Active Project Files
+- `/client` - React frontend application with TypeScript
+- `/server` - Express.js backend API with Sea Lion AI integration
+- `/shared` - Shared TypeScript schemas and types
+- `/uploads` - User uploaded job descriptions storage
+- `/archived_docs` - Non-essential documentation and development artifacts
+- Configuration files: `package.json`, `tsconfig.json`, `vite.config.ts`, etc.
+
+### Archived Content (14 August 2025)
+All non-essential documentation and development artifacts moved to `/archived_docs`:
+- Design documentation and PRDs
+- Migration reports and test results  
+- SQL templates and development scripts
+- 100+ development screenshots and mockups
+- Legacy attached assets and temporary files
+
+This cleanup ensures a streamlined codebase focused on core functionality while preserving historical documentation for reference.
