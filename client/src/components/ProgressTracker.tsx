@@ -30,7 +30,7 @@ export default function ProgressTracker({ currentStage, currentStep, totalSteps 
         </span>
       </div>
       
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center justify-center bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
         {stages.map((stage, index) => {
           const status = getStageStatus(stage.key, stage.step);
           
@@ -39,20 +39,20 @@ export default function ProgressTracker({ currentStage, currentStep, totalSteps 
               {/* Stage Indicator */}
               <div className="flex items-center">
                 <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                  className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
                     status === 'completed'
-                      ? 'bg-success-green'
+                      ? 'bg-success-green border-success-green'
                       : status === 'current'
-                      ? 'bg-primary-blue'
-                      : 'bg-gray-200'
+                      ? 'bg-primary-blue border-primary-blue'
+                      : 'bg-white border-gray-300'
                   }`}
                 >
                   {status === 'completed' ? (
-                    <Check className="w-4 h-4 text-white" />
+                    <Check className="w-5 h-5 text-white" />
                   ) : (
                     <span
-                      className={`text-sm font-semibold ${
-                        status === 'current' ? 'text-white' : 'text-gray-400'
+                      className={`text-base font-bold ${
+                        status === 'current' ? 'text-white' : 'text-gray-600'
                       }`}
                     >
                       {stage.step}
@@ -71,8 +71,8 @@ export default function ProgressTracker({ currentStage, currentStep, totalSteps 
               {/* Connector Line */}
               {index < stages.length - 1 && (
                 <div
-                  className={`flex-1 h-0.5 mx-4 ${
-                    status === 'completed' ? 'bg-success-green' : 'bg-gray-200'
+                  className={`w-16 h-1 mx-6 rounded-full ${
+                    status === 'completed' ? 'bg-success-green' : 'bg-gray-300'
                   }`}
                 />
               )}
