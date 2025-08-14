@@ -16,7 +16,6 @@ export const ASEAN_LANGUAGES: Language[] = [
   { code: 'tl', name: 'Filipino', displayName: 'Filipino' },
   { code: 'my', name: 'မြန်မာ', displayName: 'မြန်မာ (Myanmar)' },
   { code: 'km', name: 'ខ្មែរ', displayName: 'ខ្មែរ (Khmer)' },
-  { code: 'lo', name: 'ລາວ', displayName: 'ລາວ (Lao)' },
   { code: 'zh-sg', name: '中文', displayName: '中文 (Chinese - Singapore)' },
 ];
 

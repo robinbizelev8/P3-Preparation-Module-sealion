@@ -153,7 +153,6 @@ export default function Preparation() {
                      session.language === 'tl' ? 'Filipino' :
                      session.language === 'my' ? 'Myanmar' :
                      session.language === 'km' ? 'Khmer' :
-                     session.language === 'lo' ? 'Lao' :
                      session.language === 'zh-sg' ? 'Chinese (Singapore)' : 
                      'Selected Language'}</span>
               <span className="text-green-600">• Questions shown in both languages</span>

@@ -456,7 +456,6 @@ export async function translateText(text: string, targetLanguage: string): Promi
     "tl": "Filipino",
     "my": "Myanmar (မြန်မာ)",
     "km": "Khmer (ខ្មែរ)",
-    "lo": "Lao (ລາວ)",
     "zh-sg": "Chinese - Singapore (中文)"
   };
 
